@@ -1,6 +1,6 @@
 # Timberland Design System Specification
 
-**Draft 0.2 · Natural Rose pilot · Proposed behavior**
+**Draft 0.3 · Natural Rose pilot · Proposed behavior**
 
 A designer should be able to change a brand once, compose a page from supported instances, and inspect exactly what will become editable WordPress content before a draft is created. A developer should be able to trace every generated value back to a component, token, content slot or explicit default.
 
@@ -161,3 +161,46 @@ Slot names are design intent. The adapter must supply a tested mapping and valid
 Version contracts separately from library releases and source revisions. Additive optional fields are minor changes. Removed slots, incompatible types and changed target semantics require a major version and migration notes. Retain old identity mappings until dependencies are inventoried. Roll back by selecting the prior matching library and bundle together, then revalidating against a fresh catalogue.
 
 Release requires passing schema, sync, editor round-trip, accessibility, responsive and visual checks in the [pilot plan](./timberland-design-system-plan.md). Record accepted visual deviations by node, viewport, owner and reason. A successful functional check alone cannot certify visual parity.
+
+## 8. Design Sync handoff
+
+The optional [Figma Design Sync specification](https://github.com/pdrittenhouse/timberland-ai-page-builder/blob/test/markup-validator/docs/FIGMA-DESIGN-SYNC.md) extends the use of page intent beyond initial import. The standalone pilot still ends at diff-only reimport. Ongoing checks, policies, selective updates, history and rollback belong to AI Page Builder. The Figma plugin does not need a WordPress connection to export.
+
+### Proposed sync extension 1.0
+
+Include the following evidence for sync-capable exports. A missing extension leaves a valid legacy import eligible for manual adoption only. A partial export cannot imply removals outside its verified coverage.
+
+| Field | Contract |
+| --- | --- |
+| Source | Canonical file key and root node, credential-free frame URL when available, selected region IDs, capture time, nullable source revision and reading origin |
+| Coverage | Complete or partial per region, included categories, omitted nodes, unsupported properties and missing dependencies |
+| Identity | Persistent occurrence ID scoped to the linked design, node locator, parent, ordered sibling anchors, component ID and revision, named recipe slots |
+| Responsive association | Logical occurrence shared across viewport examples, distinct viewport nodes and explicit breakpoint overrides |
+| Properties | Typed values, presence, semantic paths, field category, design-only states and normalized units |
+| Dependencies | Library map and bundle digests, relevant aliases and resolved modes, asset identity and crop, shared versus page-local intent |
+| Comparison | Projection version, per-region and per-occurrence semantic digests, dependency digest and any comparison limitations |
+
+Issue occurrence IDs during authoring and persist them across rename and movement. Detect copied identities before export. Assign a fresh identity to a verified new copy and flag ambiguous replacements for remapping. Never assume a duplicated frame is an update to its source. A matching layer name, position or component key alone cannot distinguish repeated instances.
+
+Define canonicalization in the framework contract with shared golden fixtures. Sort object keys, preserve ordered children and distinguish missing, null, zero, false and empty text. Exclude capture time, unrelated canvas geometry and display-only names from semantic comparisons. Represent structural order separately from field changes. Retain normalized values alongside digests for three-way comparison.
+
+### Example fragment
+
+```json
+{
+  "sync": {
+    "version": "1.0",
+    "source": { "fileKey": "fixture", "rootNode": "10:1", "revision": null },
+    "regions": [{ "id": "hero", "coverage": "partial" }],
+    "occurrences": [{
+      "id": "hero-cta-01",
+      "parent": "hero",
+      "component": "timberland/block/button",
+      "viewportNodes": { "desktop": "10:8", "mobile": "20:5" },
+      "fields": [{ "path": "label", "category": "content", "value": "Shop now" }]
+    }]
+  }
+}
+```
+
+A remote reader must prove it can recover equivalent identities, properties and dependencies from an authorized reading. Never assume plugin-local data is visible remotely. If parity fails, require a refreshed structured export. A file timestamp alone cannot establish a managed change. WordPress target IDs, accepted D0/W0 pairs, editorial decisions and credentials remain server-side.

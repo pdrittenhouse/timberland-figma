@@ -128,3 +128,26 @@ The first end-to-end checkpoint is DS-05 at 17–28 person-days. Stop expanding 
 ## After the pilot
 
 Prioritize additional components by observed project use and manual correction time. Test a second child theme before claiming portability. Defer automatic updates to existing posts, remote plugin writes, full-library generation and one-click publishing. For each extension require a representative fixture, a negative test, an editor or developer handoff test and a documented migration path.
+
+## Design Sync coordination
+
+These tasks support the optional [AI Page Builder sync plan](https://github.com/pdrittenhouse/timberland-ai-page-builder/blob/test/markup-validator/docs/FIGMA-DESIGN-SYNC-PLAN.md). They supplement the standalone milestones. Track the extra effort separately from the 28–46 person-day estimate. No AI plugin installation is required to release the standalone design system.
+
+| Milestone | Figma and framework deliverable | Sync consumer |
+| --- | --- | --- |
+| DS-01 | Test visibility of persistent IDs, nested overrides, variables and asset identity in both a plugin export and a fresh authorized reading. Record unsupported cases | FS-01, FS-04 |
+| DS-02 | Version the optional [sync extension](timberland-design-system.md#8-design-sync-handoff), canonicalization and synthetic fixtures. Pin fixture versions in both repositories | FS-03, FS-05 |
+| DS-03 | Include relevant resolved alias and mode dependencies. Distinguish a shared token proposal from a page field change | FS-04 |
+| DS-04 | Assign durable occurrence IDs, detect duplicates, preserve rename and move identity, emit safe frame references and coverage | FS-02, FS-03 |
+| DS-05 | Emit a button fixture with accepted design values and a companion test-only saved block mapping. Keep actual WordPress identifiers private | FS-03, FS-07 |
+| DS-06 | Exercise repeated children, local versus shared patterns, multi-block recipes and viewport associations | FS-05 |
+| DS-07 | Export paired before/after Home specimens, plus partial and missing-dependency examples. Keep standalone reimport read-only | FS-06, FS-10 |
+| DS-08 | Run standalone regressions with AI Page Builder absent. Record optional cross-repository compatibility results separately | FS-10 |
+
+### Handoff acceptance
+
+- [ ] A renamed button preserves identity. A duplicate receives a new identity or blocks export pending review. A move changes order without changing copy.
+- [ ] Mobile and desktop variants resolve to one occurrence. Another page changing in the file produces no Home content delta.
+- [ ] Missing layers in partial exports never imply deletion. Unavailable identity or dependency data prevents automatic comparison.
+- [ ] The same complete fixture normalizes identically across TypeScript and PHP. A conflicting local edit, skipped image and locked subtree survive repeated comparisons.
+- [ ] Publish the tested contract version, fixture digests, coverage and known limitations. Keep Natural Rose files, credentials and live snapshots private.
