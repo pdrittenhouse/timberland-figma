@@ -6,7 +6,8 @@
       "rootNode": "10:1",
       "revision": null,
       "captureTime": "2026-12-25T00:00:00Z",
-      "origin": "designer-export"
+      "origin": "designer-export",
+      "libraryRevision": "L1"
     },
     "regions": [
       {
@@ -49,7 +50,12 @@
             "category": "settings",
             "value": "primary"
           }
-        ]
+        ],
+        "dependencies": {
+          "tokens": [
+            "color/primary"
+          ]
+        }
       }
     ]
   }

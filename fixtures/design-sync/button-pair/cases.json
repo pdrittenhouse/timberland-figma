@@ -1,0 +1,1108 @@
+{
+  "format": "design-sync-cases-1",
+  "cases": [
+    {
+      "id": "identity-identical-content-distinct-ids",
+      "group": "identity",
+      "note": "Two identical components keep distinct occurrence IDs and produce no change.",
+      "expect": {}
+    },
+    {
+      "id": "identity-renamed-instance",
+      "group": "identity",
+      "note": "Renaming a layer is not a content change.",
+      "design": [
+        {
+          "op": "setOcc",
+          "id": "btn-secondary-01",
+          "key": "displayName",
+          "value": "Renamed"
+        }
+      ],
+      "expect": {}
+    },
+    {
+      "id": "identity-moved-instance",
+      "group": "identity",
+      "note": "Swapping order is reported as movement only.",
+      "design": [
+        {
+          "op": "order",
+          "order": [
+            "btn-secondary-01",
+            "btn-primary-01"
+          ]
+        }
+      ],
+      "expect": {
+        "moved": [
+          "btn-secondary-01",
+          "btn-primary-01"
+        ]
+      }
+    },
+    {
+      "id": "identity-duplicated-instance-new-id",
+      "group": "identity",
+      "note": "A duplicate given a new ID is a new occurrence, not a change to the original.",
+      "design": [
+        {
+          "op": "clone",
+          "id": "btn-primary-01",
+          "newId": "btn-primary-02",
+          "viewportNodes": {
+            "desktop": "10:20",
+            "mobile": "20:20"
+          }
+        }
+      ],
+      "expect": {
+        "added": [
+          "btn-primary-02"
+        ]
+      }
+    },
+    {
+      "id": "identity-duplicate-occurrence-id",
+      "group": "identity",
+      "note": "A duplicate that kept its ID is refused.",
+      "design": [
+        {
+          "op": "duplicate",
+          "id": "btn-primary-01"
+        }
+      ],
+      "expect": {
+        "refused": [
+          {
+            "reason": "duplicate-identity",
+            "id": "btn-primary-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "identity-detached-instance",
+      "group": "identity",
+      "note": "A detached instance is refused, not silently compared.",
+      "design": [
+        {
+          "op": "setOcc",
+          "id": "btn-secondary-01",
+          "key": "detached",
+          "value": true
+        }
+      ],
+      "expect": {
+        "refused": [
+          {
+            "reason": "detached-instance",
+            "id": "btn-secondary-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "identity-replaced-component",
+      "group": "identity",
+      "note": "A swapped main component is refused for field comparison.",
+      "design": [
+        {
+          "op": "setOcc",
+          "id": "btn-secondary-01",
+          "key": "component",
+          "value": "timberland/block/card"
+        }
+      ],
+      "expect": {
+        "refused": [
+          {
+            "reason": "component-replaced",
+            "id": "btn-secondary-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "identity-missing-occurrence-id",
+      "group": "identity",
+      "note": "An occurrence without an ID refuses the comparison.",
+      "design": [
+        {
+          "op": "delOcc",
+          "id": "btn-secondary-01",
+          "key": "id"
+        }
+      ],
+      "expect": {
+        "refused": [
+          {
+            "reason": "missing-occurrence-identity",
+            "id": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "identity-missing-component-id",
+      "group": "identity",
+      "note": "An occurrence without a component identity is refused.",
+      "design": [
+        {
+          "op": "delOcc",
+          "id": "btn-secondary-01",
+          "key": "component"
+        }
+      ],
+      "expect": {
+        "refused": [
+          {
+            "reason": "missing-component-identity",
+            "id": "btn-secondary-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "identity-invalid-destination-id",
+      "group": "identity",
+      "note": "A WordPress destination ID that is not a 32-hex ID is refused.",
+      "wordpress": [
+        {
+          "op": "setId",
+          "occurrence": "btn-primary-01",
+          "value": "not-a-valid-id"
+        }
+      ],
+      "expect": {
+        "refused": [
+          {
+            "reason": "invalid-destination-id",
+            "id": "btn-primary-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "identity-duplicate-destination-id",
+      "group": "identity",
+      "note": "Two WordPress blocks sharing a destination ID are refused for both occurrences.",
+      "wordpress": [
+        {
+          "op": "setId",
+          "occurrence": "btn-secondary-01",
+          "value": "11111111111111111111111111111111"
+        }
+      ],
+      "expect": {
+        "refused": [
+          {
+            "reason": "duplicate-destination-id",
+            "id": "btn-primary-01"
+          },
+          {
+            "reason": "duplicate-destination-id",
+            "id": "btn-secondary-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "identity-missing-mapped-destination",
+      "group": "identity",
+      "note": "A mapped destination that never existed is refused (not recreated).",
+      "wordpress": [
+        {
+          "op": "deleteBlock",
+          "occurrence": "btn-secondary-01",
+          "tombstone": false
+        }
+      ],
+      "expect": {
+        "refused": [
+          {
+            "reason": "missing-destination",
+            "id": "btn-secondary-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "identity-missing-mapping",
+      "group": "identity",
+      "note": "An occurrence with no mapping entry is refused.",
+      "wordpress": [
+        {
+          "op": "removeMapping",
+          "occurrence": "btn-primary-01"
+        }
+      ],
+      "expect": {
+        "refused": [
+          {
+            "reason": "missing-mapping",
+            "id": "btn-primary-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "identity-viewport-representations",
+      "group": "identity",
+      "note": "One occurrence seen at two viewports is one occurrence; changing its node IDs is not a change.",
+      "design": [
+        {
+          "op": "setOcc",
+          "id": "btn-primary-01",
+          "key": "viewportNodes",
+          "value": {
+            "desktop": "10:8",
+            "mobile": "20:99"
+          }
+        }
+      ],
+      "expect": {}
+    },
+    {
+      "id": "identity-viewport-node-collision",
+      "group": "identity",
+      "note": "A viewport node claimed by two occurrences is refused.",
+      "design": [
+        {
+          "op": "setOcc",
+          "id": "btn-secondary-01",
+          "key": "viewportNodes",
+          "value": {
+            "desktop": "10:8",
+            "mobile": "20:6"
+          }
+        }
+      ],
+      "expect": {
+        "refused": [
+          {
+            "reason": "viewport-node-collision",
+            "id": "btn-secondary-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "comparison-identical-recapture",
+      "group": "comparison",
+      "note": "A recapture with nothing changed.",
+      "expect": {}
+    },
+    {
+      "id": "comparison-capture-time-only",
+      "group": "comparison",
+      "note": "Capture timestamp alone is not a change.",
+      "design": [
+        {
+          "op": "source",
+          "key": "captureTime",
+          "value": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expect": {}
+    },
+    {
+      "id": "comparison-label-changed",
+      "group": "comparison",
+      "note": "Only the changed label is proposed.",
+      "design": [
+        {
+          "op": "setField",
+          "id": "btn-secondary-01",
+          "path": "label",
+          "value": "Details"
+        }
+      ],
+      "expect": {
+        "changed": [
+          {
+            "id": "btn-secondary-01",
+            "paths": [
+              "label"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comparison-link-changed",
+      "group": "comparison",
+      "note": "A changed link.",
+      "design": [
+        {
+          "op": "setField",
+          "id": "btn-primary-01",
+          "path": "link.url",
+          "value": "/sale"
+        }
+      ],
+      "expect": {
+        "changed": [
+          {
+            "id": "btn-primary-01",
+            "paths": [
+              "link.url"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comparison-style-changed",
+      "group": "comparison",
+      "note": "A new style field.",
+      "design": [
+        {
+          "op": "addField",
+          "id": "btn-primary-01",
+          "path": "style.radius",
+          "category": "style",
+          "value": "pill"
+        }
+      ],
+      "expect": {
+        "changed": [
+          {
+            "id": "btn-primary-01",
+            "paths": [
+              "style.radius"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comparison-multiple-fields",
+      "group": "comparison",
+      "note": "Several fields on one occurrence.",
+      "design": [
+        {
+          "op": "setField",
+          "id": "btn-secondary-01",
+          "path": "label",
+          "value": "Details"
+        },
+        {
+          "op": "setField",
+          "id": "btn-secondary-01",
+          "path": "link.url",
+          "value": "/details"
+        }
+      ],
+      "expect": {
+        "changed": [
+          {
+            "id": "btn-secondary-01",
+            "paths": [
+              "label",
+              "link.url"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comparison-field-removed",
+      "group": "comparison",
+      "note": "A field removed from the design is a change, not an omission.",
+      "design": [
+        {
+          "op": "removeField",
+          "id": "btn-secondary-01",
+          "path": "link.url"
+        }
+      ],
+      "expect": {
+        "changed": [
+          {
+            "id": "btn-secondary-01",
+            "paths": [
+              "link.url"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comparison-occurrence-removed",
+      "group": "comparison",
+      "note": "Removal inside a complete region is reported.",
+      "design": [
+        {
+          "op": "remove",
+          "id": "btn-secondary-01"
+        }
+      ],
+      "expect": {
+        "removed": [
+          "btn-secondary-01"
+        ]
+      }
+    },
+    {
+      "id": "comparison-component-removed-partial-region",
+      "group": "comparison",
+      "note": "Absence inside a partial region implies no removal.",
+      "design": [
+        {
+          "op": "region",
+          "id": "hero",
+          "coverage": "partial"
+        },
+        {
+          "op": "region",
+          "id": "hero-actions",
+          "coverage": "partial"
+        },
+        {
+          "op": "remove",
+          "id": "btn-secondary-01"
+        }
+      ],
+      "expect": {}
+    },
+    {
+      "id": "comparison-parent-partial-child-complete",
+      "group": "comparison",
+      "note": "A complete child inside a partial parent still implies no removal.",
+      "design": [
+        {
+          "op": "region",
+          "id": "hero",
+          "coverage": "partial"
+        },
+        {
+          "op": "remove",
+          "id": "btn-secondary-01"
+        }
+      ],
+      "expect": {}
+    },
+    {
+      "id": "comparison-new-occurrence",
+      "group": "comparison",
+      "note": "A new occurrence is added, never matched to an existing one.",
+      "design": [
+        {
+          "op": "add",
+          "occurrence": {
+            "id": "btn-tertiary-01",
+            "displayName": "Button / Tertiary",
+            "parent": "hero-actions",
+            "component": "timberland/block/button",
+            "componentRevision": "1",
+            "viewportNodes": {
+              "desktop": "10:30",
+              "mobile": "20:30"
+            },
+            "anchors": {
+              "previous": "btn-secondary-01"
+            },
+            "dependencies": {
+              "tokens": [
+                "color/primary"
+              ]
+            },
+            "fields": [
+              {
+                "path": "label",
+                "category": "content",
+                "value": "More"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "added": [
+          "btn-tertiary-01"
+        ]
+      }
+    },
+    {
+      "id": "comparison-reordered-siblings",
+      "group": "comparison",
+      "note": "Order is reported separately from fields.",
+      "design": [
+        {
+          "op": "order",
+          "order": [
+            "btn-secondary-01",
+            "btn-primary-01"
+          ]
+        }
+      ],
+      "expect": {
+        "moved": [
+          "btn-secondary-01",
+          "btn-primary-01"
+        ]
+      }
+    },
+    {
+      "id": "comparison-parent-changed",
+      "group": "comparison",
+      "note": "A parent change is a re-parent, not movement.",
+      "design": [
+        {
+          "op": "setOcc",
+          "id": "btn-secondary-01",
+          "key": "parent",
+          "value": "hero"
+        }
+      ],
+      "expect": {
+        "reparented": [
+          {
+            "id": "btn-secondary-01",
+            "from": "hero-actions",
+            "to": "hero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "comparison-missing-dependency-info",
+      "group": "comparison",
+      "note": "Missing dependency information is unverified, not assumed unchanged.",
+      "design": [
+        {
+          "op": "delOcc",
+          "id": "btn-secondary-01",
+          "key": "dependencies"
+        }
+      ],
+      "expect": {
+        "unverified": [
+          {
+            "id": "btn-secondary-01",
+            "reason": "missing-dependencies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "comparison-unsupported-property",
+      "group": "comparison",
+      "note": "A property category the mapping cannot carry is reported as unsupported.",
+      "design": [
+        {
+          "op": "addField",
+          "id": "btn-secondary-01",
+          "path": "motion.entrance",
+          "category": "animation",
+          "value": "fade"
+        }
+      ],
+      "expect": {
+        "unsupported": [
+          {
+            "id": "btn-secondary-01",
+            "path": "motion.entrance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "comparison-library-revision-changed",
+      "group": "comparison",
+      "note": "A library revision change is surfaced even with no field change.",
+      "design": [
+        {
+          "op": "source",
+          "key": "libraryRevision",
+          "value": "L2"
+        }
+      ],
+      "expect": {
+        "library": {
+          "from": "L1",
+          "to": "L2"
+        }
+      }
+    },
+    {
+      "id": "comparison-token-dependency-changed",
+      "group": "comparison",
+      "note": "A changed token dependency is a change.",
+      "design": [
+        {
+          "op": "setOcc",
+          "id": "btn-secondary-01",
+          "key": "dependencies",
+          "value": {
+            "tokens": [
+              "color/secondary"
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "changed": [
+          {
+            "id": "btn-secondary-01",
+            "paths": [
+              "dependencies.tokens"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-local-only-change",
+      "group": "editorial",
+      "note": "A local edit with no design change is preserved.",
+      "wordpress": [
+        {
+          "op": "setField",
+          "occurrence": "btn-secondary-01",
+          "path": "label",
+          "value": "Mine"
+        }
+      ],
+      "expect": {
+        "preserved": [
+          {
+            "id": "btn-secondary-01",
+            "path": "label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-design-only-change",
+      "group": "editorial",
+      "note": "A design change over an untouched local value applies.",
+      "design": [
+        {
+          "op": "setField",
+          "id": "btn-secondary-01",
+          "path": "label",
+          "value": "Details"
+        }
+      ],
+      "expect": {
+        "changed": [
+          {
+            "id": "btn-secondary-01",
+            "paths": [
+              "label"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-independent-field-changes",
+      "group": "editorial",
+      "note": "Design and local change different fields: both survive.",
+      "design": [
+        {
+          "op": "setField",
+          "id": "btn-secondary-01",
+          "path": "label",
+          "value": "Details"
+        }
+      ],
+      "wordpress": [
+        {
+          "op": "setField",
+          "occurrence": "btn-secondary-01",
+          "path": "link.url",
+          "value": "/mine"
+        }
+      ],
+      "expect": {
+        "changed": [
+          {
+            "id": "btn-secondary-01",
+            "paths": [
+              "label"
+            ]
+          }
+        ],
+        "preserved": [
+          {
+            "id": "btn-secondary-01",
+            "path": "link.url"
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-divergent-same-field",
+      "group": "editorial",
+      "note": "Divergent edits to one field are a conflict, never an overwrite.",
+      "design": [
+        {
+          "op": "setField",
+          "id": "btn-secondary-01",
+          "path": "label",
+          "value": "Details"
+        }
+      ],
+      "wordpress": [
+        {
+          "op": "setField",
+          "occurrence": "btn-secondary-01",
+          "path": "label",
+          "value": "Mine"
+        }
+      ],
+      "expect": {
+        "conflicts": [
+          {
+            "id": "btn-secondary-01",
+            "path": "label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-convergent-same-value",
+      "group": "editorial",
+      "note": "Both sides arriving at the same value is not a conflict and needs no write.",
+      "design": [
+        {
+          "op": "setField",
+          "id": "btn-secondary-01",
+          "path": "label",
+          "value": "Details"
+        }
+      ],
+      "wordpress": [
+        {
+          "op": "setField",
+          "occurrence": "btn-secondary-01",
+          "path": "label",
+          "value": "Details"
+        }
+      ],
+      "expect": {
+        "converged": [
+          {
+            "id": "btn-secondary-01",
+            "path": "label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-local-inserted-sibling",
+      "group": "editorial",
+      "note": "A local sibling inserted between mapped blocks survives an update.",
+      "design": [
+        {
+          "op": "setField",
+          "id": "btn-secondary-01",
+          "path": "label",
+          "value": "Details"
+        }
+      ],
+      "wordpress": [
+        {
+          "op": "insertSibling",
+          "after": "btn-primary-01",
+          "key": "local-inserted",
+          "text": "Added by editor"
+        }
+      ],
+      "expect": {
+        "changed": [
+          {
+            "id": "btn-secondary-01",
+            "paths": [
+              "label"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-locked-block",
+      "group": "editorial",
+      "note": "A content-locked block is skipped.",
+      "design": [
+        {
+          "op": "setField",
+          "id": "btn-secondary-01",
+          "path": "label",
+          "value": "Details"
+        }
+      ],
+      "wordpress": [
+        {
+          "op": "lock",
+          "occurrence": "btn-secondary-01",
+          "lock": {
+            "content": true
+          }
+        }
+      ],
+      "expect": {
+        "skipped": [
+          {
+            "id": "btn-secondary-01",
+            "path": "label",
+            "reason": "locked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-locked-descendant",
+      "group": "editorial",
+      "note": "A block inside a locked parent is skipped.",
+      "design": [
+        {
+          "op": "setField",
+          "id": "btn-secondary-01",
+          "path": "label",
+          "value": "Details"
+        }
+      ],
+      "wordpress": [
+        {
+          "op": "lockParent",
+          "occurrence": "btn-secondary-01",
+          "lock": {
+            "content": true
+          }
+        }
+      ],
+      "expect": {
+        "skipped": [
+          {
+            "id": "btn-secondary-01",
+            "path": "label",
+            "reason": "locked-ancestor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-synced-pattern",
+      "group": "editorial",
+      "note": "A block inside a synced pattern is never edited from here.",
+      "design": [
+        {
+          "op": "setField",
+          "id": "btn-secondary-01",
+          "path": "label",
+          "value": "Details"
+        }
+      ],
+      "wordpress": [
+        {
+          "op": "wrapSynced",
+          "occurrence": "btn-secondary-01"
+        }
+      ],
+      "expect": {
+        "skipped": [
+          {
+            "id": "btn-secondary-01",
+            "path": "label",
+            "reason": "synced-pattern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-deleted-local-target",
+      "group": "editorial",
+      "note": "A block the editor deleted is not recreated.",
+      "design": [
+        {
+          "op": "setField",
+          "id": "btn-secondary-01",
+          "path": "label",
+          "value": "Details"
+        }
+      ],
+      "wordpress": [
+        {
+          "op": "deleteBlock",
+          "occurrence": "btn-secondary-01"
+        }
+      ],
+      "expect": {
+        "skipped": [
+          {
+            "id": "btn-secondary-01",
+            "path": "label",
+            "reason": "deleted-local-target"
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-skipped-field",
+      "group": "editorial",
+      "note": "A field the editor chose to skip is not applied.",
+      "design": [
+        {
+          "op": "setField",
+          "id": "btn-secondary-01",
+          "path": "label",
+          "value": "Details"
+        }
+      ],
+      "skipFields": [
+        {
+          "id": "btn-secondary-01",
+          "path": "label"
+        }
+      ],
+      "expect": {
+        "skipped": [
+          {
+            "id": "btn-secondary-01",
+            "path": "label",
+            "reason": "field-skipped"
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-acknowledged-divergence",
+      "group": "editorial",
+      "note": "A previously acknowledged divergence is not re-raised.",
+      "design": [
+        {
+          "op": "setField",
+          "id": "btn-secondary-01",
+          "path": "label",
+          "value": "Details"
+        }
+      ],
+      "wordpress": [
+        {
+          "op": "setField",
+          "occurrence": "btn-secondary-01",
+          "path": "label",
+          "value": "Mine"
+        }
+      ],
+      "acknowledged": [
+        {
+          "id": "btn-secondary-01",
+          "path": "label",
+          "local": "Mine",
+          "design": "Details"
+        }
+      ],
+      "expect": {
+        "acknowledged": [
+          {
+            "id": "btn-secondary-01",
+            "path": "label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-acknowledgement-is-value-specific",
+      "group": "editorial",
+      "note": "A new local value after an acknowledgement is a fresh conflict.",
+      "design": [
+        {
+          "op": "setField",
+          "id": "btn-secondary-01",
+          "path": "label",
+          "value": "Details"
+        }
+      ],
+      "wordpress": [
+        {
+          "op": "setField",
+          "occurrence": "btn-secondary-01",
+          "path": "label",
+          "value": "Mine again"
+        }
+      ],
+      "acknowledged": [
+        {
+          "id": "btn-secondary-01",
+          "path": "label",
+          "local": "Mine",
+          "design": "Details"
+        }
+      ],
+      "expect": {
+        "conflicts": [
+          {
+            "id": "btn-secondary-01",
+            "path": "label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-locked-removal",
+      "group": "editorial",
+      "note": "A removal-locked block is not removed.",
+      "design": [
+        {
+          "op": "remove",
+          "id": "btn-secondary-01"
+        }
+      ],
+      "wordpress": [
+        {
+          "op": "lock",
+          "occurrence": "btn-secondary-01",
+          "lock": {
+            "remove": true
+          }
+        }
+      ],
+      "expect": {
+        "skipped": [
+          {
+            "id": "btn-secondary-01",
+            "path": null,
+            "reason": "locked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-locked-move",
+      "group": "editorial",
+      "note": "A move-locked block is not reordered.",
+      "design": [
+        {
+          "op": "order",
+          "order": [
+            "btn-secondary-01",
+            "btn-primary-01"
+          ]
+        }
+      ],
+      "wordpress": [
+        {
+          "op": "lock",
+          "occurrence": "btn-primary-01",
+          "lock": {
+            "move": true
+          }
+        }
+      ],
+      "expect": {
+        "skipped": [
+          {
+            "id": null,
+            "path": null,
+            "reason": "locked-move"
+          }
+        ]
+      }
+    }
+  ]
+}
