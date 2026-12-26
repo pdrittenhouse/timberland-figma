@@ -1,17 +1,17 @@
 # Dependency ledger • 2026-12-25
 
-Verified by physical path, git status -sb, git rev-parse HEAD, origin URL and Composer reflection. Natural Rose Local root is outside Git. Branch tracking reflects local remote refs at intake, not a fresh fetch. Origins under pdrittenhouse follow the checkout names except Natural-Rose-WP. No checkout switch.
+Verified by physical path, git status -sb, git rev-parse HEAD, origin URL and Composer reflection. Natural Rose Local root is outside Git. Origins under pdrittenhouse follow the checkout names except Natural-Rose-WP. No checkout switch.
 
-| Checkout | Branch | Input HEAD | Local differences |
-|---|---|---|---|
-| timberland | perf/remediation | 2f38975406218e80e04837062520ac1224a8bddd | 85 tracked including lockfiles, block CSS and sw.js |
-| timberland-starter | perf/remediation | 6dcc1455fcb55fef2d85fd199ead37b434fd6773 | composer.json path repository |
-| natural-rose | main | d1075ed3c6cd4f663c1e105a345632ff0718df31 | untracked .lighthouseci/ |
-| timberland-extended | perf/remediation | 5f203feaf1cd76237a99092d401b0051ed1428cc | clean |
-| timberland-figma | main | f744ecc20cd037e1b69d98b1cc7ce1103abd489f | clean, planning docs |
-| timberland-ai-page-builder | test/markup-validator | 766958101e5e02e6856ff042d962981bb157a7e0 | clean |
-| pattern-assets-manager | main | 72af6a21d2158dc0b85c624a38374e7367c2655a | clean |
-| timberland-devkit | main | ab3300aeb80cf9ccdd13aa730093e5a5ee97ab38 | ahead five, separate delegation tools, no runtime dependency identified |
+| Checkout | Input HEAD | Local differences |
+|---|---|---|
+| timberland | 2f38975406218e80e04837062520ac1224a8bddd | 85 tracked including lockfiles, block CSS and sw.js |
+| timberland-starter | 6dcc1455fcb55fef2d85fd199ead37b434fd6773 | composer.json path repository |
+| natural-rose | d1075ed3c6cd4f663c1e105a345632ff0718df31 | untracked .lighthouseci/ |
+| timberland-extended | 5f203feaf1cd76237a99092d401b0051ed1428cc | clean |
+| timberland-figma | f744ecc20cd037e1b69d98b1cc7ce1103abd489f | clean, planning docs |
+| timberland-ai-page-builder | 766958101e5e02e6856ff042d962981bb157a7e0 | clean |
+| pattern-assets-manager | 72af6a21d2158dc0b85c624a38374e7367c2655a | clean |
+| timberland-devkit | ab3300aeb80cf9ccdd13aa730093e5a5ee97ab38 | ahead five, separate delegation tools, no runtime dependency identified |
 
 ## Effective installation
 

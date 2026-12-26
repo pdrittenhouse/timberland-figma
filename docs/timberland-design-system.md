@@ -164,7 +164,7 @@ Release requires passing schema, sync, editor round-trip, accessibility, respons
 
 ## 8. Design Sync handoff
 
-The optional [Figma Design Sync specification](https://github.com/pdrittenhouse/timberland-ai-page-builder/blob/test/markup-validator/docs/FIGMA-DESIGN-SYNC.md) extends the use of page intent beyond initial import. The standalone pilot still ends at diff-only reimport. Ongoing checks, policies, selective updates, history and rollback belong to AI Page Builder. The Figma plugin does not need a WordPress connection to export.
+The optional Figma Design Sync specification (timberland-ai-page-builder repository, `markup-validator/docs/FIGMA-DESIGN-SYNC.md`) extends the use of page intent beyond initial import. The standalone pilot still ends at diff-only reimport. Ongoing checks, policies, selective updates, history and rollback belong to AI Page Builder. The Figma plugin does not need a WordPress connection to export.
 
 ### Proposed sync extension 1.0
 

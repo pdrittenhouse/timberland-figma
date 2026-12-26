@@ -1,0 +1,56 @@
+{
+  "sync": {
+    "version": "1.0",
+    "source": {
+      "fileKey": "fixture",
+      "rootNode": "10:1",
+      "revision": null,
+      "captureTime": "2026-12-25T00:00:00Z",
+      "origin": "designer-export"
+    },
+    "regions": [
+      {
+        "id": "hero",
+        "coverage": "partial"
+      },
+      {
+        "id": "hero-actions",
+        "parent": "hero",
+        "coverage": "partial"
+      }
+    ],
+    "occurrences": [
+      {
+        "id": "btn-primary-01",
+        "displayName": "Button / Primary",
+        "parent": "hero-actions",
+        "component": "timberland/block/button",
+        "componentRevision": "1",
+        "viewportNodes": {
+          "desktop": "10:8",
+          "mobile": "20:5"
+        },
+        "anchors": {
+          "previous": null
+        },
+        "fields": [
+          {
+            "path": "label",
+            "category": "content",
+            "value": "View"
+          },
+          {
+            "path": "link.url",
+            "category": "content",
+            "value": "/shop"
+          },
+          {
+            "path": "variant",
+            "category": "settings",
+            "value": "primary"
+          }
+        ]
+      }
+    ]
+  }
+}

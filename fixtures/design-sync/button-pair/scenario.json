@@ -1,0 +1,25 @@
+{
+  "format": "design-sync-fixture-1",
+  "description": "Synthetic. Two instances of one ordinary button in a valid container, one local sibling, one locked paragraph. No Figma content, no credentials.",
+  "wordpress": {
+    "post_type": "page",
+    "post_status": "draft",
+    "children": [
+      {"block": "core/paragraph", "local": true, "text": "Local introduction"},
+      {"block": "core/group", "children": [
+        {"block": "acf/button", "occurrence": "btn-primary-01", "metadata": {"taipbId": "11111111111111111111111111111111"}, "label": "View"},
+        {"block": "core/paragraph", "local": true, "text": "Local note"},
+        {"block": "acf/button", "occurrence": "btn-secondary-01", "metadata": {"taipbId": "22222222222222222222222222222222"}, "label": "View"}
+      ]},
+      {"block": "core/paragraph", "lock": {"move": true, "remove": true}, "text": "Protected"}
+    ]
+  },
+  "runs": [
+    {"export": "unchanged-recapture.export.json", "expect": {"changed": [], "moved": [], "conflicts": [], "refused": []}, "note": "Capture time and display names are excluded from comparison."},
+    {"export": "moved-instance.export.json", "expect": {"changed": [], "moved": ["btn-secondary-01", "btn-primary-01"], "conflicts": [], "refused": []}, "note": "Order is reported separately from field changes."},
+    {"export": "label-changed.export.json", "expect": {"changed": [{"id": "btn-secondary-01", "paths": ["label"]}], "moved": [], "conflicts": [], "refused": []}, "note": "Only the secondary label is proposed. The local sibling is untouched."},
+    {"export": "label-changed.export.json", "local": {"btn-secondary-01": {"label": "Details"}}, "expect": {"changed": [], "moved": [], "conflicts": [{"id": "btn-secondary-01", "path": "label"}], "refused": []}, "note": "Divergent local edit is a conflict, never an overwrite."},
+    {"export": "duplicate-identity.export.json", "expect": {"changed": [], "moved": [], "conflicts": [], "refused": ["duplicate-identity"]}, "note": "A copied instance that kept its ID is refused and flagged for remapping."},
+    {"export": "partial-coverage.export.json", "expect": {"changed": [], "moved": [], "conflicts": [], "refused": [], "removals": "none"}, "note": "A partial export implies no removal outside its verified coverage."}
+  ]
+}

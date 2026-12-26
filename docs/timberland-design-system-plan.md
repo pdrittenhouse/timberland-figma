@@ -135,7 +135,7 @@ Prioritize additional components by observed project use and manual correction t
 
 ## Design Sync coordination
 
-These tasks support the optional [AI Page Builder sync plan](https://github.com/pdrittenhouse/timberland-ai-page-builder/blob/test/markup-validator/docs/FIGMA-DESIGN-SYNC-PLAN.md). They supplement the standalone milestones. Track the extra effort separately from the 28–46 person-day estimate. No AI plugin installation is required to release the standalone design system.
+These tasks support the optional AI Page Builder sync plan (timberland-ai-page-builder repository, `markup-validator/docs/FIGMA-DESIGN-SYNC-PLAN.md`). They supplement the standalone milestones. Track the extra effort separately from the 28–46 person-day estimate. No AI plugin installation is required to release the standalone design system.
 
 | Milestone | Figma and framework deliverable | Sync consumer |
 | --- | --- | --- |

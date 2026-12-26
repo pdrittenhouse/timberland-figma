@@ -33,7 +33,7 @@ From framework root, PHP 8.3.7 and PHPUnit 10.5.67, Node 22.23.5
     node --test src/tools/lib/{block-schema,pattern-schema,schema-acf-roots,schema-doc}.test.mjs
     node --test webpack-plugins/{AiManifestPlugin,PatternManifestPlugin}.test.mjs
 
-**Verified** 92 filtered tests with 340 assertions included in 429 passing tests with 1,185 assertions. Node 56 and 17 passed. No failures in these suites. No WordPress integration claim. See [Builder regression log](https://github.com/pdrittenhouse/timberland-ai-page-builder/blob/test/markup-validator/docs/audits/FS-01-REGRESSION-BASELINE.md) for resolved layout failures.
+**Verified** 92 filtered tests with 340 assertions included in 429 passing tests with 1,185 assertions. Node 56 and 17 passed. No failures in these suites. No WordPress integration claim. See Builder regression log (timberland-ai-page-builder repository, `markup-validator/docs/audits/FS-01-REGRESSION-BASELINE.md`) for resolved layout failures.
 
 ## Repeatable acceptance protocol
 

@@ -4,7 +4,7 @@
 
 **Proceed with evidence collection. Hold implementation acceptance.** Existing discovery, build and editing tools cover much of the plumbing. The durable translation and comparison layer is missing. A working reader and a passing validator cannot establish identity or permission to overwrite anything.
 
-[Baseline and test protocol](DS-01-INFRASTRUCTURE-AUDIT.md) · [checkout keys](CROSS-REPOSITORY-DEPENDENCIES.md) · [detailed Builder matrix](https://github.com/pdrittenhouse/timberland-ai-page-builder/blob/test/markup-validator/docs/audits/FS-01-DESIGN-SYNC-READINESS.md). T = Timberland, F = timberland-figma, B = Builder. PHP evidence under T/src or B/includes unless qualified.
+[Baseline and test protocol](DS-01-INFRASTRUCTURE-AUDIT.md) · [checkout keys](CROSS-REPOSITORY-DEPENDENCIES.md) · detailed Builder matrix (timberland-ai-page-builder repository, `markup-validator/docs/audits/FS-01-DESIGN-SYNC-READINESS.md`). T = Timberland, F = timberland-figma, B = Builder. PHP evidence under T/src or B/includes unless qualified.
 
 |Capability|Current implementation|Repository|Evidence|Verification status|Reuse strategy|Missing work|Risk|Milestone|
 |---|---|---|---|---|---|---|---|---|
