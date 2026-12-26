@@ -49,9 +49,12 @@ The first end-to-end checkpoint is DS-05 at 17–28 person-days. Stop expanding 
 
 ## DS-01 · Establish a reproducible baseline
 
+**Partial.** [Audit and remaining gates](audits/DS-01-INFRASTRUCTURE-AUDIT.md) · [Readiness and revised estimates](audits/IMPLEMENTATION-READINESS.md). Isolated builds, editor and rendered evidence, paired Figma identity and rights approval remain open.
+
 - [ ] Record framework, starter, child and active plugin revisions, selected build owner, WordPress/ACF versions, post context and editor role. Verify the active parent and child through runtime evidence.
 - [ ] Build the selected tiers in isolation. Capture baseline tests, registered blocks, allowed editor choices, Twig winners, rendered output, query counts and frontend assets. Record how to repeat each check with identical fixtures and cache state.
-- [ ] Audit existing framework schema and discovery APIs. Identify missing checks for ACF fields, parent restrictions and editor permissions. Plan a framework-owned read-only inventory using current WordPress registrations and effective tier artifacts. Recompute it after a fresh request and reject stale results.
+- [x] Audit existing framework schema and discovery APIs. Identify missing checks for ACF fields, parent restrictions and editor permissions. Plan a framework-owned read-only inventory using current WordPress registrations and effective tier artifacts.
+- [ ] Recompute the inventory after a fresh request and reject stale results.
 - [ ] Reconcile the observed 41 framework block directories, 41 child manifest entries and 48 starter manifest entries. Investigate feature, highlight-grid, logo-grid, logo-slider, price, promo and traveling-cta individually. Record source, active registration, inserter eligibility, schema owner, build freshness and disposition. Treat the starter's 59 AI patterns as a separate inventory.
 - [ ] Inspect child menu styles, branding assets, header variants and front-page wrapper. Capture current rendered colors, fonts, responsive containers and actual Twig winners. Compare production CSS with compiled tokens and theme.json.
 - [ ] Test a published instance in a separate consuming file, a renamed instance, nested swaps and variable aliases. Verify stable identity and field availability through the Figma plugin API. Document permission limits and unavailable data.
