@@ -1,5 +1,7 @@
 # DS-01 • Can a server recognize a designed occurrence?
 
+[Verification closeout](DS-01-VERIFICATION-CLOSEOUT.md) supersedes the initial access and build findings below. Direct canvas access succeeded. Published-instance parity and WordPress acceptance remain open.
+
 **Documented only** for the proposed Timberland bridge. Official references checked 2026-12-25. **Blocked** for a real round trip. No approved library/consumer specimen or frame reference accompanied the audit, no FIGMA_TOKEN in the shell and no plugin implementation in this repository. A connected WordPress reader and stored media references do not identify an authorized test frame. No customer design was queried.
 
 ## Critical finding

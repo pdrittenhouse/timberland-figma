@@ -1,5 +1,7 @@
 # DS-01 • Infrastructure audit
 
+[Verification closeout](DS-01-VERIFICATION-CLOSEOUT.md) supersedes the initial access and build findings below. Direct canvas access succeeded. Published-instance parity and WordPress acceptance remain open.
+
 **Partial** as of 2026-12-25. The installation supports investigation. Library publication, unattended matching and draft writes remain gated. [Revisions and dependencies](CROSS-REPOSITORY-DEPENDENCIES.md) · [token inventory](DS-01-TOKEN-INVENTORY.md) · [component inventory](DS-01-COMPONENT-INVENTORY.md) · [Figma feasibility](DS-01-FIGMA-CAPABILITIES.md) · [pilot](DS-01-NATURAL-ROSE-PILOT.md) · [capability matrix and decisions](IMPLEMENTATION-READINESS.md).
 
 Verified means exercised only at the stated boundary. Implemented means executable source seen. Partial means only some requirements exist. Documented only means no implementation identified beyond the specification or vendor documentation. Missing means no corresponding capability found. Blocked describes an unavailable test prerequisite. Uncertain marks conflicting or insufficient evidence. Reuse is a separate recommendation.
