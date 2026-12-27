@@ -2,7 +2,7 @@
 
 **Decision: CONDITIONAL.** The standalone design-system foundation (tokens, components, tier selection, clean and reproducible builds, runtime registration) is verified. The identity gate that Design Sync depends on is **Partial**: the owner's 2026-12-27 run measured plugin-data and component-key behaviour on synthetic files, but Variables REST access returned 403. Nothing is pushed; all work is in local commits.
 
-Reports: [build reproducibility](DS-01-BUILD-REPRODUCIBILITY.md) · [runtime component matrix](DS-01-RUNTIME-COMPONENT-MATRIX.md) · [Figma identity experiment](DS-01-FIGMA-IDENTITY-EXPERIMENT.md) · [token inventory](DS-01-TOKEN-INVENTORY.md) · [earlier closeout, superseded where marked](DS-01-VERIFICATION-CLOSEOUT.md). The plugin-side companion is `docs/audits/FS-01-FINAL-CLOSEOUT.md` in the timberland-ai-page-builder repository.
+Reports: [identity findings summary for review](DS-01-IDENTITY-FINDINGS-SUMMARY.md) · [build reproducibility](DS-01-BUILD-REPRODUCIBILITY.md) · [runtime component matrix](DS-01-RUNTIME-COMPONENT-MATRIX.md) · [Figma identity experiment](DS-01-FIGMA-IDENTITY-EXPERIMENT.md) · [token inventory](DS-01-TOKEN-INVENTORY.md) · [earlier closeout, superseded where marked](DS-01-VERIFICATION-CLOSEOUT.md). The plugin-side companion is `docs/audits/FS-01-FINAL-CLOSEOUT.md` in the timberland-ai-page-builder repository.
 
 ## Acceptance matrix
 
