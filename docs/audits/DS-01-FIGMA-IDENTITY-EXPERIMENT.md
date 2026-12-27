@@ -30,15 +30,15 @@ One run against two new synthetic files (`DS01 Library`, published; `DS01 Consum
 
 | Question | Observed |
 |---|---|
-| Does default REST return plugin data? | No. 0 of 21 probe nodes carried it by default. |
-| Shared plugin data over REST | Returned for every probe when requested with `plugin_data=shared` (21 of 21). |
-| Plugin-specific data over REST | Returned for every probe when requested with the plugin ID (21 of 21). The plugin ID is required. |
+| Does default REST return plugin data? | No. 0 of 16 probe nodes carried it by default. |
+| Shared plugin data over REST | Returned for every probe when requested with `plugin_data=shared` (16 of 16). |
+| Plugin-specific data over REST | Returned for every probe when requested with the plugin ID (16 of 16). The plugin ID is required. |
 | Instance to published component key | All 9 consumer instances resolve: REST `componentId` maps through the components endpoint to the key the Plugin API reports (9 of 9). |
 | Rename | Shared marker and key both survive. |
 | Move into another frame | Shared marker and key both survive. |
 | Duplicate | The copy carries the original's marker. Colliding markers: `first`, `second`, `Square`, `Circle`. A marker alone cannot tell original from copy. |
 | Detach | Becomes a FRAME with no component key; it still carries the instance's marker (`second`). The marker would wrongly suggest it is still linked. |
-| Overrides, variable bindings | Overrides appear in REST (1 on each overridden instance). Variable bindings (`boundVariables`) appear in REST (1 on each bound node), including on the detached frame. |
+| Overrides, variable bindings | Overrides appear in REST (on 5 of 9 consumer instances). Variable bindings (`boundVariables`) appear in REST (1 on each bound node), including on the detached frame. |
 | Variables REST (`variables/local`) | 403 for both files. Not determined whether the plan or the token scope caused it. |
 
 Tool limitation, not a finding: for the three library COMPONENT nodes `component_key_rest` is null because the tool resolves keys from an instance's `componentId`; component-node keys were read from the Plugin API only.
