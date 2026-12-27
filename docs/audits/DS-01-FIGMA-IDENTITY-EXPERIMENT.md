@@ -1,6 +1,6 @@
 # DS-01 Figma identity experiment • 2026-12-26, run 2026-12-27
 
-**Partial.** The owner ran the experiment on 2026-12-27 against two new synthetic files ([results](#results-2026-12-27)). Plugin-data and component-key behaviour is now measured; Variables REST access is not (403). The paragraph below describes the state before that run.
+**Partial.** The owner ran the experiment on 2026-12-27 against two new synthetic files ([results](#results-2026-12-27)). Most plugin-data and component-key behaviour is measured, each result classed separately; rename continuity is not established, occurrence identity is not designed or tested, and Variables REST access is Blocked (403). The paragraph below describes the state before that run.
 
 Before the run: blocked on actions only the owner can take. Nothing here was identity proof. The existing Natural Rose Figma file was read earlier (read-only) and is unsuitable: 2,215 nodes carry variable bindings and 312 have image fills, but it has no component instances, no shared plugin data and the Variables REST API returns 403. It was not modified.
 
@@ -26,32 +26,56 @@ No credential goes in chat or in a file in this repository.
 
 ## Results (2026-12-27)
 
-One run against two new synthetic files (`DS01 Library`, published; `DS01 Consumer`, with the library enabled), read through a development plugin and the read-only REST tool. Raw output: [`figma-identity-result.json`](figma-identity-result.json) (probe names, markers and component keys only; no token, file key or file content). One run on one account; not repeated.
+One run against two new synthetic files (a published library, and a consumer with the library enabled), read through a development plugin and the read-only REST tool. Raw output: [`figma-identity-result.json`](figma-identity-result.json) (probe names, markers and component keys only; no token, file key or file content). One run on one account; not repeated. **Overall: Partial.** Each measured result carries its own class below; the overall class is not an average of them.
 
-| Question | Observed |
+### Measured results, classified separately
+
+| # | Result | Class |
+|---|---|---|
+| 1 | Default REST returns no plugin data (0 of 16 probe nodes). | Verified (one run, synthetic) |
+| 2 | Shared plugin data is returned with `plugin_data=shared`; plugin-specific data only with the plugin ID (16 of 16 each). | Verified (one run, synthetic) |
+| 3 | An instance's `componentId` resolves to a published component key through the `components` map in the file response (the tool reads the file at `depth=6`). 9 of 9 consumer instances matched the key the Plugin API reported. | Verified (one run, synthetic) |
+| 4 | The separate `/components` endpoint answered 200 but the comparison does not consume it. | Not used (no claim made) |
+| 5 | Move into another frame: marker and key both survive. The marker was assigned before the move, so this is a genuine before-and-after. | Verified (one run, synthetic) |
+| 6 | Rename continuity. The probe renames the instance and only then assigns its marker, and the key is read once after renaming. There is no before-and-after reading. | **Uncertain: not tested as previously claimed** |
+| 7 | Duplicate: the copy carries the original's marker. Colliding markers: `first`, `second`, and the nested `Square` and `Circle`. | Verified (one run, synthetic) |
+| 8 | Detach: the node becomes a FRAME, the REST node has no `componentId`, and it keeps the marker. | Verified (one run, synthetic) |
+| 9 | Telling a detached node apart from a node whose identity evidence is inaccessible or incomplete (missing from the components map, permission-limited, or cut off by the `depth=6` read). | Missing |
+| 10 | Overrides appear in REST on 5 of 9 consumer instances; `boundVariables` appears on each bound node, including the detached frame. | Verified (one run, synthetic) |
+| 11 | Variables REST (`variables/local`) returned 403 for both files. Plan limit versus token scope is undetermined. | Blocked |
+| 12 | Library COMPONENT nodes show no REST key in the result: a tool limitation (keys are resolved from an instance's `componentId`), not a finding about Figma. | Tool limitation |
+
+### What this supports, and what it does not
+
+* **Published component recognition.** Component key plus node type is acceptable for recognising which published component an instance points to (results 3, 5, 8). It is not an identity for a particular occurrence.
+* **Occurrence identity is a separate thing and is not established.** Two nodes can share a marker (result 7) and a detached node keeps its marker (result 8), so a marker, a key, or both cannot name one placed occurrence. A separate occurrence identifier, assigned by the synchronisation and recorded in a versioned binding, is required (see the next section). Nothing in this run tests such an identifier.
+* **Detached is a state that needs a person.** A node with no `componentId` is reported as detached and review-required. It is a different state from identity evidence that could not be read (result 9), which must not be reported as detachment.
+* **Variables.** Structured Plugin API exports are the primary interchange for variables. REST Variables access is optional, and its 403 stays Blocked.
+
+## Provisional identity contract (design requirement, not implemented, not tested)
+
+1. **Recognition** = component key + node type, with the binding's library or component version recorded alongside.
+2. **Occurrence identity** = a separate identifier per placed occurrence, written by the synchronisation (shared plugin data) and recorded in the binding. Two live nodes presenting the same occurrence identifier are a duplicate-occurrence state and need review; the marker is never the sole identity.
+3. **Versioned component bindings** record the occurrence identifier, component key, node type, a binding schema version and an export schema version. A reader refuses a schema major version it does not know, and states the refusal.
+4. **States:** linked, detached (review required), identity unreadable (review required, reported as such, never as detached), duplicate occurrence (review required).
+5. **Variables** come from a structured, versioned Plugin API export (collections, modes, variables, aliases). REST Variables is an optional cross-check only.
+
+## Remaining verification requirements (acceptance gates for automatic synchronisation)
+
+Automatic synchronisation is not accepted until each of these has a recorded run. The identity design and fixtures may proceed without them; acceptance may not.
+
+| Gate | What to run |
 |---|---|
-| Does default REST return plugin data? | No. 0 of 16 probe nodes carried it by default. |
-| Shared plugin data over REST | Returned for every probe when requested with `plugin_data=shared` (16 of 16). |
-| Plugin-specific data over REST | Returned for every probe when requested with the plugin ID (16 of 16). The plugin ID is required. |
-| Instance to published component key | All 9 consumer instances resolve: REST `componentId` maps through the components endpoint to the key the Plugin API reports (9 of 9). |
-| Rename | Shared marker and key both survive. |
-| Move into another frame | Shared marker and key both survive. |
-| Duplicate | The copy carries the original's marker. Colliding markers: `first`, `second`, `Square`, `Circle`. A marker alone cannot tell original from copy. |
-| Detach | Becomes a FRAME with no component key; it still carries the instance's marker (`second`). The marker would wrongly suggest it is still linked. |
-| Overrides, variable bindings | Overrides appear in REST (on 5 of 9 consumer instances). Variable bindings (`boundVariables`) appear in REST (1 on each bound node), including on the detached frame. |
-| Variables REST (`variables/local`) | 403 for both files. Not determined whether the plan or the token scope caused it. |
+| Rename, before and after | Assign a marker to an instance, read it, rename the instance, read again; repeat with the main component renamed in the library and the library republished. |
+| Library republish | Change and republish the library; confirm component keys, instance links and bindings in the consumer afterwards. |
+| Component restructure | Move or restructure the main component (nested change, property add or remove) and republish; read the consumer. |
+| Variants | A variant set: key per variant versus per set, variant switch on an instance, property overrides. |
+| Nested override | An override inside a nested instance, readable and attributable to the right occurrence. |
+| Duplicate frame | Duplicate a frame that contains several marked instances; show the identifier collisions and that they are detected. |
+| Detached versus unreadable | Produce a genuinely detached node and an inaccessible or incomplete identity read (for example a component missing from the map, or a read cut off by depth), and show the two states are distinguished. |
+| Variables access | Resolve the 403 (plan or scope), or confirm the Plugin API export as the only variable source. |
 
-Tool limitation, not a finding: for the three library COMPONENT nodes `component_key_rest` is null because the tool resolves keys from an instance's `componentId`; component-node keys were read from the Plugin API only.
-
-### What this supports
-
-* Component-key continuity (instance `componentId` to published key) survives rename and move and is readable over REST. It is the usable identity channel for instances.
-* Plugin data is readable over REST only on explicit request, and a marker is copied by duplication and by detach. A marker may be used as an additional hint but must not be the sole identity: it needs the component key (and type) alongside it.
-* Not shown: behaviour under library republish, component rename or restructure, variants, or a consumer in a different team; Variables REST content; whether the 403 is a plan limit.
-
-Classification: Plugin, shared and REST channels in real Figma, Verified (synthetic, one run). Published component key continuity, Verified (rename and move, instances). Rename, move, duplicate, detach, Verified. Variables REST access, Blocked (403). Automatic synchronisation feasibility, Partial.
-
-## Classification before the run
+## Classification before the run (historical)
 
 | Capability | Class |
 |---|---|
