@@ -1,0 +1,3722 @@
+{
+  "format": "component-matrix-1",
+  "generatedFrom": {
+    "framework": "timberland",
+    "starter": "timberland-starter",
+    "child": "natural-rose",
+    "extended": "timberland-extended"
+  },
+  "counts": {
+    "total": 51,
+    "inManifest": 51,
+    "byKind": {
+      "framework": 33,
+      "framework+extended-override": 7,
+      "extended-new": 10,
+      "framework+override": 1
+    },
+    "registeredExtendedSelected": 51,
+    "registeredExtendedNotSelected": 41
+  },
+  "rows": [
+    {
+      "slug": "accordion",
+      "registeredName": "acf/accordion",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/accordion"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-accordion.json",
+          "key": "group_6339e5d8bd527",
+          "active": true,
+          "total": 6,
+          "data": 6,
+          "clones": 3,
+          "appliesTo": [
+            "acf/accordion"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 24,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 24,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 24,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "accordion-item",
+      "registeredName": "acf/accordion-item",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/accordion-item"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": [
+          "acf/accordion"
+        ],
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-accordion-item.json",
+          "key": "group_633a626c4f49b",
+          "active": true,
+          "total": 7,
+          "data": 7,
+          "clones": 3,
+          "appliesTo": [
+            "acf/accordion-item"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 122,
+        "inserter": true,
+        "parent": [
+          "acf/accordion"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 122,
+        "inserter": true,
+        "parent": [
+          "acf/accordion"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 122,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "alert",
+      "registeredName": "acf/alert",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/alert"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-alert.json",
+          "key": "group_696ef00d39157",
+          "active": true,
+          "total": 11,
+          "data": 11,
+          "clones": 2,
+          "appliesTo": [
+            "acf/alert"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 13,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 13,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 13,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "branding",
+      "registeredName": "acf/branding",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/branding"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-branding.json",
+          "key": "group_648a0de8d7998",
+          "active": true,
+          "total": 20,
+          "data": 20,
+          "clones": 6,
+          "appliesTo": [
+            "acf/branding"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 51,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 51,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 51,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "breadcrumb",
+      "registeredName": "acf/breadcrumb",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/breadcrumb"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-breadcrumb.json",
+          "key": "group_648108f097945",
+          "active": true,
+          "total": 8,
+          "data": 8,
+          "clones": 0,
+          "appliesTo": [
+            "acf/breadcrumb"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 8,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 8,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 8,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "button",
+      "registeredName": "acf/button",
+      "owner": "framework",
+      "kind": "framework+extended-override",
+      "tiers": [
+        "framework",
+        "plugin"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [
+        "plugin"
+      ],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "framework:src/templates/blocks/button",
+        "timberland-extended:src/templates/blocks/button"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": null
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-button.json",
+          "key": "group_6351b75f0ddc5",
+          "active": true,
+          "total": 1,
+          "data": 1,
+          "clones": 1,
+          "appliesTo": [
+            "acf/button"
+          ]
+        },
+        "plugin": {
+          "file": "src/acf-json/block-button.json",
+          "key": "group_6351b75f0ddc5",
+          "active": true,
+          "total": 32,
+          "data": 32,
+          "clones": 1,
+          "appliesTo": [
+            "acf/button"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": {
+        "framework": 1,
+        "plugin": 32,
+        "sameKey": true
+      },
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 181,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 150,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 150,
+        "installResolvedProperties": 181,
+        "listedAsOverridden": true
+      }
+    },
+    {
+      "slug": "button-group",
+      "registeredName": "acf/button-group",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/button-group"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-button-group.json",
+          "key": "group_63365b18b35ee",
+          "active": true,
+          "total": 12,
+          "data": 12,
+          "clones": 5,
+          "appliesTo": [
+            "acf/button-group"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 37,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 37,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 37,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "button-text",
+      "registeredName": "acf/button-text",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/button-text"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": [
+          "acf/button"
+        ],
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-button-text.json",
+          "key": "group_63532ac1875e8",
+          "active": true,
+          "total": 1,
+          "data": 1,
+          "clones": 0,
+          "appliesTo": [
+            "acf/button-text"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 1,
+        "inserter": true,
+        "parent": [
+          "acf/button"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 1,
+        "inserter": true,
+        "parent": [
+          "acf/button"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 1,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "card",
+      "registeredName": "acf/card",
+      "owner": "framework",
+      "kind": "framework+extended-override",
+      "tiers": [
+        "framework",
+        "plugin"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [
+        "plugin"
+      ],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "framework:src/templates/blocks/card",
+        "timberland-extended:src/templates/blocks/card"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": null
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-card.json",
+          "key": "group_620837106a333",
+          "active": true,
+          "total": 47,
+          "data": 47,
+          "clones": 21,
+          "appliesTo": [
+            "acf/card"
+          ]
+        },
+        "plugin": {
+          "file": "src/acf-json/block-card.json",
+          "key": "group_620837106a333",
+          "active": true,
+          "total": 57,
+          "data": 57,
+          "clones": 26,
+          "appliesTo": [
+            "acf/card"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": {
+        "framework": 47,
+        "plugin": 57,
+        "sameKey": true
+      },
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 393,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 343,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 343,
+        "installResolvedProperties": 393,
+        "listedAsOverridden": true
+      }
+    },
+    {
+      "slug": "card-grid",
+      "registeredName": "acf/card-grid",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/card-grid"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-card-grid.json",
+          "key": "group_6394b0454b131",
+          "active": true,
+          "total": 18,
+          "data": 18,
+          "clones": 5,
+          "appliesTo": [
+            "acf/card-grid"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 44,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 44,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 44,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "column",
+      "registeredName": "acf/column",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/column"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": [
+          "acf/row"
+        ],
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-column.json",
+          "key": "group_623945d4162c9",
+          "active": true,
+          "total": 17,
+          "data": 17,
+          "clones": 10,
+          "appliesTo": [
+            "acf/column"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 68,
+        "inserter": true,
+        "parent": [
+          "acf/row"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 68,
+        "inserter": true,
+        "parent": [
+          "acf/row"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 68,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "copyright",
+      "registeredName": "acf/copyright",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/copyright"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-copyright.json",
+          "key": "group_65f8c51c39b76",
+          "active": true,
+          "total": 15,
+          "data": 15,
+          "clones": 3,
+          "appliesTo": [
+            "acf/copyright"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 19,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 19,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 19,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "feature",
+      "registeredName": "acf/feature",
+      "owner": "timberland-extended",
+      "kind": "extended-new",
+      "tiers": [
+        "plugin"
+      ],
+      "manifestLocation": "plugin",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "timberland-extended:src/templates/blocks/feature"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland-extended"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "plugin"
+      ],
+      "acfGroups": {
+        "plugin": {
+          "file": "src/acf-json/block-feature.json",
+          "key": "group_63ab6832cf76c",
+          "active": true,
+          "total": 31,
+          "data": 31,
+          "clones": 14,
+          "appliesTo": [
+            "acf/feature"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 227,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "wordpress"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": false
+      },
+      "schema": {
+        "baselineTier": "plugin",
+        "baselineProperties": 227,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "group",
+      "registeredName": "acf/group",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/group"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": [
+          "acf/button-group"
+        ],
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-group.json",
+          "key": "group_6362fce6629ac",
+          "active": true,
+          "total": 13,
+          "data": 13,
+          "clones": 0,
+          "appliesTo": [
+            "acf/group"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 13,
+        "inserter": true,
+        "parent": [
+          "acf/button-group"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 13,
+        "inserter": true,
+        "parent": [
+          "acf/button-group"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 13,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "hero-unit",
+      "registeredName": "acf/hero-unit",
+      "owner": "framework",
+      "kind": "framework+extended-override",
+      "tiers": [
+        "framework",
+        "plugin"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [
+        "plugin"
+      ],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "framework:src/templates/blocks/hero-unit",
+        "timberland-extended:src/templates/blocks/hero-unit"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": null
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-hero-unit.json",
+          "key": "group_63aa2488ba5a0",
+          "active": true,
+          "total": 54,
+          "data": 54,
+          "clones": 18,
+          "appliesTo": [
+            "acf/hero-unit"
+          ]
+        },
+        "plugin": {
+          "file": "src/acf-json/block-hero-unit.json",
+          "key": "group_63aa2488ba5a0",
+          "active": true,
+          "total": 65,
+          "data": 65,
+          "clones": 24,
+          "appliesTo": [
+            "acf/hero-unit"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": {
+        "framework": 54,
+        "plugin": 65,
+        "sameKey": true
+      },
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 348,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 299,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 299,
+        "installResolvedProperties": 348,
+        "listedAsOverridden": true
+      }
+    },
+    {
+      "slug": "highlight-grid",
+      "registeredName": "acf/highlight-grid",
+      "owner": "timberland-extended",
+      "kind": "extended-new",
+      "tiers": [
+        "plugin"
+      ],
+      "manifestLocation": "plugin",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "timberland-extended:src/templates/blocks/highlight-grid"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland-extended"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "plugin"
+      ],
+      "acfGroups": {
+        "plugin": {
+          "file": "src/acf-json/block-highlight-grid.json",
+          "key": "group_6548494fc38bd",
+          "active": true,
+          "total": 6,
+          "data": 6,
+          "clones": 1,
+          "appliesTo": [
+            "acf/highlight-grid"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 8,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "wordpress"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": false
+      },
+      "schema": {
+        "baselineTier": "plugin",
+        "baselineProperties": 8,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "icons",
+      "registeredName": "acf/icons",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/icons"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {},
+      "acfEffectiveTier": null,
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 43,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 43,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 43,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "image",
+      "registeredName": "acf/image",
+      "owner": "framework",
+      "kind": "framework+extended-override",
+      "tiers": [
+        "framework",
+        "plugin"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [
+        "plugin"
+      ],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "framework:src/templates/blocks/image",
+        "timberland-extended:src/templates/blocks/image"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": null
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-image.json",
+          "key": "group_67524a8c3e7d2",
+          "active": true,
+          "total": 25,
+          "data": 25,
+          "clones": 11,
+          "appliesTo": [
+            "acf/image"
+          ]
+        },
+        "plugin": {
+          "file": "src/acf-json/block-image.json",
+          "key": "group_67524a8c3e7d2",
+          "active": true,
+          "total": 29,
+          "data": 29,
+          "clones": 12,
+          "appliesTo": [
+            "acf/image"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": {
+        "framework": 25,
+        "plugin": 29,
+        "sameKey": true
+      },
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 110,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 103,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 103,
+        "installResolvedProperties": 110,
+        "listedAsOverridden": true
+      }
+    },
+    {
+      "slug": "jumbotron",
+      "registeredName": "acf/jumbotron",
+      "owner": "framework",
+      "kind": "framework+extended-override",
+      "tiers": [
+        "framework",
+        "plugin"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [
+        "plugin"
+      ],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "framework:src/templates/blocks/jumbotron",
+        "timberland-extended:src/templates/blocks/jumbotron"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": null
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-jumbotron.json",
+          "key": "group_639034a0434de",
+          "active": true,
+          "total": 40,
+          "data": 40,
+          "clones": 16,
+          "appliesTo": [
+            "acf/jumbotron"
+          ]
+        },
+        "plugin": {
+          "file": "src/acf-json/block-jumbotron.json",
+          "key": "group_639034a0434de",
+          "active": true,
+          "total": 50,
+          "data": 50,
+          "clones": 21,
+          "appliesTo": [
+            "acf/jumbotron"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": {
+        "framework": 40,
+        "plugin": 50,
+        "sameKey": true
+      },
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 329,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 282,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 282,
+        "installResolvedProperties": 329,
+        "listedAsOverridden": true
+      }
+    },
+    {
+      "slug": "link-group",
+      "registeredName": "acf/link-group",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/link-group"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-link-group.json",
+          "key": "group_63ba4ca551ac0",
+          "active": true,
+          "total": 16,
+          "data": 16,
+          "clones": 9,
+          "appliesTo": [
+            "acf/link-group"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 226,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 226,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 226,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "logo-grid",
+      "registeredName": "acf/logo-grid",
+      "owner": "timberland-extended",
+      "kind": "extended-new",
+      "tiers": [
+        "plugin"
+      ],
+      "manifestLocation": "plugin",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "timberland-extended:src/templates/blocks/logo-grid"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland-extended"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "plugin"
+      ],
+      "acfGroups": {
+        "plugin": {
+          "file": "src/acf-json/block-logo-grid.json",
+          "key": "group_63a659336bc63",
+          "active": true,
+          "total": 8,
+          "data": 8,
+          "clones": 2,
+          "appliesTo": [
+            "acf/logo-grid"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 13,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "wordpress"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": false
+      },
+      "schema": {
+        "baselineTier": "plugin",
+        "baselineProperties": 13,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "logo-slider",
+      "registeredName": "acf/logo-slider",
+      "owner": "timberland-extended",
+      "kind": "extended-new",
+      "tiers": [
+        "plugin"
+      ],
+      "manifestLocation": "plugin",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "timberland-extended:src/templates/blocks/logo-slider"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland-extended"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "plugin"
+      ],
+      "acfGroups": {
+        "plugin": {
+          "file": "src/acf-json/block-logo-slider.json",
+          "key": "group_667106aac2799",
+          "active": true,
+          "total": 47,
+          "data": 45,
+          "clones": 1,
+          "appliesTo": [
+            "acf/logo-slider"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 44,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "wordpress"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": false
+      },
+      "schema": {
+        "baselineTier": "plugin",
+        "baselineProperties": 44,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "menu",
+      "registeredName": "acf/menu",
+      "owner": "framework",
+      "kind": "framework+override",
+      "tiers": [
+        "framework",
+        "child"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [
+        "child"
+      ],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/menu",
+        "child:src/templates/blocks/menu"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": null
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": true,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-menu.json",
+          "key": "group_64813b0ddb31f",
+          "active": true,
+          "total": 56,
+          "data": 56,
+          "clones": 13,
+          "appliesTo": [
+            "acf/menu"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 234,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 234,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 234,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "modal",
+      "registeredName": "acf/modal",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/modal"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-modal.json",
+          "key": "group_62255e11c31c9",
+          "active": true,
+          "total": 25,
+          "data": 25,
+          "clones": 10,
+          "appliesTo": [
+            "acf/modal"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 451,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 451,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 451,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "offcanvas",
+      "registeredName": "acf/offcanvas",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/offcanvas"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-offcanvas.json",
+          "key": "group_65ff80c1db6ba",
+          "active": true,
+          "total": 13,
+          "data": 13,
+          "clones": 6,
+          "appliesTo": [
+            "acf/offcanvas"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 163,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 163,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 163,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "pattern",
+      "registeredName": "acf/pattern",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/pattern"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-pattern.json",
+          "key": "group_63af2706c20dc",
+          "active": true,
+          "total": 8,
+          "data": 8,
+          "clones": 0,
+          "appliesTo": [
+            "acf/pattern"
+          ]
+        },
+        "plugin": {
+          "file": "src/acf-json/block-pattern.json",
+          "key": "group_63af2706c20dc",
+          "active": true,
+          "total": 8,
+          "data": 8,
+          "clones": 0,
+          "appliesTo": [
+            "acf/pattern"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": {
+        "framework": 8,
+        "plugin": 8,
+        "sameKey": true
+      },
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 8,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 8,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 8,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "post-meta",
+      "registeredName": "acf/post-meta",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/post-meta"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-post-meta.json",
+          "key": "group_64b86c9b5d4b6",
+          "active": true,
+          "total": 27,
+          "data": 27,
+          "clones": 1,
+          "appliesTo": [
+            "acf/post-meta"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 29,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 29,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 29,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "posts-loop",
+      "registeredName": "acf/posts-loop",
+      "owner": "framework",
+      "kind": "framework+extended-override",
+      "tiers": [
+        "framework",
+        "plugin"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [
+        "plugin"
+      ],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "framework:src/templates/blocks/posts-loop",
+        "timberland-extended:src/templates/blocks/posts-loop"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": null
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": true,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-posts-loop.json",
+          "key": "group_633d6d5baf705",
+          "active": true,
+          "total": 3,
+          "data": 3,
+          "clones": 3,
+          "appliesTo": [
+            "acf/posts-loop"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 2518,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 1726,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 1726,
+        "installResolvedProperties": 2518,
+        "listedAsOverridden": true
+      }
+    },
+    {
+      "slug": "price",
+      "registeredName": "acf/price",
+      "owner": "timberland-extended",
+      "kind": "extended-new",
+      "tiers": [
+        "plugin"
+      ],
+      "manifestLocation": "plugin",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "timberland-extended:src/templates/blocks/price"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland-extended"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "plugin"
+      ],
+      "acfGroups": {
+        "plugin": {
+          "file": "src/acf-json/block-price.json",
+          "key": "group_624b2f5607a67",
+          "active": true,
+          "total": 9,
+          "data": 9,
+          "clones": 0,
+          "appliesTo": [
+            "acf/price"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 9,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "wordpress"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": false
+      },
+      "schema": {
+        "baselineTier": "plugin",
+        "baselineProperties": 9,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "promo",
+      "registeredName": "acf/promo",
+      "owner": "timberland-extended",
+      "kind": "extended-new",
+      "tiers": [
+        "plugin"
+      ],
+      "manifestLocation": "plugin",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "timberland-extended:src/templates/blocks/promo"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland-extended"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "plugin"
+      ],
+      "acfGroups": {
+        "plugin": {
+          "file": "src/acf-json/block-promo.json",
+          "key": "group_68f33c991c661",
+          "active": true,
+          "total": 31,
+          "data": 28,
+          "clones": 18,
+          "appliesTo": [
+            "acf/promo"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 439,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "wordpress"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": false
+      },
+      "schema": {
+        "baselineTier": "plugin",
+        "baselineProperties": 439,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "quote",
+      "registeredName": "acf/quote",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/quote"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-quote.json",
+          "key": "group_621d7accba8a2",
+          "active": true,
+          "total": 6,
+          "data": 6,
+          "clones": 2,
+          "appliesTo": [
+            "acf/quote"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 11,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 11,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 11,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "regional-content",
+      "registeredName": "acf/regional-content",
+      "owner": "timberland-extended",
+      "kind": "extended-new",
+      "tiers": [
+        "plugin"
+      ],
+      "manifestLocation": "plugin",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "timberland-extended:src/templates/blocks/regional-content"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland-extended"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "plugin"
+      ],
+      "acfGroups": {
+        "plugin": {
+          "file": "src/acf-json/block-regional-content.json",
+          "key": "group_6a0c4e1b7f101",
+          "active": true,
+          "total": 1,
+          "data": 1,
+          "clones": 1,
+          "appliesTo": [
+            "acf/regional-content"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 5,
+        "inserter": false,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "wordpress"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": false
+      },
+      "schema": {
+        "baselineTier": "plugin",
+        "baselineProperties": 5,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "regional-variable",
+      "registeredName": "acf/regional-variable",
+      "owner": "timberland-extended",
+      "kind": "extended-new",
+      "tiers": [
+        "plugin"
+      ],
+      "manifestLocation": "plugin",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "timberland-extended:src/templates/blocks/regional-variable"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland-extended"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "plugin"
+      ],
+      "acfGroups": {
+        "plugin": {
+          "file": "src/acf-json/block-regional-variable.json",
+          "key": "group_6a0c4e1b7f103",
+          "active": true,
+          "total": 1,
+          "data": 1,
+          "clones": 0,
+          "appliesTo": [
+            "acf/regional-variable"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 1,
+        "inserter": false,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "wordpress"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": false
+      },
+      "schema": {
+        "baselineTier": "plugin",
+        "baselineProperties": 1,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "regional-version",
+      "registeredName": "acf/regional-version",
+      "owner": "timberland-extended",
+      "kind": "extended-new",
+      "tiers": [
+        "plugin"
+      ],
+      "manifestLocation": "plugin",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "timberland-extended:src/templates/blocks/regional-version"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": [
+          "acf/regional-content"
+        ],
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland-extended"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "plugin"
+      ],
+      "acfGroups": {
+        "plugin": {
+          "file": "src/acf-json/block-regional-version.json",
+          "key": "group_6a0c4e1b7f102",
+          "active": true,
+          "total": 3,
+          "data": 3,
+          "clones": 0,
+          "appliesTo": [
+            "acf/regional-version"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 3,
+        "inserter": true,
+        "parent": [
+          "acf/regional-content"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "wordpress"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": false
+      },
+      "schema": {
+        "baselineTier": "plugin",
+        "baselineProperties": 3,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "row",
+      "registeredName": "acf/row",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/row"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-row.json",
+          "key": "group_6237a0918a61b",
+          "active": true,
+          "total": 9,
+          "data": 9,
+          "clones": 5,
+          "appliesTo": [
+            "acf/row"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 22,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 22,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 22,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "search-bar",
+      "registeredName": "acf/search-bar",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/search-bar"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {},
+      "acfEffectiveTier": null,
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 264,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 264,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 264,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "section",
+      "registeredName": "acf/section",
+      "owner": "framework",
+      "kind": "framework+extended-override",
+      "tiers": [
+        "framework",
+        "plugin"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [
+        "plugin"
+      ],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "framework:src/templates/blocks/section",
+        "timberland-extended:src/templates/blocks/section"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": null
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-section.json",
+          "key": "group_634761876d790",
+          "active": true,
+          "total": 36,
+          "data": 36,
+          "clones": 15,
+          "appliesTo": [
+            "acf/section"
+          ]
+        },
+        "plugin": {
+          "file": "src/acf-json/block-section.json",
+          "key": "group_634761876d790",
+          "active": true,
+          "total": 47,
+          "data": 47,
+          "clones": 20,
+          "appliesTo": [
+            "acf/section"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": {
+        "framework": 36,
+        "plugin": 47,
+        "sameKey": true
+      },
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 168,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 120,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 120,
+        "installResolvedProperties": 168,
+        "listedAsOverridden": true
+      }
+    },
+    {
+      "slug": "sidebar",
+      "registeredName": "acf/sidebar",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/sidebar"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-sidebar.json",
+          "key": "group_64a5e050eb696",
+          "active": true,
+          "total": 1,
+          "data": 1,
+          "clones": 0,
+          "appliesTo": [
+            "acf/sidebar"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 1,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 1,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 1,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "slide",
+      "registeredName": "acf/slide",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/slide"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": [
+          "acf/slider"
+        ],
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-slide.json",
+          "key": "group_64096f7b92064",
+          "active": true,
+          "total": 10,
+          "data": 10,
+          "clones": 9,
+          "appliesTo": [
+            "acf/slide"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 72,
+        "inserter": true,
+        "parent": [
+          "acf/slider"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 71,
+        "inserter": true,
+        "parent": [
+          "acf/slider"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 71,
+        "installResolvedProperties": 72,
+        "listedAsOverridden": true
+      }
+    },
+    {
+      "slug": "slider",
+      "registeredName": "acf/slider",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/slider"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-slider.json",
+          "key": "group_640971167a63b",
+          "active": true,
+          "total": 66,
+          "data": 66,
+          "clones": 3,
+          "appliesTo": [
+            "acf/slider"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 88,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 88,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 88,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "social-share",
+      "registeredName": "acf/social-share",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/social-share"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": true,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-social-share.json",
+          "key": "group_654c59cae0b36",
+          "active": true,
+          "total": 18,
+          "data": 18,
+          "clones": 3,
+          "appliesTo": [
+            "acf/social-share"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 26,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 26,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 26,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "tab",
+      "registeredName": "acf/tab",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/tab"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": [
+          "acf/tabs"
+        ],
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-tab.json",
+          "key": "group_6473c038d76c0",
+          "active": true,
+          "total": 3,
+          "data": 3,
+          "clones": 1,
+          "appliesTo": [
+            "acf/tab"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 7,
+        "inserter": true,
+        "parent": [
+          "acf/tabs"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 7,
+        "inserter": true,
+        "parent": [
+          "acf/tabs"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 7,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "table",
+      "registeredName": "acf/table",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/table"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": "all",
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": true,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-table.json",
+          "key": "group_67409f8a12b45",
+          "active": true,
+          "total": 19,
+          "data": 19,
+          "clones": 5,
+          "appliesTo": [
+            "acf/table"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 50,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 50,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 50,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "table-body",
+      "registeredName": "acf/table-body",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/table-body"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": [
+          "acf/table"
+        ],
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-table-body.json",
+          "key": "group_67409f8a12b89",
+          "active": true,
+          "total": 1,
+          "data": 1,
+          "clones": 1,
+          "appliesTo": [
+            "acf/table-body"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 4,
+        "inserter": true,
+        "parent": [
+          "acf/table"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 4,
+        "inserter": true,
+        "parent": [
+          "acf/table"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 4,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "table-cell",
+      "registeredName": "acf/table-cell",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/table-cell"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": [
+          "acf/table-row"
+        ],
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-table-cell.json",
+          "key": "group_67409f8a12b82",
+          "active": true,
+          "total": 10,
+          "data": 10,
+          "clones": 4,
+          "appliesTo": [
+            "acf/table-cell"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 25,
+        "inserter": true,
+        "parent": [
+          "acf/table-row"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 25,
+        "inserter": true,
+        "parent": [
+          "acf/table-row"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 25,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "table-foot",
+      "registeredName": "acf/table-foot",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/table-foot"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": [
+          "acf/table"
+        ],
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-table-foot.json",
+          "key": "group_67409f8a12b7f",
+          "active": true,
+          "total": 1,
+          "data": 1,
+          "clones": 1,
+          "appliesTo": [
+            "acf/table-foot"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 4,
+        "inserter": true,
+        "parent": [
+          "acf/table"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 4,
+        "inserter": true,
+        "parent": [
+          "acf/table"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 4,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "table-head",
+      "registeredName": "acf/table-head",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/table-head"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": [
+          "acf/table"
+        ],
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-table-head.json",
+          "key": "group_67409f8a12b7e",
+          "active": true,
+          "total": 1,
+          "data": 1,
+          "clones": 1,
+          "appliesTo": [
+            "acf/table-head"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 4,
+        "inserter": true,
+        "parent": [
+          "acf/table"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 4,
+        "inserter": true,
+        "parent": [
+          "acf/table"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 4,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "table-row",
+      "registeredName": "acf/table-row",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/table-row"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": [
+          "acf/table-head",
+          "acf/table-body",
+          "acf/table-foot"
+        ],
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-table-row.json",
+          "key": "group_67409f8a12b80",
+          "active": true,
+          "total": 2,
+          "data": 2,
+          "clones": 1,
+          "appliesTo": [
+            "acf/table-row"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 5,
+        "inserter": true,
+        "parent": [
+          "acf/table-head",
+          "acf/table-body",
+          "acf/table-foot"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 5,
+        "inserter": true,
+        "parent": [
+          "acf/table-head",
+          "acf/table-body",
+          "acf/table-foot"
+        ],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 5,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "tabs",
+      "registeredName": "acf/tabs",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/tabs"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": true,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-tabs.json",
+          "key": "group_64729c3ea234e",
+          "active": true,
+          "total": 22,
+          "data": 22,
+          "clones": 1,
+          "appliesTo": [
+            "acf/tabs"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 26,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 26,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 26,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "traveling-cta",
+      "registeredName": "acf/traveling-cta",
+      "owner": "timberland-extended",
+      "kind": "extended-new",
+      "tiers": [
+        "plugin"
+      ],
+      "manifestLocation": "plugin",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": "timberland-extended",
+      "sourceDirs": [
+        "timberland-extended:src/templates/blocks/traveling-cta"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland-extended"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "plugin",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "plugin"
+      ],
+      "acfGroups": {
+        "plugin": {
+          "file": "src/acf-json/block-traveling-cta.json",
+          "key": "group_675831a5b7c8d",
+          "active": true,
+          "total": 18,
+          "data": 14,
+          "clones": 7,
+          "appliesTo": [
+            "acf/traveling-cta"
+          ]
+        }
+      },
+      "acfEffectiveTier": "plugin",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 153,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "wordpress"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": false
+      },
+      "schema": {
+        "baselineTier": "plugin",
+        "baselineProperties": 153,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    },
+    {
+      "slug": "video",
+      "registeredName": "acf/video",
+      "owner": "framework",
+      "kind": "framework",
+      "tiers": [
+        "framework"
+      ],
+      "manifestLocation": "framework",
+      "manifestOverrides": [],
+      "inManifest": true,
+      "requiresPlugin": null,
+      "sourceDirs": [
+        "framework:src/templates/blocks/video"
+      ],
+      "inserter": {
+        "supportsInserter": true,
+        "parent": null,
+        "ancestor": null,
+        "allowedBlocks": null,
+        "category": "timberland"
+      },
+      "templateLock": null,
+      "effectiveTwigTier": "framework",
+      "hasCss": true,
+      "hasJs": false,
+      "schemaTiers": [
+        "framework"
+      ],
+      "acfGroups": {
+        "framework": {
+          "file": "src/acf-json/block-video.json",
+          "key": "group_63922eefdf834",
+          "active": true,
+          "total": 47,
+          "data": 47,
+          "clones": 6,
+          "appliesTo": [
+            "acf/video"
+          ]
+        }
+      },
+      "acfEffectiveTier": "framework",
+      "acfFieldWidening": null,
+      "blockJsonDiffersFromFramework": null,
+      "runtimeExtendedSelected": {
+        "registered": true,
+        "fieldCount": 76,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "runtimeExtendedNotSelected": {
+        "registered": true,
+        "fieldCount": 76,
+        "inserter": true,
+        "parent": [],
+        "ancestor": [],
+        "allowedBlocks": 0,
+        "sourceRoot": "framework"
+      },
+      "schema": {
+        "baselineTier": "framework",
+        "baselineProperties": 76,
+        "installResolvedProperties": null,
+        "listedAsOverridden": false
+      }
+    }
+  ]
+}
