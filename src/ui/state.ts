@@ -17,14 +17,24 @@ export const state: {
   componentFilter: { q: '', state: '', owner: '', tier: '', selected: null },
   findingFilter: { q: '', severity: '', slot: '', selection: 'loaded' },
 };
-export function reevaluate() { state.result = evaluateSession(state.selection); state.plan = null; state.planMode = 'none'; }
-export function setSlot(slot: 'tokens' | 'components', files: FileEntry[]) { state.selection = { ...state.selection, [slot]: files }; reevaluate(); }
+// Navigation chrome (the Diagnostics badges) lives outside the views, so it is told whenever an evaluated selection changes. No full redraw is needed.
+const listeners: (() => void)[] = [];
+export const onSelectionChange = (fn: () => void) => { listeners.push(fn); };
+const notify = () => { for (const fn of listeners) fn(); };
+// Asynchronous file reads: a read may only commit if nothing replaced, removed or cleared that selection since it started.
+const reads: Record<string, number> = {};
+export const beginRead = (key: string) => (reads[key] = (reads[key] ?? 0) + 1);
+export const readIsCurrent = (key: string, token: number) => reads[key] === token;
+const invalidate = (...keys: string[]) => { for (const k of keys) reads[k] = (reads[k] ?? 0) + 1; };
+export function reevaluate() { state.result = evaluateSession(state.selection); state.plan = null; state.planMode = 'none'; notify(); }
+export function setSlot(slot: 'tokens' | 'components', files: FileEntry[]) { if (!files.length) invalidate(slot); state.selection = { ...state.selection, [slot]: files }; reevaluate(); }
 /** The comparison selection is evaluated once, here, so Diagnostics, the preview and the report all read the same result. Replacing or removing a file drops any plan. */
-export function setNewer(slot: 'tokens' | 'components', files: FileEntry[]) { state.newer = { ...state.newer, [slot]: files }; refreshNewer(); }
-export function clearNewer() { state.newer = emptySelection(); refreshNewer(); }
+export function setNewer(slot: 'tokens' | 'components', files: FileEntry[]) { if (!files.length) invalidate('newer-' + slot); state.newer = { ...state.newer, [slot]: files }; refreshNewer(); }
+export function clearNewer() { invalidate('newer-tokens', 'newer-components'); state.newer = emptySelection(); refreshNewer(); }
 function refreshNewer() {
   state.plan = null;
   state.newerResult = state.newer.tokens.length || state.newer.components.length ? evaluateSession(state.newer) : null;
   if (!state.newerResult) state.findingFilter.selection = 'loaded';
+  notify();
 }
-export function clearSession() { state.selection = emptySelection(); clearNewer(); reevaluate(); state.tokenFilter.selected = null; state.componentFilter.selected = null; state.findingFilter = { q: '', severity: '', slot: '', selection: 'loaded' }; }
+export function clearSession() { invalidate('tokens', 'components'); state.selection = emptySelection(); clearNewer(); reevaluate(); state.tokenFilter.selected = null; state.componentFilter.selected = null; state.findingFilter = { q: '', severity: '', slot: '', selection: 'loaded' }; }

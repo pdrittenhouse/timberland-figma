@@ -1,6 +1,6 @@
 import { statusRows, TOKEN_PACKAGE, COMPONENT_PACKAGE, shortDigest, planApplication, compareExports, reportText, evaluateSession, type ComponentRow, type DestinationInventory, type SessionResult as SessionResult_, type Finding, type Plan, type TokenRow } from '../core';
 import { h, clear, chip } from './dom';
-import { state, setSlot, setNewer, clearNewer, clearSession, type Tab, type FindingContext } from './state';
+import { state, setSlot, setNewer, clearNewer, clearSession, beginRead, readIsCurrent, type Tab, type FindingContext } from './state';
 import { readFiles } from './files';
 
 export type Rerender = (what?: 'all' | 'list') => void;
@@ -65,9 +65,9 @@ function slotCard(slot: 'tokens' | 'components', title: string, spec: { members:
   const input = h('input', { type: 'file', multiple: true, accept: '.json,application/json', hidden: true, 'data-testid': `file-${slot}` });
   const dirInput = h('input', { type: 'file', webkitdirectory: true, hidden: true, 'data-testid': `dir-${slot}` });
   const load = async (files: File[], dropRoot: boolean) => {
-    state.busy = true; rerender('all');
+    const tok = beginRead(slot); state.busy = true; rerender('all');
     const { entries } = await readFiles(files, dropRoot);
-    state.busy = false; setSlot(slot, entries); rerender('all');
+    state.busy = false; if (readIsCurrent(slot, tok)) setSlot(slot, entries); rerender('all');
   };
   input.addEventListener('change', () => { void load([...(input.files ?? [])], false); input.value = ''; });
   dirInput.addEventListener('change', () => { void load([...(dirInput.files ?? [])], true); dirInput.value = ''; });
@@ -317,7 +317,7 @@ function compareSlot(slot: 'tokens' | 'components', label: string, draw: () => v
   const files = state.newer[slot].length; const sl = state.newerResult?.[slot];
   const input = h('input', { type: 'file', multiple: true, accept: '.json,application/json', hidden: true, 'data-testid': `newer-${slot}`, 'aria-label': `${label}: choose files` });
   const dirInput = h('input', { type: 'file', webkitdirectory: true, hidden: true, 'data-testid': `newerdir-${slot}`, 'aria-label': `${label}: choose a folder` });
-  const load = async (fs: File[], dropRoot: boolean) => { const { entries } = await readFiles(fs, dropRoot); setNewer(slot, entries); draw(); };
+  const load = async (fs: File[], dropRoot: boolean) => { const key = 'newer-' + slot; const tok = beginRead(key); const { entries } = await readFiles(fs, dropRoot); if (readIsCurrent(key, tok)) setNewer(slot, entries); draw(); };
   input.addEventListener('change', () => { void load([...(input.files ?? [])], false); input.value = ''; });
   dirInput.addEventListener('change', () => { void load([...(dirInput.files ?? [])], true); dirInput.value = ''; });
   return h('div', { class: 'card', dataset: { slot: `newer-${slot}` } }, h('b', {}, label),

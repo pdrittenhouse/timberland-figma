@@ -425,3 +425,53 @@ test('real stale-revision packages: both accepted, 221 tokens, 51 components, 0 
   await tab(page, 'overview'); assert.match(await page.locator('.hero-status').textContent(), /Compatible/); assert.match(await page.locator('[data-status=evidence]').textContent(), /4 reviewed mappings need refreshed runtime verification/);
   await tab(page, 'components'); assert.match((await page.locator('.grid.stats.small').last().textContent()).replace(/\s+/g, ' '), /0Ready3Design-only4Blocked44Needs mapping/); await ctx.close();
 });
+
+// ------------------------------------------------------------------------------------ R05: navigation badges follow every mutation, checked BEFORE navigating anywhere
+const badgeNow = async page => { const t = txt => page.locator(`.tab[data-tab=diagnostics] .badge.${txt}`); return { e: (await t('bad').count()) ? Number(await t('bad').textContent()) : 0, w: (await t('warn').count()) ? Number(await t('warn').textContent()) : 0 }; };
+const expectBadge = async (page, e, w, why) => assert.deepEqual(await badgeNow(page), { e, w }, why);
+const bumpFrom = (files, name) => { const d = path.join(tmp, name); fs.mkdirSync(d, { recursive: true }); return files.map(f => { const o = path.join(d, path.basename(f)); let b = fs.readFileSync(f); if (path.basename(f) === 'manifest.json') { const m = JSON.parse(b.toString()); m.contract.version = '99.0.0'; b = JSON.stringify(m, null, 2) + '\n'; } fs.writeFileSync(o, b); return o; }); };
+const r05sets = [['synthetic', () => ({ tok: dirs.tokens, comp: dirs.components })]];
+if (REAL) r05sets.push(['real', () => ({ tok: filesOf(path.join(REAL, 'tokens')), comp: filesOf(path.join(REAL, 'components-historical')) })]);
+for (const [label, mk] of r05sets) {
+  test(`R05 browser (${label}): the Diagnostics badges follow every comparison mutation immediately, and agree with the inline errors, the plan, Diagnostics and both reports`, skip, async () => {
+    const S = mk(); const badTok = bumpFrom(S.tok, `r05-${label}-badt`), badComp = bumpFrom(S.comp, `r05-${label}-badc`);
+    const { page, ctx, log } = await openC(); await load(page, 'tokens', S.tok); await load(page, 'components', S.comp); await expectBadge(page, 0, 0, 'clean loaded packages'); await modeCompare(page); await expectBadge(page, 0, 0, 'compare mode, nothing chosen');
+    await loadNewer(page, 'components', S.comp); await expectBadge(page, 1, 1, 'valid newer components alone: the inspector requires the token package (1 error, 1 warning), counted at once');
+    await loadNewer(page, 'tokens', badTok);                                       // step 5 of the Codex reproduction
+    assert.equal(await blocked(page).count(), 1); const b1 = await badgeNow(page); assert.equal(b1.e, 3, 'badge shows the three errors with no navigation'); assert.equal(b1.w, 1);
+    assert.match(await page.locator('[data-testid=blocked-findings]').textContent(), /Newer selection: 3 errors/);
+    let r = await copied(page); assert.equal(r.totalsAllSelections.errors, 3); assert.equal(r.totalsAllSelections.warnings, 1); await tab(page, 'preview'); await expectBadge(page, 3, 1, 'after returning');
+    await loadNewer(page, 'tokens', S.tok);                                        // step 8: replace with valid files
+    assert.equal(await blocked(page).count(), 0); assert.equal(await page.locator('[data-testid=plan-counts]').count(), 1); if (label === 'real') assert.deepEqual(await counts(page), [0, 0, 272, 0, 0, 0, 0]); await expectBadge(page, 0, 0, 'replaced by valid tokens');
+    await loadNewer(page, 'components', badComp); assert.ok((await badgeNow(page)).e >= 1, 'rejected newer components counted at once'); assert.equal(await blocked(page).count(), 1);
+    await page.locator('[data-testid=remove-newer-components]').click(); await expectBadge(page, 0, 0, 'removing the rejected newer components'); assert.equal(await blocked(page).count(), 0);
+    await loadNewer(page, 'components', badComp); await page.locator('[data-testid=plan-mode]').selectOption('empty'); assert.ok((await badgeNow(page)).e >= 1, 'switching preview mode keeps the evaluated newer selection counted'); await page.locator('[data-testid=plan-mode]').selectOption('compare');
+    await page.locator('[data-testid=clear-newer]').click(); await expectBadge(page, 0, 0, 'clear comparison selection'); r = await copied(page); assert.equal(r.comparison, null); assert.equal(r.totalsAllSelections.errors, 0);
+    await tab(page, 'preview'); await loadNewer(page, 'tokens', badTok); const withBad = await badgeNow(page); assert.ok(withBad.e >= 1);
+    await tab(page, 'packages'); await page.locator('[data-testid=clear-session]').click(); await expectBadge(page, 0, 0, 'clear session');
+    assert.deepEqual(log.errors, []); assert.deepEqual(log.requests, []); await ctx.close();
+  });
+}
+test('R05 browser: earlier-only, both rejected, warning-only and zero states; Diagnostics counts, inline errors and reports agree with the badge', skip, async () => {
+  let { page, ctx } = await openC(); await load(page, 'tokens', bumpDir('r05-e-t', 'tokens')); await load(page, 'components', dirs.components); const e0 = await badgeNow(page); assert.ok(e0.e >= 1, 'earlier-only rejection counted on load');
+  await modeCompare(page); await loadNewer(page, 'tokens', dirs.tokens); await loadNewer(page, 'components', dirs.components); assert.deepEqual(await badgeNow(page), e0, 'a valid newer selection adds nothing');
+  const rep = await copied(page); assert.equal(rep.totalsAllSelections.errors, e0.e); assert.equal(rep.totals.errors, e0.e); await tab(page, 'preview'); await load(page, 'tokens', dirs.tokens); await page.waitForTimeout(300); await expectBadge(page, 0, 0, 'earlier replaced by a valid package'); await ctx.close();
+  ({ page, ctx } = await openC()); await load(page, 'tokens', bumpDir('r05-b-a', 'tokens')); await modeCompare(page); await loadNewer(page, 'components', bumpDir('r05-b-b', 'components'));
+  const both = await badgeNow(page); assert.ok(both.e >= 2); await blocked(page).locator('[data-testid=goto-diagnostics]').click(); assert.match(await page.locator('.view').textContent(), new RegExp(`${both.e}\\s*Errors`)); assert.match(await page.locator('.view').textContent(), /0 loaded|[1-9] loaded/);
+  const dl = await downloaded(page); assert.equal(dl.totalsAllSelections.errors, both.e); assert.equal(dl.totalsAllSelections.warnings, both.w); await ctx.close();
+  // warning-only: tokens-only loaded and clean; a loaded components package without tokens is a warning-level state (token evidence absent) or a rejection, whichever the inspector says
+  ({ page, ctx } = await openC()); await load(page, 'tokens', dirs.tokens); await expectBadge(page, 0, 0, 'tokens only, clean'); await tab(page, 'packages'); await page.locator('[data-slot=tokens] .btn.ghost').click(); await expectBadge(page, 0, 0, 'zero state after removal');
+  await load(page, 'components', dirs.components); await page.waitForTimeout(300); const solo = await badgeNow(page); assert.match(await page.locator('.tab[data-tab=diagnostics]').textContent(), new RegExp(`${solo.e || ''}`)); rr: { await tab(page, 'diagnostics'); assert.equal(await page.locator('.finding.error').count(), solo.e); assert.equal(await page.locator('.finding.warning').count(), solo.w); } await ctx.close();
+});
+test('R05 browser: a file read that finishes after the selection was removed, replaced or the session cleared cannot restore the old selection', skip, async () => {
+  const { page, ctx } = await openC(); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); await modeCompare(page);
+  // slow the read: wrap File.arrayBuffer so the first read stalls until released
+  await page.evaluate(() => { window.__release = null; const orig = Blob.prototype.arrayBuffer; let n = 0; Blob.prototype.arrayBuffer = function () { const p = orig.call(this); if (window.__stall && n++ < 3) return new Promise(res => { window.__release = (window.__release || []); window.__release.push(() => p.then(res)); }); return p; }; });
+  await page.evaluate(() => { window.__stall = true; });
+  await page.locator('[data-testid=newer-tokens]').setInputFiles(bumpDir('r05-slow', 'tokens'));                  // starts a (stalled) read of a REJECTED package
+  await page.evaluate(() => { window.__stall = false; });
+  await tab(page, 'packages'); await page.locator('[data-testid=clear-session]').click();
+  await page.evaluate(() => { for (const f of window.__release || []) f(); }); await page.waitForTimeout(400);
+  await load(page, 'tokens', dirs.tokens); await page.waitForTimeout(300); await modeCompare(page);
+  await expectBadge(page, 0, 0, 'the stalled read finished after Clear session and committed nothing'); assert.match(await page.locator('[data-testid=status-newer-tokens]').textContent(), /No files selected/); await ctx.close();
+});
