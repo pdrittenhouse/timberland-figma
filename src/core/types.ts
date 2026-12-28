@@ -69,8 +69,15 @@ export interface PlanAction {
   dependsOn: string[]; compatibility: 'compatible' | 'incompatible' | 'unverified'; digest: string | null; requiredEvidence: string[];
   detail?: Record<string, unknown>;
 }
+export type ScopeState = 'compared' | 'not-compared';
+/** Why no plan exists. 'rejected-package': a selected package failed validation, so it cannot be a baseline. 'nothing-to-compare': no scope is present and accepted on both sides. */
+export interface PlanBlock { reason: 'rejected-package' | 'nothing-to-compare'; sides: { side: 'earlier' | 'newer' | 'selection'; slots: ('tokens' | 'components')[]; errors: number }[] }
 export interface Plan {
-  simulated: boolean; basis: 'no-destination-evidence' | 'synthetic-destination' | 'comparison-of-two-exports';
+  simulated: boolean; basis: 'no-destination-evidence' | 'synthetic-destination' | 'comparison-of-two-exports' | 'blocked';
+  /** 'blocked' plans hold no actions at all. */
+  state: 'ready' | 'blocked'; blocked: PlanBlock | null;
+  /** which scopes a comparison covered; an omitted package never implies creation or removal */
+  scope: { tokens: ScopeState; components: ScopeState } | null; notes: string[];
   banner: string; actions: PlanAction[]; counts: Record<ActionClass, number>; planDigest: string;
   executable: false;
 }

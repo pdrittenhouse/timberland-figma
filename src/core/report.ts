@@ -19,7 +19,7 @@ export function buildReport(s: SessionResult, plan?: Plan | null) {
     },
     totals: { errors: s.errors, warnings: s.warnings },
     findings: s.findings.map(f => ({ code: f.code, severity: f.severity, slot: f.slot, subject: f.subject, path: f.path, title: f.title, action: f.action })),
-    plan: plan ? { basis: plan.basis, simulated: plan.simulated, banner: plan.banner, counts: plan.counts, planDigest: plan.planDigest, executable: plan.executable } : null,
+    plan: plan ? { basis: plan.basis, state: plan.state, blocked: plan.blocked, scope: plan.scope, notes: plan.notes, simulated: plan.simulated, banner: plan.banner, counts: plan.counts, planDigest: plan.planDigest, executable: plan.executable } : null,
   });
 }
 export const reportText = (s: SessionResult, plan?: Plan | null) => JSON.stringify(buildReport(s, plan), null, 2) + '\n';

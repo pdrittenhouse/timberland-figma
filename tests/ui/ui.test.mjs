@@ -173,7 +173,7 @@ test('R01 in the browser: a manifest declaring an unsupported contract version i
     assert.match(await statusOf(page, 'integrity'), /REJECTED/); assert.match(await statusOf(page, 'readiness'), /Not assessed/);
     assert.match(await page.locator('.stat', { hasText: 'Ready' }).textContent(), /—/);
     await tab(page, 'diagnostics'); assert.match(await page.locator('[data-testid=findings]').textContent(), /Unsupported contract version/);
-    await tab(page, 'preview'); { const t = await page.locator('.view').textContent(); assert.match(t, /No plan: a selected package was rejected|Nothing to preview yet/); assert.doesNotMatch(t, /[1-9][0-9]*Would (create|update)/); }
+    await tab(page, 'preview'); { const t = await page.locator('.view').textContent(); assert.match(t, /Blocked: a package was rejected|Nothing to preview yet/); assert.doesNotMatch(t, /[1-9][0-9]*Would (create|update)/); }
     assert.deepEqual(log.errors, []); assert.deepEqual(log.requests, []); await ctx.close();
   }
 });
@@ -194,4 +194,70 @@ test('status panel on the real Natural Rose packages: historical (4 ready) and s
   assert.match(await statusOf(page, 'readiness'), /0 ready · 4 blocked · 44 need mapping/); assert.match(await statusOf(page, 'integrity'), /Tokens: accepted · Components: accepted/);
   assert.match(await statusOf(page, 'figma'), /Nothing from this project exists in Figma yet/);
   assert.deepEqual(log.errors, []); assert.deepEqual(log.requests, []); await ctx.close();
+});
+
+// ------------------------------------------------------------------------------------ R02: comparison safety
+const { materialize } = await import(pathToFileURL(path.join(root, 'fixtures/golden/corpus-ops.mjs')).href);
+const coreMod = await import(path.join(root, 'dist/core.mjs'));
+const lib = { digestOf: coreMod.digestOf, digestOfBytes: coreMod.digestOfBytes, mappingSetDigest: coreMod.mappingSetDigest, inventoryDigest: coreMod.inventoryDigest };
+const dump = (name, pkg) => { const m = materialize({ tokens: g.base.tokens, components: g.base.components }, pkg, lib); const dir = path.join(tmp, name); fs.mkdirSync(dir, { recursive: true }); return Object.fromEntries(['tokens', 'components'].map(slot => { const sd = path.join(dir, slot); fs.mkdirSync(sd, { recursive: true }); return [slot, m.entries(slot).map(e => { const f = path.join(sd, e.name); fs.writeFileSync(f, e.bytes); return f; }).sort()]; })); };
+const bumpDir = (name, slot) => { const d = path.join(tmp, name); fs.mkdirSync(d, { recursive: true }); const files = { ...g.base[slot] }; const m = JSON.parse(files['manifest.json']); m.contract.version = '99.0.0'; files['manifest.json'] = JSON.stringify(m, null, 2) + '\n'; return write(d, files); };
+const modeCompare = async page => { await tab(page, 'preview'); await page.locator('[data-testid=plan-mode]').selectOption('compare'); };
+const loadNewer = async (page, slot, files) => { await page.locator(`[data-testid=newer-${slot}]`).setInputFiles(files); await page.waitForTimeout(250); };
+const previewText = async page => (await page.locator('.view').textContent()).replace(/\s+/g, ' ');
+const blocked = page => page.locator('[data-testid=plan-blocked]');
+const noActions = async page => { assert.equal(await page.locator('[data-testid=plan-table] tbody tr').count(), 0); assert.equal(await page.locator('[data-testid=plan-counts]').count(), 0); };
+
+test('R02 browser: rejected NEWER token or component package -> prominent block naming the newer selection, no actions, diagnostics still reachable, read-only visible', skip, async () => {
+  for (const slot of ['tokens', 'components']) {
+    const { page, ctx, log } = await open(); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); await modeCompare(page);
+    await loadNewer(page, slot, bumpDir('r02-bad-newer-' + slot, slot)); await loadNewer(page, slot === 'tokens' ? 'components' : 'tokens', dirs[slot === 'tokens' ? 'components' : 'tokens']);
+    assert.match(await blocked(page).textContent(), /Comparison blocked: the newer selection/); assert.doesNotMatch(await blocked(page).textContent(), /earlier selection/); await noActions(page);
+    assert.equal(await page.locator('[data-testid=readonly]').textContent(), 'READ-ONLY'); assert.ok(await page.locator('[data-testid=apply]').isDisabled());
+    assert.match(await page.locator('[data-testid=blocked-findings]').textContent(), /Newer selection: [1-9]/); assert.match(await page.locator('[data-testid=blocked-findings]').textContent(), /Unsupported contract version/);
+    await blocked(page).locator('[data-testid=goto-diagnostics]').click(); assert.ok(await page.locator('[data-testid=findings]').count() === 1, 'the diagnostics tab remains reachable');
+    assert.deepEqual(log.errors, []); assert.deepEqual(log.requests, []); await ctx.close();
+  }
+});
+test('R02 browser: rejected EARLIER selection (the loaded packages) blocks compare mode and the other modes alike, naming the earlier selection', skip, async () => {
+  for (const slot of ['tokens', 'components']) {
+    const { page, ctx } = await open(); await load(page, slot, bumpDir('r02-bad-earlier-' + slot, slot)); await load(page, slot === 'tokens' ? 'components' : 'tokens', dirs[slot === 'tokens' ? 'components' : 'tokens']);
+    await tab(page, 'preview'); assert.match(await blocked(page).textContent(), /rejected/); await noActions(page);
+    await page.locator('[data-testid=plan-mode]').selectOption('empty'); assert.match(await blocked(page).textContent(), /No plan|rejected/); await noActions(page);
+    await page.locator('[data-testid=plan-mode]').selectOption('compare'); await loadNewer(page, 'tokens', dirs.tokens); await loadNewer(page, 'components', dirs.components);
+    assert.match(await blocked(page).textContent(), /Comparison blocked: the earlier selection/); assert.doesNotMatch(await blocked(page).textContent(), /newer selection/); await noActions(page); assert.doesNotMatch(await previewText(page), /[1-9][0-9]*Would (create|update)/); await ctx.close();
+  }
+});
+test('R02 browser: both rejected, and missing comparison input', skip, async () => {
+  let { page, ctx } = await open(); await load(page, 'tokens', bumpDir('r02-both-a', 'tokens')); await modeCompare(page); await loadNewer(page, 'components', bumpDir('r02-both-b', 'components'));
+  assert.match(await blocked(page).textContent(), /earlier selection.*newer selection/); await noActions(page); await ctx.close();
+  ({ page, ctx } = await open()); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); await modeCompare(page);
+  assert.match(await page.locator('[data-testid=plan-out]').textContent(), /Choose the newer export/); await noActions(page); assert.equal(await blocked(page).count(), 0); await ctx.close();
+});
+test('R02 browser: token-only and incomplete comparisons compare only the shared scope and say so; valid identical and changed exports behave', skip, async () => {
+  const { page, ctx } = await open(); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); await modeCompare(page);
+  await loadNewer(page, 'tokens', dirs.tokens);
+  assert.match(await previewText(page), /Components not compared: the components package is present only in the earlier selection/); assert.equal(await blocked(page).count(), 0);
+  assert.equal(await page.locator('[data-testid=plan-table] tbody tr td:nth-child(2)', { hasText: 'component' }).count(), 0);
+  await loadNewer(page, 'components', dirs.components); assert.doesNotMatch(await previewText(page), /not compared/); assert.equal(await page.locator('[data-testid=plan-table] tbody tr td:first-child', { hasText: /Would/ }).count(), 0);
+  const changed = dump('r02-changed', { tokenOps: [{ doc: 'tokens', op: 'set', path: ['tokens', 'bootstrap.body-bg', '$value'], value: '#fefefe' }] });
+  await loadNewer(page, 'tokens', changed.tokens); await loadNewer(page, 'components', changed.components);
+  assert.equal(await blocked(page).count(), 0); assert.match(await page.locator('[data-testid=plan-counts]').textContent(), /[1-9][0-9]*\s*Would update|Would update\s*[1-9]|[1-9]/); assert.ok(await page.locator('[data-testid=plan-table] tbody tr td:first-child', { hasText: 'Would update' }).count() >= 1);
+  await ctx.close();
+});
+test('R02 browser: a successful comparison cannot survive a rejected newer selection, a replaced selection or a cleared selection', skip, async () => {
+  const { page, ctx } = await open(); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); await modeCompare(page);
+  await loadNewer(page, 'tokens', dirs.tokens); await loadNewer(page, 'components', dirs.components); assert.equal(await page.locator('[data-testid=plan-counts]').count(), 1);
+  // transition: success -> rejected newer
+  await loadNewer(page, 'components', bumpDir('r02-trans', 'components')); assert.match(await blocked(page).textContent(), /newer selection/); await noActions(page);
+  // back to success, then replace the MAIN selection while compare mode is active
+  await loadNewer(page, 'components', dirs.components); assert.equal(await page.locator('[data-testid=plan-counts]').count(), 1);
+  await load(page, 'tokens', bumpDir('r02-replace', 'tokens')); await tab(page, 'preview');
+  assert.equal(await page.locator('[data-testid=plan-mode]').inputValue(), 'none', 'replacing the selection resets the basis'); assert.match(await blocked(page).textContent(), /rejected/); await noActions(page);
+  // restore, compare again, then CLEAR a slot
+  await load(page, 'tokens', dirs.tokens); await modeCompare(page); await loadNewer(page, 'tokens', dirs.tokens); await loadNewer(page, 'components', dirs.components); assert.equal(await page.locator('[data-testid=plan-counts]').count(), 1);
+  await tab(page, 'packages'); await page.locator('.slot[data-slot=components] button', { hasText: 'Remove' }).click(); await tab(page, 'preview');
+  assert.equal(await page.locator('[data-testid=plan-mode]').inputValue(), 'none'); assert.doesNotMatch(await previewText(page), /Comparison of two exported project versions/);
+  await tab(page, 'packages'); await page.locator('.slot[data-slot=tokens] button', { hasText: 'Remove' }).click(); await tab(page, 'preview');
+  assert.match(await page.locator('[data-testid=empty]').textContent(), /Nothing to preview/); await noActions(page); await ctx.close();
 });

@@ -43,3 +43,7 @@ The component package's schema-sources.json can approach the 4 MiB member limit 
 ## Rejected means untrusted
 
 A rejected selection yields no inventory for the rejected slot, no ready count, no "full" compatibility and **no change plan** (`planApplication` returns an empty plan with an explanation whenever any selected package is rejected).
+
+## Comparing two exports
+
+`compareExports(earlier, newer)` and `planApplication` follow the same trust rule. **Any rejected selection blocks the plan** (state `blocked`, basis `blocked`, zero actions, no inferred creation, update, conflict or removal); the plan says which selection failed (`earlier`, `newer`, or `selection` for a single-selection plan) and the UI shows that selection's errors next to the message. A blocked plan is an input problem, never an empty destination. Otherwise only scopes that are accepted and present on **both** sides are compared: a package present on one side only is reported as "not compared" and never as removed or created; if no scope is shared the state is `blocked` with reason `nothing-to-compare`. A legitimately empty accepted inventory is a valid baseline. Replacing or removing the loaded packages resets the basis, so a successful plan cannot outlive the selection it was computed from. The comparison describes differences between two exports; it says nothing about a Figma document.

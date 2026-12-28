@@ -244,21 +244,37 @@ function syntheticDestination(kind: string): DestinationInventory {
 export function preview(rerender: Rerender): HTMLElement {
   const root = h('div', { class: 'view' }, h('h1', {}, 'Change preview'));
   root.append(note('info', h('b', {}, 'Dry run only. '), 'This phase cannot modify a Figma document: there is no Apply. Plans describe what a future version would need, and every plan states what it is based on.'));
-  if (!state.result.tokenInventory && !state.result.componentInventory) { root.append(emptyState('preview')); return root; }
+  if (state.result.compatibility === 'empty') { root.append(emptyState('preview')); return root; }
   const modes: [string, string][] = [['none', 'No destination evidence (default)'], ['empty', 'Simulate: empty synthetic file'], ['matching', 'Simulate: synthetic file that already matches'], ['drifted', 'Simulate: synthetic drifted file'], ['compare', 'Compare with a newer export']];
   const sel = h('select', { 'data-testid': 'plan-mode' }, modes.map(([v, l]) => h('option', { value: v, selected: state.planMode === v }, l)));
   const out = h('div', { 'data-testid': 'plan-out' });
   const draw = () => {
-    clear(out); const mode = sel.value; state.planMode = mode; let plan: Plan | null = null;
+    clear(out); const mode = sel.value; state.planMode = mode; let plan: Plan | null = null; let newerSession: ReturnType<typeof evaluateSession> | null = null;
     if (mode === 'none') plan = planApplication(state.result);
     else if (mode === 'compare') {
       const slotRow = (slot: 'tokens' | 'components', label: string) => { const inp = h('input', { type: 'file', multiple: true, accept: '.json', 'data-testid': `newer-${slot}` }); inp.addEventListener('change', async () => { const { entries } = await readFiles([...(inp.files ?? [])], false); state.newer = { ...state.newer, [slot]: entries }; draw(); }); return h('label', { class: 'chk' }, label + ' ', inp, ' ', state.newer[slot].length ? `${state.newer[slot].length} files` : ''); };
       out.append(h('div', { class: 'filters' }, slotRow('tokens', 'Newer token export'), slotRow('components', 'Newer component registry')));
-      if (state.newer.tokens.length || state.newer.components.length) { const b = evaluateSession(state.newer); if (b.errors) out.append(note('bad', `The newer export has ${b.errors} errors; it is compared only as far as it was accepted.`)); plan = compareExports(state.result, b); }
+      if (state.newer.tokens.length || state.newer.components.length) { newerSession = evaluateSession(state.newer); plan = compareExports(state.result, newerSession); }
       else out.append(note('info', 'Choose the newer export. The currently loaded packages are treated as the earlier version.'));
     } else plan = planApplication(state.result, syntheticDestination(mode));
     state.plan = plan; if (!plan) return;
+    if (plan.state === 'blocked') {
+      out.append(h('div', { class: 'note bad', 'data-testid': 'plan-blocked' }, h('b', {}, plan.blocked?.reason === 'nothing-to-compare' ? 'Comparison blocked: nothing comparable. ' : 'Blocked: a package was rejected. '), plan.banner,
+        h('div', { class: 'fine' }, 'No change is proposed and nothing is inferred as created, updated or removed. This is an input problem, not an empty destination. Diagnostics keep the findings; the preview shows nothing until the package is corrected.'),
+        h('div', {}, h('a', { href: '#', 'data-testid': 'goto-diagnostics', onclick: (e: Event) => { e.preventDefault(); state.tab = 'diagnostics'; rerender('all'); } }, 'Open Diagnostics'))));
+      const failing: [string, typeof state.result][] = [];
+      if (plan.blocked?.sides.some(x => x.side === 'earlier' || x.side === 'selection')) failing.push([mode === 'compare' ? 'Earlier selection (loaded packages)' : 'Selected packages', state.result]);
+      if (plan.blocked?.sides.some(x => x.side === 'newer') && newerSession) failing.push(['Newer selection', newerSession]);
+      for (const [label, sess] of failing) {
+        const errs = sess.findings.filter(f => f.severity === 'error').slice(0, 6);
+        out.append(h('div', { class: 'card', 'data-testid': 'blocked-findings' }, h('h2', {}, `${label}: ${sess.errors} error${sess.errors === 1 ? '' : 's'}`),
+          h('ul', { class: 'errs' }, errs.map(f => h('li', {}, h('b', {}, f.title), f.subject ? h('span', { class: 'muted' }, ` — ${f.subject}`) : null, h('div', { class: 'fine' }, f.action))))));
+      }
+      out.append(h('div', { class: 'fine' }, 'READ-ONLY · executable: no'));
+      return;
+    }
     out.append(note(plan.simulated ? 'warn' : 'info', h('b', {}, plan.simulated ? 'SIMULATED. ' : 'No destination. '), plan.banner));
+    for (const n of plan.notes) out.append(note('warn', n));
     out.append(h('div', { class: 'grid stats small', 'data-testid': 'plan-counts' }, (Object.keys(CLASS_LABEL) as string[]).map(c => stat(CLASS_LABEL[c], (plan!.counts as any)[c]))));
     out.append(h('div', { class: 'fine' }, 'Plan digest ', digestEl(plan.planDigest), ' · executable: no'));
     const shown = plan.actions.filter(a => a.action !== 'unchanged' || plan!.actions.length < 80).slice(0, 400);
@@ -268,7 +284,7 @@ export function preview(rerender: Rerender): HTMLElement {
   };
   sel.addEventListener('change', draw);
   root.append(h('div', { class: 'filters' }, h('label', {}, 'Basis ', sel), h('button', { class: 'btn', disabled: true, title: 'This version is read-only', 'data-testid': 'apply' }, 'Apply — not available (read-only)')), out);
-  draw(); void rerender; return root;
+  draw(); return root;
 }
 
 export function emptyState(what: Tab | 'tokens' | 'components' | 'preview'): HTMLElement {

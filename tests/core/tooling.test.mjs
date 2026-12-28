@@ -78,6 +78,7 @@ test('build lifecycle (real builds in a disposable copy): builds without identit
   const mf = () => fs.readFileSync(path.join(sb, 'dist/manifest.json'), 'utf8'); const first = mf();
   for (const args of [[], ['--dev'], [], ['--dev']]) { r = build(...args); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /manifest written/); assert.equal(mf(), first, 'identical manifest after a rebuild'); }
   assert.equal(JSON.parse(first).id, 'test-identity-0001');
+  { const mm = JSON.parse(first); for (const k of ['main', 'ui']) assert.ok(fs.existsSync(path.join(sb, 'dist', mm[k])), `manifest ${k} resolves to a built file`); assert.deepEqual(mm.networkAccess.allowedDomains, ['none']); assert.ok(!('permissions' in mm) && !('enableProposedApi' in mm)); }
   const ui = fs.readFileSync(path.join(sb, 'dist/ui.html'), 'utf8'); assert.ok(!ui.includes('test-identity-0001') && !fs.readFileSync(path.join(sb, 'dist/code.js'), 'utf8').includes('test-identity-0001'), 'the id is not embedded in the shipped bundles');
 });
 test('shipped bundles are clean: no Node runtime, no network, no dynamic code, no HTML sinks, no document-writing API, CSP forbids connections', () => {

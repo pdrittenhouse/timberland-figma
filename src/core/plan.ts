@@ -4,17 +4,22 @@
 //   * missing DESTINATION data never implies a safe update (without a destination inventory every item is `unverified`);
 //   * a plan against a synthetic destination or between two exports is labelled as such and says nothing about a real Figma document.
 import { digestOf } from './framework';
-import type { ActionClass, ComponentRow, DestinationInventory, Plan, PlanAction, SessionResult, TokenRow } from './types';
+import type { ActionClass, ComponentRow, DestinationInventory, Plan, PlanAction, PlanBlock, ScopeState, SessionResult, TokenRow } from './types';
 
 const CLASSES: ActionClass[] = ['would-create', 'would-update', 'unchanged', 'conflict', 'unsupported', 'blocked', 'unverified'];
 const G = { variables: 'Measured structured variable interchange (gate G1)', identity: 'Measured instance identity behaviour (gates G2-G4)', republish: 'Measured library republish behaviour (gates G5-G6)', evidence: 'Runtime evidence bound to the published framework revision' };
 const tokenDigest = (r: TokenRow) => digestOf({ id: r.id, type: r.type, value: r.value, origin: r.origin });
 
-function finish(basis: Plan['basis'], banner: string, simulated: boolean, actions: PlanAction[]): Plan {
+function finish(basis: Plan['basis'], banner: string, simulated: boolean, actions: PlanAction[], extra: Partial<Pick<Plan, 'state' | 'blocked' | 'scope' | 'notes'>> = {}): Plan {
   actions.sort((a, b) => (a.kind < b.kind ? -1 : a.kind > b.kind ? 1 : 0) || (a.logicalId < b.logicalId ? -1 : a.logicalId > b.logicalId ? 1 : 0) || (a.reasonCode < b.reasonCode ? -1 : a.reasonCode > b.reasonCode ? 1 : 0));
   const counts = Object.fromEntries(CLASSES.map(c => [c, 0])) as Record<ActionClass, number>;
   for (const a of actions) counts[a.action]++;
-  return { simulated, basis, banner, actions, counts, planDigest: digestOf(actions), executable: false };
+  return { simulated, basis, state: 'ready', blocked: null, scope: null, notes: [], ...extra, banner, actions, counts, planDigest: digestOf(actions), executable: false };
+}
+const rejectedSlots = (s: SessionResult): ('tokens' | 'components')[] => (['tokens', 'components'] as const).filter(k => s[k].present && !s[k].accepted);
+/** A plan with no actions: the input cannot be a baseline. Never an "empty destination". */
+function blockedPlan(block: PlanBlock, banner: string): Plan {
+  return finish('blocked', banner, false, [], { state: 'blocked', blocked: block, notes: [] });
 }
 const act = (a: Omit<PlanAction, 'requiredEvidence' | 'dependsOn'> & { requiredEvidence?: string[]; dependsOn?: string[] }): PlanAction => ({ requiredEvidence: [], dependsOn: [], ...a });
 
@@ -34,7 +39,7 @@ export function planApplication(session: SessionResult, destination?: Destinatio
     : `SIMULATED against the synthetic destination inventory "${destination!.label}". It is a test input, not a measured Figma document.`;
   const tokenAction = new Map<string, ActionClass>();
   // A rejected selection (any slot rejected) is not a basis for any plan: nothing from it is trusted.
-  if (session.compatibility === 'rejected') return finish('no-destination-evidence', 'No plan: a selected package was rejected, so nothing in this selection is trusted. Fix the diagnostics first.', false, actions);
+  if (session.compatibility === 'rejected') return blockedPlan({ reason: 'rejected-package', sides: [{ side: 'selection', slots: rejectedSlots(session), errors: session.errors }] }, `No plan: the selected ${rejectedSlots(session).join(' and ')} package was rejected, so nothing in this selection is trusted. Correct the package (see Diagnostics) and load it again.`);
 
   for (const r of toks) {
     const bad = sourceTokenState(r);
@@ -87,8 +92,23 @@ export function planApplication(session: SessionResult, destination?: Destinatio
 
 /** Compare two inspected exports of one project. Describes differences only; says nothing about a Figma document. */
 export function compareExports(before: SessionResult, after: SessionResult): Plan {
+  // 1. A rejected selection cannot establish an inventory or a baseline, on either side.
+  const bad = ([['earlier', before], ['newer', after]] as const).filter(([, x]) => x.compatibility === 'rejected' || rejectedSlots(x).length > 0);
+  if (bad.length > 0) {
+    const sides = bad.map(([side, x]) => ({ side, slots: rejectedSlots(x), errors: x.errors }));
+    const who = sides.map(x => `the ${x.side} selection (${x.slots.length ? x.slots.join(' and ') + ' package' : 'selection'} rejected, ${x.errors} error${x.errors === 1 ? '' : 's'})`).join(' and ');
+    return blockedPlan({ reason: 'rejected-package', sides }, `Comparison blocked: ${who}. A rejected package is not an inventory, so no change is proposed and nothing is inferred as created, updated or removed. Correct the package (see Diagnostics) and compare again.`);
+  }
+  // 2. Only equivalent accepted scopes are compared; an omitted package never means "everything removed" or "everything created".
+  const scope = { tokens: (before.tokenInventory && after.tokenInventory ? 'compared' : 'not-compared') as ScopeState, components: (before.componentInventory && after.componentInventory ? 'compared' : 'not-compared') as ScopeState };
+  const notes: string[] = [];
+  const why = (k: 'tokens' | 'components', label: string) => { const b = k === 'tokens' ? before.tokenInventory : before.componentInventory, a = k === 'tokens' ? after.tokenInventory : after.componentInventory; if (scope[k] === 'compared') return; notes.push(!b && !a ? `${label} not compared: no ${k} package in either selection.` : `${label} not compared: the ${k} package is present only in the ${b ? 'earlier' : 'newer'} selection. An omitted package never implies that anything was removed or created.`); };
+  why('tokens', 'Tokens'); why('components', 'Components');
+  if (scope.components === 'compared' && (before.compatibility === 'unverified-tokens' || after.compatibility === 'unverified-tokens')) notes.push('Token evidence is missing for one selection: component token dependencies are unverified there.');
+  if (scope.tokens === 'not-compared' && scope.components === 'not-compared') return blockedPlan({ reason: 'nothing-to-compare', sides: [] }, 'Comparison blocked: there is no accepted scope present on both sides. Load the same kind of package (tokens, components or both) in the earlier and the newer selection.');
   const actions: PlanAction[] = [];
-  const A = new Map((before.tokenInventory?.rows ?? []).map(r => [r.id, r])), B = new Map((after.tokenInventory?.rows ?? []).map(r => [r.id, r]));
+
+  const A = new Map((scope.tokens === 'compared' ? before.tokenInventory!.rows : []).map(r => [r.id, r])), B = new Map((scope.tokens === 'compared' ? after.tokenInventory!.rows : []).map(r => [r.id, r]));
   for (const id of [...new Set([...A.keys(), ...B.keys()])].sort()) {
     const a = A.get(id), b = B.get(id);
     if (!a && b) actions.push(act({ logicalId: id, kind: 'token', action: b.supported ? 'would-create' : 'unsupported', reason: 'Token added in the newer export.', reasonCode: 'token.added', compatibility: b.supported ? 'compatible' : 'incompatible', digest: tokenDigest(b), requiredEvidence: [G.variables] }));
@@ -101,7 +121,7 @@ export function compareExports(before: SessionResult, after: SessionResult): Pla
       else actions.push(act({ ...base, action: 'unchanged', reason: 'Identical in both exports.', reasonCode: 'token.identical', compatibility: 'compatible' }));
     }
   }
-  const CA = new Map((before.componentInventory?.rows ?? []).map(r => [r.id, r])), CB = new Map((after.componentInventory?.rows ?? []).map(r => [r.id, r]));
+  const CA = new Map((scope.components === 'compared' ? before.componentInventory!.rows : []).map(r => [r.id, r])), CB = new Map((scope.components === 'compared' ? after.componentInventory!.rows : []).map(r => [r.id, r]));
   const depKey = (r: ComponentRow) => JSON.stringify([...r.tokenDependencies.map(d => d.token), '|', ...r.requiredChildren].sort());
   for (const id of [...new Set([...CA.keys(), ...CB.keys()])].sort()) {
     const a = CA.get(id), b = CB.get(id);
@@ -118,5 +138,5 @@ export function compareExports(before: SessionResult, after: SessionResult): Pla
       if (!any) mk('unchanged', 'Identical in both exports.', 'component.identical', b);
     }
   }
-  return finish('comparison-of-two-exports', 'Comparison of two exported project versions. It describes differences between exports and says nothing about a Figma document. Nothing would be deleted.', true, actions);
+  return finish('comparison-of-two-exports', 'Comparison of two exported project versions. It describes differences between exports and says nothing about a Figma document. Nothing would be deleted.', true, actions, { scope, notes });
 }
