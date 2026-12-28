@@ -7,10 +7,16 @@ export type Rerender = (what?: 'all' | 'list') => void;
 const CLASS_LABEL: Record<string, string> = { 'would-create': 'Would create', 'would-update': 'Would update', unchanged: 'Unchanged', conflict: 'Conflict', unsupported: 'Unsupported', blocked: 'Blocked', unverified: 'Unverified' };
 const COMPAT_LABEL: Record<string, string> = { empty: 'No package loaded', rejected: 'Rejected', 'tokens-only': 'Token package only', 'unverified-tokens': 'Components accepted — tokens unverified', full: 'Compatible (exact token document)', 'dependencies-verified-document-differs': 'Compatible — token document differs' };
 const COMPAT_KIND: Record<string, string> = { empty: 'muted', rejected: 'bad', 'tokens-only': 'info', 'unverified-tokens': 'warn', full: 'good', 'dependencies-verified-document-differs': 'warn' };
+const CLASS_TONE: Record<string, string> = { 'would-create': 'info', 'would-update': 'info', unchanged: 'good', conflict: 'bad', unsupported: 'warn', blocked: 'bad', unverified: 'muted' };
 const STATE_LABEL: Record<string, string> = { ready: 'Ready', 'design-only': 'Design-only', blocked: 'Blocked', 'needs-mapping': 'Needs mapping' };
 const STATE_KIND: Record<string, string> = { ready: 'good', 'design-only': 'muted', blocked: 'bad', 'needs-mapping': 'warn' };
 
-const stat = (label: string, value: string | number, sub = '') => h('div', { class: 'stat' }, h('div', { class: 'stat-v' }, String(value)), h('div', { class: 'stat-l' }, label), sub && h('div', { class: 'stat-s' }, sub));
+/** A summary card. `tone` is semantic (good, bad, warn, info or muted) and is never the only carrier of meaning: the label and value always say it in words. */
+const stat = (label: string, value: string | number, sub = '', tone = '') => h('div', { class: `stat${tone ? ' t-' + tone : ''}` }, h('div', { class: 'stat-v' }, String(value)), h('div', { class: 'stat-l' }, label), sub && h('div', { class: 'stat-s' }, sub));
+/** Tone for a count: coloured only when there is something to flag; zero is neutral. */
+const flag = (n: number | string, kind: string) => (typeof n === 'number' && n > 0 ? kind : '');
+/** A row of summary cards laid out by how many there are (see .sg-n in styles): one row when it fits, a balanced 4+3 or 3+3 otherwise. */
+const statGrid = (cards: HTMLElement[], extra = '', testid?: string) => h('div', { class: `grid stats sg sg-${cards.length}${extra ? ' ' + extra : ''}`, 'data-testid': testid }, cards);
 const kv = (k: string, v: string | Node | null | undefined) => h('div', { class: 'kv' }, h('div', { class: 'k' }, k), h('div', { class: 'v' }, v ?? '—'));
 const digestEl = (d: string | null | undefined) => d ? h('code', { class: 'digest', title: d }, shortDigest(d)) : h('span', { class: 'muted' }, 'not available');
 const note = (kind: string, ...c: any[]) => h('div', { class: `note ${kind}` }, ...c);
@@ -28,7 +34,7 @@ function scrollBox(table: HTMLElement, label: string): HTMLElement {
 /** The single statement about a file selection: how many files and whether they were accepted. */
 function selectionStatus(id: string, files: number, st: 'accepted' | 'rejected' | null): HTMLElement {
   return h('div', { class: `sel-status ${st === 'accepted' ? 'good' : st === 'rejected' ? 'bad' : ''}`, 'aria-live': 'polite', dataset: { testid: `status-${id}` } },
-    files === 0 ? 'No files selected' : [h('b', {}, plural(files, 'file') + ' selected'), st === 'accepted' ? ' · Accepted' : st === 'rejected' ? ' · Rejected' : '']);
+    files === 0 ? 'No files selected' : [h('b', {}, plural(files, 'file') + ' selected'), st ? ' · ' : '', st ? h('span', { class: `st st-${st === 'accepted' ? 'good' : 'bad'}` }, st === 'accepted' ? 'Accepted' : 'Rejected') : '']);
 }
 
 // ---------------------------------------------------------------------------------------------------------------- overview
@@ -37,15 +43,15 @@ export function overview(): HTMLElement {
   const root = h('div', { class: 'view' });
   root.append(h('div', { class: 'hero' },
     h('div', {}, h('h1', {}, 'Timberland Design System'), h('p', { class: 'lead' }, 'A standalone, offline tool. It reads project exports from files you choose and reports whether they can be trusted. It cannot change this Figma document.')),
-    h('div', { class: 'hero-status' }, chip('READ-ONLY', 'good big'), chip(COMPAT_LABEL[r.compatibility], COMPAT_KIND[r.compatibility] + ' big'))));
+    h('div', { class: 'hero-status' }, chip('READ-ONLY', 'info big'), chip(COMPAT_LABEL[r.compatibility], COMPAT_KIND[r.compatibility] + ' big'))));
   if (!r.tokens.present && !r.components.present) root.append(note('info', h('b', {}, 'Nothing loaded yet. '), 'Open the ', h('a', { href: '#', dataset: { goto: 'packages' } }, 'Packages'), ' tab and choose a token export and a component registry produced by the framework exporters.'));
   else root.append(note(COMPAT_KIND[r.compatibility], r.compatibilityNote));
   root.append(h('div', { class: 'card status-panel', dataset: { testid: 'status-panel' } }, h('h2', {}, 'Status'),
-    h('p', { class: 'fine' }, 'Six separate questions. Stale evidence is not invalid token data, and "ready" says nothing about what exists in Figma.'),
+    h('p', { class: 'fine' }, 'Six separate questions. Stale evidence is not invalid token data, and "ready" says nothing about what exists in Figma. Document access is read-only and nothing here uses the network.'),
     statusRows(r).map(x => h('div', { class: 'status-row', dataset: { status: x.id, kind: x.kind } }, h('div', { class: 'status-label' }, x.label), h('div', {}, chip(x.value, x.kind), h('div', { class: 'fine' }, x.detail))))));
-  root.append(h('div', { class: 'grid stats' },
-    stat('Errors', r.errors), stat('Warnings', r.warnings), stat('Tokens', r.tokenInventory?.total ?? '—'), stat('Components', r.componentInventory?.total ?? '—'),
-    stat('Ready', r.componentInventory?.counts.ready ?? '—', 'registry statement'), stat('Unsupported tokens', r.tokenInventory?.unsupported ?? '—')));
+  root.append(statGrid([
+    stat('Errors', r.errors, '', flag(r.errors, 'bad')), stat('Warnings', r.warnings, '', flag(r.warnings, 'warn')), stat('Tokens', r.tokenInventory?.total ?? '—'), stat('Components', r.componentInventory?.total ?? '—'),
+    stat('Ready', r.componentInventory?.counts.ready ?? '—', 'registry statement'), stat('Unsupported tokens', r.tokenInventory?.unsupported ?? '—', '', flag(r.tokenInventory?.unsupported ?? 0, 'warn'))]));
   root.append(h('div', { class: 'card' }, h('h2', {}, 'Loaded project identity'),
     kv('Token package (file digests)', digestEl(id.tokenPackageDigest)), kv('Token document digest', digestEl(id.tokenDocumentDigest)), kv('Token content digest', digestEl(id.tokenContentDigest)),
     kv('Component package (file digests)', digestEl(id.componentPackageDigest)), kv('Components digest', digestEl(id.componentsDigest)),
@@ -53,9 +59,7 @@ export function overview(): HTMLElement {
     kv('Export revisions (declared by the exporter caller)', id.exportRevisions.length ? h('div', {}, id.exportRevisions.map(x => h('div', {}, h('b', {}, x.id), ' ', h('code', { title: x.revision }, x.revision.slice(0, 12))))) : null),
     h('p', { class: 'fine' }, 'Digests are recomputed here from the bytes you chose; they are not read back from the package. Revisions are declarations by whoever ran the exporter, not authentication.')));
   root.append(h('div', { class: 'card' }, h('h2', {}, 'This session'),
-    kv('Host', state.host ? `${state.host.editorType} · ${state.host.documentName} · plugin ${state.host.pluginVersion}` : state.hostError ?? 'Not connected (running outside Figma)'),
-    kv('Document access', 'Read-only. This version cannot create, change or delete anything in a Figma document, and it does not inspect the current document.'),
-    kv('Network', 'None. The page forbids connections; packages are read from files you choose.')));
+    kv('Host', state.host ? `${state.host.editorType} · ${state.host.documentName} · plugin ${state.host.pluginVersion}` : state.hostError ?? 'Not connected (running outside Figma)')));
   return root;
 }
 
@@ -87,7 +91,7 @@ function slotCard(slot: 'tokens' | 'components', title: string, spec: { members:
       h('button', { class: 'btn', onclick: () => dirInput.click() }, 'Choose folder…'),
       s.present && h('button', { class: 'btn ghost', onclick: () => { setSlot(slot, []); rerender('all'); } }, 'Remove'), input, dirInput),
     selectionStatus(`pkg-${slot}`, s.memberNames.length, s.present ? (s.accepted ? 'accepted' : 'rejected') : null),
-    s.present && h('div', { class: 'mini' }, `${s.errors} errors · ${s.warnings} warnings`),
+    s.present && h('div', { class: 'mini' }, h('span', { class: s.errors ? 'c-bad' : '' }, `${s.errors} errors`), ' · ', h('span', { class: s.warnings ? 'c-warn' : '' }, `${s.warnings} warnings`)),
     errs.length > 0 && h('ul', { class: 'errs' }, errs.map(f => h('li', {}, h('b', {}, f.title), f.subject ? h('span', { class: 'muted' }, ` — ${f.subject}`) : null, h('div', { class: 'fine' }, f.action)))),
   );
 }
@@ -119,7 +123,7 @@ export function tokens(rerender: Rerender): HTMLElement {
   const inv = state.result.tokenInventory; const f = state.tokenFilter;
   const root = h('div', { class: 'view' }, h('h1', {}, 'Tokens'));
   if (!inv) { root.append(emptyState('tokens')); return root; }
-  root.append(h('div', { class: 'grid stats small' }, stat('Tokens', inv.total), stat('Colour slots', inv.colorSlots, `${inv.distinctColorSlotValues} distinct values`), stat('Aliases', inv.aliases), stat('Derived', inv.derived), stat('Unsupported', inv.unsupported), stat('Unresolved', inv.unresolved)));
+  root.append(statGrid([stat('Tokens', inv.total), stat('Colour slots', inv.colorSlots, `${inv.distinctColorSlotValues} distinct values`), stat('Aliases', inv.aliases), stat('Derived', inv.derived), stat('Unsupported', inv.unsupported, '', flag(inv.unsupported, 'warn')), stat('Unresolved', inv.unresolved, '', flag(inv.unresolved, 'bad'))], 'small'));
   const list = h('div', { class: 'list' }); const detail = h('div', { class: 'detail' });
   const opts = (sel: HTMLSelectElement, label: string, vals: string[], cur: string) => { sel.append(h('option', { value: '' }, label)); vals.forEach(v => sel.append(h('option', { value: v, selected: v === cur }, v))); return sel; };
   const q = h('input', { type: 'search', placeholder: 'Search id, value, source…', value: f.q, 'data-testid': 'token-search' });
@@ -141,7 +145,7 @@ export function tokens(rerender: Rerender): HTMLElement {
     for (const r of rows.slice(0, f.limit)) {
       const tr = h('tr', { class: (f.selected === r.id ? 'sel ' : '') + (r.supported ? '' : 'unsup'), dataset: { id: r.id }, tabindex: '0' },
         h('td', { class: 'mono id' }, r.id), h('td', {}, r.group), h('td', {}, r.type), h('td', { class: 'mono val', title: r.value }, r.value), h('td', {}, r.tier), h('td', {}, r.origin),
-        h('td', {}, chip(r.supported ? r.status : 'unsupported', r.supported ? (r.status === 'resolved' ? 'good' : 'warn') : 'bad')),
+        h('td', {}, chip(r.supported ? r.status : 'unsupported', r.supported && r.status === 'resolved' ? 'good' : 'warn')),
         h('td', { class: 'mono id' }, r.aliasTarget ? h('span', {}, r.aliasTarget, r.aliasTargetPresent === false ? chip('missing', 'bad') : null) : '—'), h('td', {}, previewEl(r)));
       const pick = () => { f.selected = r.id; showDetail(r); body.querySelectorAll('tr.sel').forEach(x => x.classList.remove('sel')); tr.classList.add('sel'); };
       tr.addEventListener('click', pick); tr.addEventListener('keydown', e => { if ((e as KeyboardEvent).key === 'Enter') pick(); });
@@ -194,7 +198,7 @@ export function components(rerender: Rerender): HTMLElement {
   if (!inv) { root.append(emptyState('components')); return root; }
   root.append(note('warn', h('b', {}, 'Registry readiness is a WordPress statement. '), 'It says a block has a reviewed mapping and runtime evidence in the framework. It says nothing about whether a component exists in any Figma document: Figma availability has not been measured.'));
   root.append(note(inv.counts.ready ? 'info' : 'bad', inv.evidenceNote));
-  root.append(h('div', { class: 'grid stats small' }, stat('Components', inv.total), stat('Ready', inv.counts.ready), stat('Design-only', inv.counts['design-only']), stat('Blocked', inv.counts.blocked), stat('Needs mapping', inv.counts['needs-mapping'])));
+  root.append(statGrid([stat('Components', inv.total), stat('Ready', inv.counts.ready, '', flag(inv.counts.ready, 'good')), stat('Design-only', inv.counts['design-only']), stat('Blocked', inv.counts.blocked, '', flag(inv.counts.blocked, 'bad')), stat('Needs mapping', inv.counts['needs-mapping'], '', flag(inv.counts['needs-mapping'], 'warn'))], 'small'));
   root.append(h('p', { class: 'fine' }, 'In the registry, "needs-mapping" covers two cases shown separately here: Blocked (a reviewed mapping exists but is withheld, with the reason) and Needs mapping (no reviewed mapping yet). Design-only blocks have no Figma-side mapping by design.'));
   const list = h('div', { class: 'list' }); const detail = h('div', { class: 'detail', 'data-testid': 'component-detail' });
   const sel = (label: string, vals: string[], cur: string) => { const s = h('select', {}); s.append(h('option', { value: '' }, label)); vals.forEach(v => s.append(h('option', { value: v, selected: v === cur }, STATE_LABEL[v] ?? v))); return s; };
@@ -272,13 +276,15 @@ export function diagnostics(rerender: Rerender): HTMLElement {
   const shown = ctx === 'loaded' ? [r] : ctx === 'newer' ? [nr!] : [r, nr!];
   const sum = (k: 'errors' | 'warnings') => shown.reduce((n, x) => n + x[k], 0);
   const pkgStat = (x: SessionResult_, slot: 'tokens' | 'components') => x[slot].present ? (x[slot].accepted ? 'accepted' : 'rejected') : '—';
+  const slotTone = (x: SessionResult_, slot: 'tokens' | 'components') => !x[slot].present ? '' : x[slot].accepted ? 'good' : 'bad';
+  const pkgTone = (x: SessionResult_) => (['tokens', 'components'] as const).some(s => slotTone(x, s) === 'bad') ? 'bad' : (['tokens', 'components'] as const).every(s => slotTone(x, s) === 'good') ? 'good' : '';
   root.append(h('div', { class: 'fine', dataset: { testid: 'diag-scope' } }, `Showing: ${CTX_LABEL[ctx]}.`, nr ? ' Each finding belongs to exactly one selection; nothing is counted twice.' : ''));
   if (ctx === 'all') {
-    root.append(h('div', { class: 'grid stats small' }, stat('Errors', sum('errors'), `${r.errors} loaded + ${nr!.errors} newer`), stat('Warnings', sum('warnings'), `${r.warnings} loaded + ${nr!.warnings} newer`),
-      stat('Loaded packages', `${pkgStat(r, 'tokens')} / ${pkgStat(r, 'components')}`, 'tokens / components'), stat('Newer selection', `${pkgStat(nr!, 'tokens')} / ${pkgStat(nr!, 'components')}`, 'tokens / components')));
+    root.append(statGrid([stat('Errors', sum('errors'), `${r.errors} loaded + ${nr!.errors} newer`, flag(sum('errors'), 'bad')), stat('Warnings', sum('warnings'), `${r.warnings} loaded + ${nr!.warnings} newer`, flag(sum('warnings'), 'warn')),
+      stat('Loaded packages', `${pkgStat(r, 'tokens')} / ${pkgStat(r, 'components')}`, 'tokens / components', pkgTone(r)), stat('Newer selection', `${pkgStat(nr!, 'tokens')} / ${pkgStat(nr!, 'components')}`, 'tokens / components', pkgTone(nr!))], 'small'));
   } else {
     const x = shown[0];
-    root.append(h('div', { class: 'grid stats small' }, stat('Errors', x.errors), stat('Warnings', x.warnings), stat('Token package', pkgStat(x, 'tokens')), stat('Component package', pkgStat(x, 'components'))));
+    root.append(statGrid([stat('Errors', x.errors, '', flag(x.errors, 'bad')), stat('Warnings', x.warnings, '', flag(x.warnings, 'warn')), stat('Token package', pkgStat(x, 'tokens'), '', slotTone(x, 'tokens')), stat('Component package', pkgStat(x, 'components'), '', slotTone(x, 'components'))], 'small'));
   }
   root.append(h('p', { class: 'fine' }, 'The report holds findings, identities and counts only: no file contents and no file-system paths. It always covers every selection, whichever one is shown here.'));
   const q = h('input', { type: 'search', placeholder: 'Search code, subject, path…', value: f.q, 'aria-label': 'Search findings', 'data-testid': 'finding-search' });
@@ -357,11 +363,12 @@ export function preview(rerender: Rerender): HTMLElement {
     }
     out.append(note(plan.simulated ? 'warn' : 'info', plan.banner));
     for (const n of plan.notes) out.append(note('warn', n));
-    out.append(h('div', { class: 'grid stats small', 'data-testid': 'plan-counts' }, (Object.keys(CLASS_LABEL) as string[]).map(c => stat(CLASS_LABEL[c], (plan!.counts as any)[c]))));
+    out.append(statGrid((Object.keys(CLASS_LABEL) as string[]).map(c => stat(CLASS_LABEL[c], (plan!.counts as any)[c], '', flag((plan!.counts as any)[c], CLASS_TONE[c]))), 'small', 'plan-counts'));
     out.append(h('div', { class: 'fine' }, 'Plan digest ', digestEl(plan.planDigest), ' · executable: no'));
     const shown = plan.actions.filter(a => a.action !== 'unchanged' || plan!.actions.length < 80).slice(0, 400);
+    if (!shown.length && plan.actions.length) { out.append(note('good', h('b', {}, 'Nothing to change. '), `All ${plan.actions.length} entries are unchanged, so no rows are listed. The counts above and the plan digest describe this result.`)); return; }
     out.append(scrollBox(h('table', { class: 'tbl compact sticky-first', 'data-testid': 'plan-table' }, h('thead', {}, h('tr', {}, ['Logical id', 'Action', 'Kind', 'Reason', 'Compatibility', 'Needs evidence'].map(c => h('th', {}, c)))),
-      h('tbody', {}, shown.map(a => h('tr', {}, h('td', { class: 'mono id' }, a.logicalId), h('td', {}, chip(CLASS_LABEL[a.action], a.action === 'would-create' || a.action === 'would-update' ? 'info' : a.action === 'unchanged' ? 'good' : a.action === 'unverified' ? 'muted' : 'bad')), h('td', {}, a.kind), h('td', { class: 'wrap' }, a.reason), h('td', {}, a.compatibility), h('td', { class: 'fine wrap' }, a.requiredEvidence.join('; ') || '—'))))), 'Planned changes'));
+      h('tbody', {}, shown.map(a => h('tr', {}, h('td', { class: 'mono id' }, a.logicalId), h('td', {}, chip(CLASS_LABEL[a.action], CLASS_TONE[a.action])), h('td', {}, a.kind), h('td', { class: 'wrap' }, a.reason), h('td', {}, a.compatibility), h('td', { class: 'fine wrap' }, a.requiredEvidence.join('; ') || '—'))))), 'Planned changes'));
     if (plan.actions.length > shown.length) out.append(h('div', { class: 'fine' }, `${plan.actions.length - shown.length} further rows not shown (unchanged or beyond the display limit).`));
   };
   sel.addEventListener('change', draw);

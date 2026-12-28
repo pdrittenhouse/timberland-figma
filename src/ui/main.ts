@@ -20,7 +20,7 @@ const render: Rerender = () => {
   const r = state.result;
   root.append(
     h('header', { class: 'top' }, h('div', { class: 'brand' }, h('span', { class: 'logo' }, 'T'), h('div', {}, h('div', { class: 'name' }, 'Timberland'), h('div', { class: 'sub' }, 'Design System · developer preview'))),
-      h('div', { class: 'top-r' }, h('span', { class: 'chip good', 'data-testid': 'readonly' }, 'READ-ONLY'), h('span', { class: 'chip muted' }, 'OFFLINE'))),
+      h('div', { class: 'top-r' }, h('span', { class: 'chip info', 'data-testid': 'readonly' }, 'READ-ONLY'), h('span', { class: 'chip muted' }, 'OFFLINE'))),
     h('nav', { class: 'tabs', role: 'tablist' }, TABS.map(([id, label]) => h('button', { role: 'tab', class: state.tab === id ? 'tab on' : 'tab', 'data-tab': id, 'aria-selected': state.tab === id, onclick: () => { state.tab = id; render(); } }, label,
       id === 'diagnostics' ? h('span', { class: 'badges', dataset: { testid: 'diag-badges' } }, badgeNodes()) : null))),
   );
