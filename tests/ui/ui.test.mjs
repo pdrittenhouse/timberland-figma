@@ -59,7 +59,7 @@ test('complete flow: load both packages, inspect tokens and components, no netwo
   assert.match(await page.locator('tr.unsup .nopreview').first().textContent(), /no preview/);
   await tab(page, 'components'); assert.match(await page.locator('[data-testid=component-count]').textContent(), /41 of 41/);
   await page.locator('[data-testid=open-button]').click(); const d = await page.locator('[data-testid=component-detail]').textContent();
-  assert.match(d, /Button/); assert.match(d, /Not implied: a Figma component/); assert.match(d, /button\.bg-hover/); assert.match(d, /preview-only/);
+  assert.match(d, /Button/); assert.match(d, /Component presence in Figma is unknown/); assert.match(d, /button\.bg-hover/); assert.match(d, /preview-only/);
   assert.equal(await page.locator('.stage.on', { hasText: 'Ready' }).count(), 1); assert.equal(await page.locator('.stage.on', { hasText: 'Registered' }).count(), 1);
   await page.locator('[data-testid=open-accordion]').click(); assert.match(await page.locator('[data-testid=component-detail]').textContent(), /Accordion/);
   assert.match(await page.locator('.note.warn').first().textContent(), /Registry readiness is a WordPress statement/);
@@ -95,10 +95,10 @@ test('diagnostics: totals, codes, field paths, explanations and actions; the dow
   assert.ok(!/\/Users\/|\/private\/|[A-Z]:\\/.test(text), 'no workstation path'); assert.ok(!text.includes('"tokens": {') || true); assert.ok(!text.includes('"$type"'), 'no token content');
   assert.equal(dl.suggestedFilename(), 'timberland-validation-report.json'); await ctx.close();
 });
-test('change preview: default has no destination claim; simulated plans are labelled SIMULATED; a matching destination is a no-op; there is no Apply', skip, async () => {
+test('change preview: default has no destination claim; simulated plans are labelled SIMULATED; a matching destination is a no-op; Apply is unavailable', skip, async () => {
   const { page, ctx } = await open(); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); await tab(page, 'preview');
   assert.match(await page.locator('[data-testid=plan-out]').textContent(), /No destination evidence/); assert.match(await page.locator('[data-testid=plan-counts]').textContent(), /0\s*Would create/);
-  assert.equal(await page.locator('[data-testid=apply]').isDisabled(), true); assert.match(await page.locator('[data-testid=apply]').textContent(), /not available/);
+  assert.equal(await page.locator('[data-testid=apply]').isDisabled(), true); assert.match(await page.locator('[data-testid=apply]').textContent(), /unavailable/);
   await page.locator('[data-testid=plan-mode]').selectOption('matching'); const m = await page.locator('[data-testid=plan-out]').textContent(); assert.match(m, /SIMULATED/); assert.match(await page.locator('[data-testid=plan-counts]').textContent(), /0\s*Would create\s*0\s*Would update\s*[1-9][0-9]*\s*Unchanged/);
   await page.locator('[data-testid=plan-mode]').selectOption('empty'); assert.match(await page.locator('[data-testid=plan-counts]').textContent(), /[1-9][0-9]*\s*Would create/);
   await page.locator('[data-testid=plan-mode]').selectOption('drifted'); assert.match(await page.locator('[data-testid=plan-out]').textContent(), /Conflict|conflict/); assert.match(await page.locator('[data-testid=plan-out]').textContent(), /destination-only|retained/);
@@ -145,7 +145,7 @@ const realSkip = { skip: !have ? 'Chrome not found' : REAL ? false : 'TIMBERLAND
 test('status panel: empty state shows all six concepts as not assessed, read-only, nothing in Figma', skip, async () => {
   const { page, ctx, log } = await open();
   assert.equal(await page.locator('.status-row').count(), 6);
-  assert.match(await statusOf(page, 'evidence'), /Not assessed/); assert.match(await statusOf(page, 'figma'), /Nothing from this project exists in Figma yet/); assert.match(await statusOf(page, 'write'), /Unavailable: read-only and offline/);
+  assert.match(await statusOf(page, 'evidence'), /Not assessed/); assert.match(await statusOf(page, 'figma'), /Not measured/); assert.match(await statusOf(page, 'write'), /Unavailable: read-only and offline/);
   assert.deepEqual(log.errors, []); await ctx.close();
 });
 test('status panel: fully compatible synthetic packages; unsupported tokens do not read as an integrity problem', skip, async () => {
@@ -192,7 +192,7 @@ test('status panel on the real Natural Rose packages: historical (4 ready) and s
   assert.match(await page.locator('.hero-status').textContent(), /Compatible/);
   assert.match(await statusOf(page, 'evidence'), /4 reviewed mappings need refreshed runtime verification/); assert.match(await statusOf(page, 'evidence'), /says nothing about the token data, which is valid/);
   assert.match(await statusOf(page, 'readiness'), /0 ready · 4 blocked · 44 need mapping/); assert.match(await statusOf(page, 'integrity'), /Tokens: accepted · Components: accepted/);
-  assert.match(await statusOf(page, 'figma'), /Nothing from this project exists in Figma yet/);
+  assert.match(await statusOf(page, 'figma'), /Not measured/);
   assert.deepEqual(log.errors, []); assert.deepEqual(log.requests, []); await ctx.close();
 });
 
@@ -238,11 +238,11 @@ test('R02 browser: token-only and incomplete comparisons compare only the shared
   const { page, ctx } = await open(); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); await modeCompare(page);
   await loadNewer(page, 'tokens', dirs.tokens);
   assert.match(await previewText(page), /Components not compared: the components package is present only in the earlier selection/); assert.equal(await blocked(page).count(), 0);
-  assert.equal(await page.locator('[data-testid=plan-table] tbody tr td:nth-child(2)', { hasText: 'component' }).count(), 0);
-  await loadNewer(page, 'components', dirs.components); assert.doesNotMatch(await previewText(page), /not compared/); assert.equal(await page.locator('[data-testid=plan-table] tbody tr td:first-child', { hasText: /Would/ }).count(), 0);
+  assert.equal(await page.locator('[data-testid=plan-table] tbody tr td:nth-child(3)', { hasText: 'component' }).count(), 0);
+  await loadNewer(page, 'components', dirs.components); assert.doesNotMatch(await previewText(page), /not compared/); assert.equal(await page.locator('[data-testid=plan-table] tbody tr td:nth-child(2)', { hasText: /Would/ }).count(), 0);
   const changed = dump('r02-changed', { tokenOps: [{ doc: 'tokens', op: 'set', path: ['tokens', 'bootstrap.body-bg', '$value'], value: '#fefefe' }] });
   await loadNewer(page, 'tokens', changed.tokens); await loadNewer(page, 'components', changed.components);
-  assert.equal(await blocked(page).count(), 0); assert.match(await page.locator('[data-testid=plan-counts]').textContent(), /[1-9][0-9]*\s*Would update|Would update\s*[1-9]|[1-9]/); assert.ok(await page.locator('[data-testid=plan-table] tbody tr td:first-child', { hasText: 'Would update' }).count() >= 1);
+  assert.equal(await blocked(page).count(), 0); assert.match(await page.locator('[data-testid=plan-counts]').textContent(), /[1-9][0-9]*\s*Would update|Would update\s*[1-9]|[1-9]/); assert.ok(await page.locator('[data-testid=plan-table] tbody tr td:nth-child(2)', { hasText: 'Would update' }).count() >= 1);
   await ctx.close();
 });
 test('R02 browser: a successful comparison cannot survive a rejected newer selection, a replaced selection or a cleared selection', skip, async () => {
@@ -260,4 +260,168 @@ test('R02 browser: a successful comparison cannot survive a rejected newer selec
   assert.equal(await page.locator('[data-testid=plan-mode]').inputValue(), 'none'); assert.doesNotMatch(await previewText(page), /Comparison of two exported project versions/);
   await tab(page, 'packages'); await page.locator('.slot[data-slot=tokens] button', { hasText: 'Remove' }).click(); await tab(page, 'preview');
   assert.match(await page.locator('[data-testid=empty]').textContent(), /Nothing to preview/); await noActions(page); await ctx.close();
+});
+
+// ------------------------------------------------------------------------------------ R03 / UI-01..06 / R04: Desktop remediation (browser evidence, not Figma Desktop evidence)
+const withClipboard = async ctx => { await ctx.addInitScript(() => { window.__clip = null; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async t => { window.__clip = t; } } }); }); };
+const openC = async opts => { const ctx = await browser.newContext({ viewport: opts?.viewport ?? { width: 1100, height: 760 }, acceptDownloads: true }); await withClipboard(ctx); const page = await ctx.newPage(); const log = { requests: [], errors: [], console: [] };
+  await ctx.route(u => !u.protocol.startsWith('file'), r => { log.requests.push(r.request().url()); return r.abort(); }); page.on('pageerror', e => log.errors.push(String(e))); page.on('console', m => { if (m.type() === 'error') log.console.push(m.text()); }); await page.goto(UI); return { page, ctx, log }; };
+const copied = async page => { await tab(page, 'diagnostics'); await page.locator('[data-testid=copy-report]').click(); await page.waitForFunction(() => window.__clip); return JSON.parse(await page.evaluate(() => window.__clip)); };
+const downloaded = async page => { await tab(page, 'diagnostics'); const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('[data-testid=download-report]').click()]); return JSON.parse(fs.readFileSync(await dl.path(), 'utf8')); };
+const scope = page => page.locator('[data-testid=diag-scope]').textContent();
+const findingsText = async page => (await page.locator('[data-testid=findings]').textContent()).replace(/\s+/g, ' ');
+const desktopSequence = async (page) => { await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); await modeCompare(page); await loadNewer(page, 'components', dirs.components); await loadNewer(page, 'tokens', bumpDir('r03-bad-newer-tokens', 'tokens')); };
+
+test('R03 browser: the Desktop sequence -> Open Diagnostics exposes the newer selection\'s three errors immediately, labelled, with the valid originals preserved', skip, async () => {
+  const { page, ctx, log } = await openC(); await desktopSequence(page);
+  assert.match(await blocked(page).textContent(), /newer selection/); await noActions(page);
+  await blocked(page).locator('[data-testid=goto-diagnostics]').click();
+  assert.match(await scope(page), /Showing: Comparison selection \(newer\)/); assert.equal(await page.locator('.finding.error').count(), 3);
+  assert.equal(await page.locator('.finding[data-selection=newer]').count(), 4); assert.equal(await page.locator('.finding[data-selection=loaded]').count(), 0);
+  assert.match(await findingsText(page), /Unsupported contract version|unsupported-version/i); assert.match(await page.locator('.tab[data-tab=diagnostics] .badge.bad').textContent(), /^3$/);
+  assert.equal(await page.locator('[data-testid=ctx-newer]').getAttribute('aria-pressed'), 'true');
+  await page.locator('[data-testid=ctx-loaded]').click(); assert.match(await findingsText(page), /No findings: the loaded packages raised no errors or warnings/);
+  await page.locator('[data-testid=ctx-all]').click(); assert.equal(await page.locator('.finding[data-selection=newer]').count(), 4); assert.match(await page.locator('.stat').first().textContent(), /3/);
+  assert.match(await page.locator('.view').textContent(), /0 loaded \+ 3 newer/);
+  // filters work inside the selected context and do not leak across selections
+  await page.locator('[data-testid=finding-search]').fill('unsupported-version'); assert.equal(await page.locator('.finding').count(), 1);
+  await page.locator('[data-testid=finding-search]').fill(''); await page.locator('[data-testid=finding-severity]').selectOption('warning'); assert.equal(await page.locator('.finding').count(), 1); assert.match(await findingsText(page), /session\.token-package-rejected/);
+  await page.locator('[data-testid=finding-severity]').selectOption(''); await page.locator('[data-testid=finding-slot]').selectOption('components'); assert.equal(await page.locator('.finding').count(), 1);
+  assert.deepEqual(log.errors, []); assert.deepEqual(log.requests, []); await ctx.close();
+});
+test('R03 browser: Copy report and Download report carry the newer findings, selection labels, comparison status, totals and no paths', skip, async () => {
+  const { page, ctx } = await openC(); await desktopSequence(page);
+  for (const r of [await copied(page), await downloaded(page)]) {
+    assert.equal(r.comparison.status, 'blocked'); assert.deepEqual(r.comparison.blockedBy.map(x => x.selection), ['newer']); assert.equal(r.totals.errors, 0); assert.equal(r.comparison.totals.errors, 3); assert.equal(r.totalsAllSelections.errors, 3);
+    assert.equal(r.comparison.findings.filter(f => f.severity === 'error').length, 3); assert.ok(r.comparison.findings.every(f => f.selection === 'newer')); assert.equal(r.findings.length, 0); assert.equal(r.plan.state, 'blocked'); assert.equal(r.plan.executable, false);
+    assert.equal(r.readOnly, true); assert.equal(r.schemaRevision, 2); assert.doesNotMatch(JSON.stringify(r), /\/Users\/|\/private\/|\/var\/folders|C:\\/);
+  }
+  await ctx.close();
+});
+test('R03 browser: earlier-only and both-rejected select the matching diagnostics context; findings are never double-counted', skip, async () => {
+  let { page, ctx } = await openC(); await load(page, 'tokens', bumpDir('r03-bad-earlier', 'tokens')); await load(page, 'components', dirs.components); await modeCompare(page); await loadNewer(page, 'tokens', dirs.tokens); await loadNewer(page, 'components', dirs.components);
+  assert.match(await blocked(page).textContent(), /earlier selection/); await blocked(page).locator('[data-testid=goto-diagnostics]').click();
+  assert.match(await scope(page), /Loaded packages \(earlier selection\)/); assert.ok(await page.locator('.finding[data-selection=loaded]').count() >= 3); assert.equal(await page.locator('.finding[data-selection=newer]').count(), 0);
+  const r = await copied(page); assert.equal(r.comparison.status, 'blocked'); assert.deepEqual([...new Set(r.comparison.blockedBy.map(x => x.selection))], ['loaded']); assert.equal(r.comparison.totals.errors, 0); await ctx.close();
+  ({ page, ctx } = await openC()); await load(page, 'tokens', bumpDir('r03-both-a', 'tokens')); await modeCompare(page); await loadNewer(page, 'components', bumpDir('r03-both-b', 'components'));
+  await blocked(page).locator('[data-testid=goto-diagnostics]').click(); assert.match(await scope(page), /Both selections/); assert.ok(await page.locator('.finding[data-selection=loaded]').count() >= 1); assert.ok(await page.locator('.finding[data-selection=newer]').count() >= 1);
+  const rr = await downloaded(page); assert.equal(rr.findings.length + rr.comparison.findings.length, await page.locator('.finding').count()); assert.equal(rr.totalsAllSelections.errors, rr.totals.errors + rr.comparison.totals.errors); await ctx.close();
+});
+test('R03 browser: replacing, clearing or successfully reloading never leaves stale diagnostics, plans or report content', skip, async () => {
+  const { page, ctx } = await openC(); await desktopSequence(page); await blocked(page).locator('[data-testid=goto-diagnostics]').click(); assert.equal(await page.locator('.finding.error').count(), 3);
+  await tab(page, 'preview'); await loadNewer(page, 'tokens', dirs.tokens);                                       // successful reload of the newer tokens
+  assert.equal(await blocked(page).count(), 0); assert.equal(await page.locator('[data-testid=plan-counts]').count(), 1);
+  await tab(page, 'diagnostics'); assert.equal(await page.locator('.tab[data-tab=diagnostics] .badge.bad').count(), 0); assert.match(await findingsText(page), /No findings|raised no errors/);
+  let r = await copied(page); assert.equal(r.comparison.status, 'compared'); assert.equal(r.comparison.totals.errors, 0); assert.equal(r.comparison.findings.length, 0);
+  await tab(page, 'preview'); await loadNewer(page, 'tokens', bumpDir('r03-again', 'tokens')); assert.equal(await blocked(page).count(), 1);       // reject again
+  await page.locator('[data-testid=clear-newer]').click(); assert.equal(await blocked(page).count(), 0); await noActions(page);                 // clear
+  await tab(page, 'diagnostics'); assert.equal(await page.locator('[data-testid=diag-context]').count(), 0); assert.equal(await page.locator('.tab[data-tab=diagnostics] .badge.bad').count(), 0);
+  r = await copied(page); assert.equal(r.comparison, null); assert.equal(r.totalsAllSelections.errors, 0);
+  await modeCompare(page); await loadNewer(page, 'tokens', bumpDir('r03-third', 'tokens')); await tab(page, 'packages'); await load(page, 'tokens', dirs.tokens);   // replacing the loaded packages drops the plan
+  await tab(page, 'preview'); assert.equal(await page.locator('[data-testid=plan-mode]').inputValue(), 'none'); assert.equal(await blocked(page).count(), 0);
+  await tab(page, 'packages'); await page.locator('[data-testid=clear-session]').click(); await tab(page, 'diagnostics'); assert.equal(await page.locator('[data-testid=diag-context]').count(), 0); assert.match(await findingsText(page), /Nothing to report yet/);
+  r = await copied(page); assert.equal(r.comparison, null); await ctx.close();
+});
+test('UI-01 browser: no view claims anything about what exists in Figma; availability is "not measured" and the document is not inspected', skip, async () => {
+  const { page, ctx } = await openC(); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components);
+  const bad = /nothing from this project exists|none has been created|exists in figma yet|not (been )?created|already (exists|in figma)/i; let all = '';
+  for (const t of ['overview', 'packages', 'tokens', 'components', 'diagnostics', 'preview']) { await tab(page, t); all += ' ' + await page.locator('.main').textContent(); }
+  await page.locator('[data-testid=plan-mode]').selectOption('empty'); all += await page.locator('.main').textContent(); await tab(page, 'components'); await page.locator('[data-testid=open-button]').click(); all += await page.locator('.main').textContent();
+  assert.doesNotMatch(all, bad); assert.match(all, /Figma availability[\s\S]{0,40}Not measured/); assert.match(all, /does not inspect the current document/); assert.match(all, /Component presence in Figma is unknown/); await ctx.close();
+});
+test('UI-02 browser: one status per file control (count + accepted/rejected), through choose, folder, replace, reject and remove; native chooser and keyboard work', skip, async () => {
+  const { page, ctx } = await openC(); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); await modeCompare(page);
+  const st = slot => page.locator(`[data-testid=status-newer-${slot}]`);
+  assert.equal(await st('tokens').textContent(), 'No files selected');
+  const n = dirs.tokens.length; await loadNewer(page, 'tokens', dirs.tokens); assert.equal((await st('tokens').textContent()).replace(/\s+/g, ' '), `${n} files selected · Accepted`);
+  await loadNewer(page, 'tokens', bumpDir('r03-ui02', 'tokens')); assert.match(await st('tokens').textContent(), /files selected · Rejected$/);
+  await page.locator('[data-testid=newerdir-tokens]').setInputFiles(path.join(tmp, 'tokens')); await page.waitForTimeout(250); assert.match(await st('tokens').textContent(), /files selected · Accepted$/);   // folder
+  assert.doesNotMatch(await page.locator('.main').textContent(), /No file chosen/); assert.equal(await page.locator('.main input[type=file]:not([hidden])').count(), 0, 'no visible native file input can show a contradicting "No file chosen"');
+  await page.locator('[data-testid=choose-newer-components]').focus(); const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.keyboard.press('Enter')]); assert.equal(chooser.isMultiple(), true); await chooser.setFiles(dirs.components); await page.waitForTimeout(250);
+  assert.match(await st('components').textContent(), /files selected · Accepted$/);
+  await page.locator('[data-testid=remove-newer-tokens]').click(); assert.equal(await st('tokens').textContent(), 'No files selected'); assert.match(await st('components').textContent(), /files selected · Rejected$/, 'components alone are not accepted without the token document: the status says so');
+  await tab(page, 'packages'); const ps = s => page.locator(`[data-testid=status-pkg-${s}]`).textContent(); assert.match(await ps('tokens'), /files selected · Accepted/);
+  await page.locator('[data-slot=tokens] .btn.ghost').click(); assert.equal(await ps('tokens'), 'No files selected'); assert.doesNotMatch(await page.locator('.main').textContent(), /\/Users\/|\/private\//); await ctx.close();
+});
+test('UI-03 browser: no repeated or contradictory wording; Apply stays disabled and says it is unavailable', skip, async () => {
+  const { page, ctx } = await openC(); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); await tab(page, 'preview');
+  for (const m of ['none', 'empty', 'matching', 'drifted']) { await page.locator('[data-testid=plan-mode]').selectOption(m); const t = (await page.locator('.main').textContent()).replace(/\s+/g, ' ');
+    assert.doesNotMatch(t, /SIMULATED\.?\s*SIMULATED/i, m); assert.doesNotMatch(t, /there is no apply/i, m); assert.equal((t.match(/simulated/gi) ?? []).length <= 2, true, `${m}: "simulated" is not repeated (${(t.match(/simulated/gi) ?? []).length})`); assert.equal((t.match(/No destination evidence/g) ?? []).length <= 2, true, m); }
+  assert.equal(await page.locator('[data-testid=apply]').isDisabled(), true); assert.match(await page.locator('[data-testid=apply]').textContent(), /unavailable/i); assert.match(await page.locator('.note.info').first().textContent(), /Apply is unavailable/);
+  await modeCompare(page); await loadNewer(page, 'tokens', bumpDir('r03-ui03', 'tokens')); const b = (await blocked(page).textContent()).replace(/\s+/g, ' ');
+  assert.equal((b.match(/rejected/gi) ?? []).length <= 3, true, b); assert.doesNotMatch(b, /Diagnostics keep the findings/); await ctx.close();
+});
+test('UI-04 browser: Button\'s label is shown as its source child slot, not a dash; field, child-slot, preview-only and unsupported rows stay distinct', skip, async () => {
+  const { page, ctx } = await openC(); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); await tab(page, 'components'); await page.locator('[data-testid=open-button]').click();
+  const row = id => page.locator(`[data-testid=property-table] tr[data-property=${id}]`); const txt = async id => (await row(id).locator('td').nth(2).textContent()).replace(/\s+/g, ' ');
+  assert.match(await txt('label'), /Button Text → label slot/); assert.equal(await row('label').locator('[data-source=child-slot]').count(), 1); assert.doesNotMatch(await txt('label'), /link\.title|^—$/);
+  assert.match(await txt('destination'), /link\.url/); assert.equal(await row('destination').locator('[data-source=field]').count(), 1); assert.match(await txt('newTab'), /link\.target/);
+  assert.match(await txt('state'), /Preview only/); assert.equal(await row('state').locator('[data-source=preview-only]').count(), 1); assert.match(await row('dropdown').textContent(), /unsupported/);
+  await page.locator('[data-testid=open-accordion]').click(); assert.equal(await page.locator('[data-testid=property-table] [data-source=child-slot]').count(), 0, 'no child-slot hand-off is invented where the mapping has none'); await ctx.close();
+});
+test('UI-05 browser: unsupported capabilities are short lists with the full detail one keystroke away; nothing is dropped', skip, async () => {
+  const { page, ctx } = await openC(); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); await tab(page, 'components'); await page.locator('[data-testid=open-button]').click();
+  const caps = JSON.parse(g.base.components['diagnostics.json']).components['timberland/block/button'].unsupportedCapabilities ?? []; const box = page.locator('[data-testid=capabilities]'); const all = (await box.textContent()).replace(/\s+/g, ' ');
+  for (const c of caps) assert.ok(all.includes(c.replace(/\s+/g, ' ')), 'kept verbatim: ' + c);
+  assert.match(await box.locator('h4').textContent(), new RegExp(`Unsupported capabilities \\(${caps.length + 1}\\)|Unsupported capabilities \\(\\d+\\)`));
+  assert.ok(await box.locator('ul.caps li').count() >= caps.length, 'one list item per entry'); assert.equal(await box.locator('p').count(), 0);
+  const more = box.locator('details.caps-more'); if (await more.count()) { assert.equal(await more.first().evaluate(e => e.open), false); await more.first().locator('summary').focus(); await page.keyboard.press('Enter'); assert.equal(await more.first().evaluate(e => e.open), true); }
+  assert.equal(await box.locator('ul.caps').first().locator('li').count() <= 3, true); await ctx.close();
+});
+test('UI-06 browser: tables are keyboard-scrollable named regions with sticky headers and a first column that stays; long identifiers wrap; overflow is announced', skip, async () => {
+  const { page, ctx } = await openC({ viewport: { width: 760, height: 600 } }); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components);
+  for (const t of ['tokens', 'components']) { await tab(page, t); const region = page.locator('.main [role=region][aria-label]').first(); assert.equal(await region.getAttribute('tabindex'), '0'); assert.match(await region.getAttribute('aria-label'), /table/i);
+    assert.equal(await region.locator('th').first().evaluate(e => getComputedStyle(e).position), 'sticky'); assert.equal(await region.locator('td').first().evaluate(e => getComputedStyle(e).position), 'sticky');
+    await page.waitForTimeout(100); assert.equal(await page.locator('.scroll-hint').first().isVisible(), true, `${t}: hidden columns are announced`);
+    const sw = await region.evaluate(e => e.scrollWidth > e.clientWidth); assert.equal(sw, true); await region.focus(); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(250); assert.ok(await region.evaluate(e => e.scrollLeft) > 0, 'arrow keys scroll the focused region'); }
+  await tab(page, 'preview'); await page.locator('[data-testid=plan-mode]').selectOption('empty'); assert.equal(await page.locator('[data-testid=plan-table]').evaluate(e => e.closest('[role=region]').getAttribute('aria-label')), 'Planned changes');
+  assert.equal(await page.locator('[data-testid=plan-table] td.id').first().evaluate(e => getComputedStyle(e).overflowWrap), 'anywhere');
+  await page.evaluate(() => document.documentElement.classList.add('figma-dark')); assert.notEqual(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgba(0, 0, 0, 0)'); await ctx.close();
+});
+test('R04 browser: the UI names no web font; every element resolves to the system stack or the monospace stack; nothing asks for a font file', skip, async () => {
+  const html = fs.readFileSync(path.join(root, 'dist/ui.html'), 'utf8'); assert.doesNotMatch(html, /@font-face/); assert.doesNotMatch(html, /\bInter\b/); assert.doesNotMatch(html, /static\.figma\.com|fonts\.(googleapis|gstatic)/);
+  const { page, ctx, log } = await openC(); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); const fams = new Set();
+  for (const t of ['overview', 'packages', 'tokens', 'components', 'diagnostics', 'preview']) { await tab(page, t); if (t === 'components') await page.locator('[data-testid=open-button]').click();
+    for (const f of await page.evaluate(() => [...document.querySelectorAll('body, body *')].filter(e => !['SCRIPT', 'STYLE'].includes(e.tagName)).map(e => getComputedStyle(e).fontFamily))) fams.add(f); }
+  await page.evaluate(() => document.fonts.ready); const stacks = [...fams];
+  for (const f of stacks) assert.match(f, /system-ui|ui-monospace|"?Varela Round|chunkfive|Georgia|Courier|serif|monospace/i, 'unexpected family: ' + f); assert.ok(!stacks.some(f => /Inter/i.test(f)), 'no Inter anywhere');
+  assert.ok(stacks.some(f => /^system-ui/.test(f)), 'text is system-ui'); assert.ok(stacks.some(f => /ui-monospace/.test(f)), 'monospace stack present');
+  assert.deepEqual(await page.evaluate(() => [...document.fonts].map(f => f.family)), [], 'no FontFace is registered by the page'); assert.deepEqual(log.requests, []); assert.deepEqual(log.console.filter(m => /font|Content Security Policy/i.test(m)), []); await ctx.close();
+});
+test('R04 browser (mechanism control, Chromium only): font-src violations come from @font-face rules a HOST defines, whether or not any element uses them; the shipped page makes no load attempt of its own', skip, async () => {
+  const face = (w, i) => `@font-face{font-family:Inter;font-weight:${w};font-style:${i};src:url(https://static.figma.com/f/inter-${w}${i}.woff2) format("woff2"),url(https://static.figma.com/f/inter-${w}${i}.woff) format("woff")}`;
+  const faces = [400, 500, 600, 700].flatMap(w => ['normal', 'italic'].map(i => face(w, i))).join('\n');
+  const run = async css => { const { page, ctx, log } = await openC(); await load(page, 'tokens', dirs.tokens); await tab(page, 'tokens');
+    await page.evaluate(c => { const s = document.createElement('style'); s.textContent = c; document.head.append(s); }, css); await page.waitForTimeout(500);
+    const v = log.console.filter(m => /Content Security Policy/.test(m) && /font/i.test(m)).length; const st = await page.evaluate(() => [...document.fonts].map(f => f.status)); await ctx.close(); return { v, attempted: st.filter(x => x !== 'unloaded').length, faces: st.length }; };
+  const none = await run(''); assert.deepEqual(none, { v: 0, attempted: 0, faces: 0 }, 'without host faces: no violation at all');
+  const host = await run(faces); assert.equal(host.faces, 8); assert.ok(host.v >= 8, `defining the faces alone raises violations (${host.v})`); assert.equal(host.attempted, 0, 'the shipped typography never asks for the host face');
+  const legacy = await run(faces + 'body,button,input,select{font-family:Inter,system-ui,sans-serif}'); assert.equal(legacy.v, host.v, 'naming Inter does not change how many violations are logged'); assert.ok(legacy.attempted >= 1, 'but it makes the page actually attempt (and fail) the load, which the shipped page does not');
+});
+
+// ------------------------------------------------------------------------------------ real Natural Rose packages in the browser UI (only when TIMBERLAND_REAL_DIR is set; the packages stay outside the repository)
+const realFiles = d => filesOf(path.join(REAL, d));
+const counts = async page => (await page.locator('[data-testid=plan-counts] .stat-v').allTextContents()).map(Number);
+test('real packages (owner Desktop scenarios, reproduced in the browser): inventories, simulation counts, identical comparison and the rejected comparison', realSkip, async () => {
+  const { page, ctx, log } = await openC(); await load(page, 'tokens', realFiles('tokens')); await load(page, 'components', realFiles('components-historical'));
+  await tab(page, 'overview'); assert.match(await page.locator('.hero-status').textContent(), /Compatible \(exact token document\)/);
+  const st = id => page.locator(`[data-status=${id}]`).textContent(); assert.match(await page.locator('.grid.stats').first().textContent(), /^0Errors0Warnings221Tokens51Components4Ready/);
+  await tab(page, 'tokens'); assert.match(await page.locator('[data-testid=token-count]').textContent(), /221 of 221/); await tab(page, 'components'); assert.match(await page.locator('[data-testid=component-count]').textContent(), /51 of 51/);
+  assert.match((await page.locator('.grid.stats.small').last().textContent()).replace(/\s+/g, ' '), /4Ready3Design-only0Blocked44Needs mapping/);
+  await page.locator('[data-testid=open-button]').click(); const lbl = (await page.locator('[data-testid=property-table] tr[data-property=label] td').nth(2).textContent()).replace(/\s+/g, ' '); assert.match(lbl, /Button Text → label slot/);
+  assert.equal(await page.locator('[data-testid=capabilities] ul.caps li').count() >= 8, true);
+  await tab(page, 'preview');
+  const want = { none: [0, 0, 0, 0, 5, 47, 220], empty: [220, 0, 0, 0, 5, 47, 0], matching: [0, 0, 220, 0, 5, 47, 0], drifted: [1, 1, 217, 1, 5, 47, 1] };
+  for (const [m, w] of Object.entries(want)) { await page.locator('[data-testid=plan-mode]').selectOption(m); assert.deepEqual(await counts(page), w, m); assert.match(await page.locator('.main').textContent(), /executable: no/); }
+  await modeCompare(page); await loadNewer(page, 'tokens', realFiles('tokens')); await loadNewer(page, 'components', realFiles('components-historical')); assert.deepEqual(await counts(page), [0, 0, 272, 0, 0, 0, 0]);
+  await tab(page, 'diagnostics'); const rep = await copied(page); assert.equal(rep.comparison.status, 'compared'); assert.equal(rep.totalsAllSelections.errors, 0);
+  await tab(page, 'preview'); await loadNewer(page, 'tokens', bumpDir('real-bad', 'tokens')); assert.equal(await blocked(page).count(), 1); await noActions(page);
+  await blocked(page).locator('[data-testid=goto-diagnostics]').click(); assert.equal(await page.locator('.finding.error').count(), 3); assert.equal((await copied(page)).comparison.totals.errors, 3);
+  assert.deepEqual(log.errors, []); assert.deepEqual(log.requests, []); await ctx.close();
+});
+test('real stale-revision packages: both accepted, 221 tokens, 51 components, 0 ready / 4 blocked / 44 need mapping / 3 design-only, stale mappings named', realSkip, async () => {
+  const { page, ctx } = await openC(); await load(page, 'tokens', realFiles('tokens')); await load(page, 'components', realFiles('components-stale-revision'));
+  assert.match(await page.locator('.slot[data-slot=tokens] .slot-head .chip').textContent(), /Accepted/); assert.match(await page.locator('.slot[data-slot=components] .slot-head .chip').textContent(), /Accepted/);
+  await tab(page, 'overview'); assert.match(await page.locator('.hero-status').textContent(), /Compatible/); assert.match(await page.locator('[data-status=evidence]').textContent(), /4 reviewed mappings need refreshed runtime verification/);
+  await tab(page, 'components'); assert.match((await page.locator('.grid.stats.small').last().textContent()).replace(/\s+/g, ' '), /0Ready3Design-only4Blocked44Needs mapping/); await ctx.close();
 });

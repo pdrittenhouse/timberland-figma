@@ -1,5 +1,5 @@
 // Read-only inventory of an ACCEPTED component package. States are restated from the package; nothing here decides readiness.
-import type { ComponentInventory, ComponentRow, ComponentState } from './types';
+import type { ComponentInventory, ComponentRow, ComponentState, PropertySource } from './types';
 
 const isObj = (v: unknown): v is Record<string, any> => v !== null && typeof v === 'object' && !Array.isArray(v);
 const strs = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
@@ -12,6 +12,24 @@ export function componentInventory(docs: Record<string, any>, tokenIds: Set<stri
   const mappings: any[] = Array.isArray(docs['mappings.json']?.mappings) ? docs['mappings.json'].mappings : [];
   const sources: Record<string, any> = isObj(docs['schema-sources.json']) ? docs['schema-sources.json'] : {};
   const mapped = new Set(mappings.map(m => m.component));
+  const mappingOf = new Map<string, any>(mappings.map(m => [m.component, m]));
+  const nameOfBlock = new Map<string, string>(comps.map(c => [String(c.target?.name ?? ''), String(c.name ?? '')]));
+  /** property id -> where the reviewed recipe sends it, including through child slots (bounded depth) */
+  const sourcesOf = (m: any): Map<string, PropertySource[]> => {
+    const out = new Map<string, PropertySource[]>();
+    const add = (pid: unknown, src: PropertySource) => { if (typeof pid === 'string') out.set(pid, [...(out.get(pid) ?? []), src]); };
+    const walk = (node: any, via: { slot: string; block: string } | null, depth: number) => {
+      if (!isObj(node) || depth > 4) return;
+      for (const f of Array.isArray(node.fields) ? node.fields : []) {
+        const pid = f?.from?.property; const field = f?.to?.field; if (typeof field !== 'string') continue;
+        const transform = typeof f?.transform?.name === 'string' ? f.transform.name : null;
+        add(pid, via ? { kind: 'child', slot: via.slot, childBlock: via.block, childName: nameOfBlock.get(via.block) ?? null, field, transform } : { kind: 'field', field, subkey: typeof f.to.subkey === 'string' ? f.to.subkey : null, transform });
+      }
+      for (const ch of Array.isArray(node.children) ? node.children : []) walk(ch, { slot: String(ch?.slot ?? ''), block: String(ch?.block ?? '') }, depth + 1);
+    };
+    walk(m?.recipe, null, 0);
+    return out;
+  };
   const counts: Record<ComponentState, number> = { ready: 0, 'design-only': 0, blocked: 0, 'needs-mapping': 0 };
   const byOwner: Record<string, number> = {}, byTier: Record<string, number> = {};
   const rows: ComponentRow[] = comps.map(c => {
@@ -21,6 +39,7 @@ export function componentInventory(docs: Record<string, any>, tokenIds: Set<stri
     const regState = String(c.registration?.state ?? 'unknown');
     const props: any[] = Array.isArray(c.properties) ? c.properties : [];
     const deps: any[] = Array.isArray(d.tokenDependencies) ? d.tokenDependencies : Array.isArray(c.tokenDependencies) ? strs(c.tokenDependencies).map(token => ({ token })) : [];
+    const srcs = c.readiness === 'ready' && mappingOf.has(c.id) ? sourcesOf(mappingOf.get(c.id)) : new Map<string, PropertySource[]>();
     const row: ComponentRow = {
       id: c.id, slug: String(d.slug ?? String(c.id).split('/').pop()), name: String(c.name ?? ''), targetBlock: String(c.target?.name ?? d.blockName ?? ''), owner: String(c.owner ?? ''), effectiveTier: String(c.effectiveTier ?? ''), classification: String(c.classification ?? ''),
       readiness: String(c.readiness), state, registration: regState, registrationEvidence: c.registration?.evidence ?? null, schemaDigest: String(c.schemaDigest ?? ''), mappingRevision: typeof c.mappingRevision === 'number' ? c.mappingRevision : null,
@@ -29,7 +48,7 @@ export function componentInventory(docs: Record<string, any>, tokenIds: Set<stri
       requiredChildren: strs(d.requiredChildren), optionalChildren: strs(d.optionalChildren), blockers,
       unsupportedCapabilities: [...strs(d.unsupportedCapabilities), ...props.filter(p => p.unsupported).map(p => String(p.id))].filter((v, i, a) => a.indexOf(v) === i).sort(),
       previewOnlyProperties: props.filter(p => p.previewOnly).map(p => String(p.id)),
-      properties: props.map(p => ({ id: String(p.id), type: String(p.type), required: !!p.required, field: p.field ?? null, values: Array.isArray(p.values) ? strs(p.values) : null, default: p.default, unsupported: !!p.unsupported, previewOnly: !!p.previewOnly })),
+      properties: props.map(p => ({ id: String(p.id), type: String(p.type), required: !!p.required, field: p.field ?? null, values: Array.isArray(p.values) ? strs(p.values) : null, default: p.default, unsupported: !!p.unsupported, previewOnly: !!p.previewOnly, sources: srcs.get(String(p.id)) ?? [] })),
       slots: (Array.isArray(c.slots) ? c.slots : []).map((s: any) => ({ id: String(s.id), min: s.min ?? null, max: s.max ?? null, allowed: strs(s.allowedChildren) })),
       runtimeEvidence: { state: d.runtimeEvidence?.state ?? (d.runtimeEvidence ? 'accepted' : null), id: d.runtimeEvidence?.id ?? c.registration?.evidence ?? null, why: Array.isArray(d.runtimeEvidence?.rejected) ? d.runtimeEvidence.rejected.flatMap((r: any) => strs(r.why)) : [] },
     };

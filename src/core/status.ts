@@ -31,9 +31,9 @@ export function statusRows(r: SessionResult): StatusRow[] {
   // 4. component readiness
   rows.push(!inv ? { id: 'readiness', label: 'Component readiness', kind: 'muted', value: 'Not assessed', detail: 'Load an accepted component registry.' }
     : { id: 'readiness', label: 'Component readiness', kind: inv.counts.ready > 0 ? 'good' : 'warn', value: `${inv.counts.ready} ready · ${inv.counts.blocked} blocked · ${inv.counts['needs-mapping']} need mapping · ${inv.counts['design-only']} design-only (of ${inv.total})`,
-      detail: 'Ready is the registry\'s statement that a reviewed mapping exists and its evidence is accepted. It does not mean a component exists in Figma.' });
+      detail: 'Ready is the registry\'s statement that a reviewed mapping exists and its evidence is accepted. It says nothing about whether a component exists in Figma.' });
   // 5. Figma availability
-  rows.push({ id: 'figma', label: 'Figma availability', kind: 'muted', value: 'Nothing from this project exists in Figma yet', detail: 'This version never reads or measures a Figma document, so no component or variable is reported as present. Change previews are labelled simulations.' });
+  rows.push({ id: 'figma', label: 'Figma availability', kind: 'muted', value: 'Not measured', detail: 'This preview does not inspect the current document, so whether any component or variable exists in Figma is unknown. Change previews are simulations.' });
   // 6. document-write availability
   rows.push({ id: 'write', label: 'Document-write availability', kind: 'muted', value: 'Unavailable: read-only and offline', detail: 'No operation here creates, changes or deletes anything in a Figma document, and the plugin makes no network request.' });
   return rows;

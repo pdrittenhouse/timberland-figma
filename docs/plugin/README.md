@@ -4,6 +4,8 @@ A standalone Figma plugin that **reads** Timberland project exports from files y
 
 Status: DS-04b.1 foundation. Not published. Component generation, variable creation, library publishing and synchronisation do not exist yet (DS-04b.2 and later).
 
+Installing, rebuilding, reinstalling and removing the development plugin in Figma Desktop: see [manual-installation.md](manual-installation.md).
+
 ## What it does
 
 | Tab | Purpose |

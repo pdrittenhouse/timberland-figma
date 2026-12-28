@@ -37,6 +37,10 @@ export interface TokenInventory {
 }
 
 export type ComponentState = 'ready' | 'design-only' | 'blocked' | 'needs-mapping';
+/** Where a property's value goes, read from the REVIEWED mapping recipe (never guessed). Empty when no mapping is available to show. */
+export type PropertySource =
+  | { kind: 'field'; field: string; subkey: string | null; transform: string | null }
+  | { kind: 'child'; slot: string; childBlock: string; childName: string | null; field: string; transform: string | null };
 export interface ComponentRow {
   id: string; slug: string; name: string; targetBlock: string; owner: string; effectiveTier: string; classification: string;
   readiness: string; state: ComponentState; registration: string; registrationEvidence: string | null;
@@ -45,7 +49,7 @@ export interface ComponentRow {
   tokenDependencies: { token: string; type: string | null; role: string | null; scope: string | null; status: 'present' | 'missing' | 'not-checked' }[];
   requiredChildren: string[]; optionalChildren: string[]; blockers: string[];
   unsupportedCapabilities: string[]; previewOnlyProperties: string[];
-  properties: { id: string; type: string; required: boolean; field: string | null; values: string[] | null; default: unknown; unsupported: boolean; previewOnly: boolean }[];
+  properties: { id: string; type: string; required: boolean; field: string | null; values: string[] | null; default: unknown; unsupported: boolean; previewOnly: boolean; sources: PropertySource[] }[];
   slots: { id: string; min: number | null; max: number | null; allowed: string[] }[];
   runtimeEvidence: { state: string | null; id: string | null; why: string[] };
 }

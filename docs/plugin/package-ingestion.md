@@ -47,3 +47,15 @@ A rejected selection yields no inventory for the rejected slot, no ready count, 
 ## Comparing two exports
 
 `compareExports(earlier, newer)` and `planApplication` follow the same trust rule. **Any rejected selection blocks the plan** (state `blocked`, basis `blocked`, zero actions, no inferred creation, update, conflict or removal); the plan says which selection failed (`earlier`, `newer`, or `selection` for a single-selection plan) and the UI shows that selection's errors next to the message. A blocked plan is an input problem, never an empty destination. Otherwise only scopes that are accepted and present on **both** sides are compared: a package present on one side only is reported as "not compared" and never as removed or created; if no scope is shared the state is `blocked` with reason `nothing-to-compare`. A legitimately empty accepted inventory is a valid baseline. Replacing or removing the loaded packages resets the basis, so a successful plan cannot outlive the selection it was computed from. The comparison describes differences between two exports; it says nothing about a Figma document.
+
+### Diagnostics and reports for a comparison (R03)
+
+A comparison has two selections: the **loaded packages** (the earlier side) and the **comparison selection** (the newer side). Each is evaluated once
+and kept separately, so Diagnostics can show either or both, and every finding belongs to exactly one selection (never counted twice). Replacing,
+removing or clearing a selection drops any plan built from it.
+
+`timberland-plugin-validation-report/1` gains `schemaRevision: 2`. The change is additive: `compatibility`, `identity`, `packages`, `inventory`,
+`totals`, `findings` and `plan` keep their `/1` meaning and still describe the **loaded packages** only. New members: `findings[].selection`
+(`loaded`), `comparison` (`null`, or `{ status: selected | compared | blocked, blockedBy, compatibility, identity, packages, totals, findings }`
+whose findings carry `selection: newer`) and `totalsAllSelections`. A `/1` consumer that ignores unknown members is unaffected; one that wants the
+newer selection's errors reads `comparison`.

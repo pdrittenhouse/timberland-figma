@@ -9,7 +9,7 @@ const ids = ['integrity', 'compatibility', 'evidence', 'readiness', 'figma', 'wr
 test('status: always six rows in a fixed order; Figma and write availability never claim anything', () => {
   for (const sel of [core.emptySelection(), baseSelection()]) {
     const rows = core.statusRows(core.evaluateSession(sel)); assert.deepEqual(rows.map(r => r.id), ids);
-    const m = by(rows); assert.match(m.figma.value, /Nothing from this project exists in Figma yet/); assert.match(m.write.value, /Unavailable/); assert.equal(m.write.kind, 'muted');
+    const m = by(rows); assert.match(m.figma.value, /Not measured/); assert.match(m.write.value, /Unavailable/); assert.equal(m.write.kind, 'muted');
   }
 });
 test('status: empty -> everything muted/not assessed', () => {

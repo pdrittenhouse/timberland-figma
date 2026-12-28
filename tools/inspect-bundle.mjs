@@ -29,8 +29,12 @@ report.ui.externalResourceTags = (ui.match(/<(?:script|link|img|iframe|source|au
 // URLs that appear as DATA (contract schema ids etc.) are listed, not forbidden; none may be fetched because no network API exists and the CSP forbids it.
 report.ui.urlLiterals = [...new Set(ui.match(/https?:\/\/[A-Za-z0-9._~:/?#@!$&*+,;=%-]+/g) ?? [])].sort().slice(0, 40);
 report.controller.urlLiterals = [...new Set(code.match(/https?:\/\/[^\s"'`]+/g) ?? [])];
+// Typography (DS-04b.1 R04): the page names no web font, defines no @font-face and fetches no font file; the CSP keeps font-src at data: only.
+const css = (ui.match(/<style[^>]*>([\s\S]*?)<\/style>/g) ?? []).join('\n');
+report.ui.typography = { fontFaceRules: (css.match(/@font-face/g) ?? []).length, namesInter: /\bInter\b/.test(css), externalCssUrls: (css.match(/url\(\s*["']?(?!data:)[^)]*\)/gi) ?? []).length, fontSrc: /font-src ([^;]+)/.exec(csp)?.[1] ?? null, systemStack: /--sans:\s*system-ui/.test(css) && /font:[^;}]*var\(--sans\)/.test(css) };
 report.manifest = { problems: checkTemplate(tpl), permissions: tpl.permissions ?? null, networkAccess: tpl.networkAccess?.allowedDomains };
 const bad = [...report.controller.node, ...report.controller.network, ...report.controller.dynamic, ...report.controller.documentWrites, ...report.controller.urlLiterals, ...report.ui.node, ...report.ui.network, ...report.ui.dynamic, ...report.ui.htmlSinks, ...report.manifest.problems];
+const ty = report.ui.typography; if (ty.fontFaceRules || ty.namesInter || ty.externalCssUrls) bad.push('UI CSS declares or names a web font'); if (ty.fontSrc !== 'data:') bad.push('CSP font-src must be exactly data:'); if (!ty.systemStack) bad.push('UI text must use the system font stack'); if (/static\.figma\.com/.test(csp)) bad.push('CSP must not allow Figma hosts');
 if (!report.ui.cspForbidsConnections) bad.push('UI has no connection-forbidding CSP'); if (report.ui.externalResourceTags) bad.push('UI references an external resource');
 report.clean = bad.length === 0; report.problems = bad;
 return report;

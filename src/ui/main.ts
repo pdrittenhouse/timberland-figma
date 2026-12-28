@@ -18,7 +18,7 @@ const render: Rerender = () => {
     h('header', { class: 'top' }, h('div', { class: 'brand' }, h('span', { class: 'logo' }, 'T'), h('div', {}, h('div', { class: 'name' }, 'Timberland'), h('div', { class: 'sub' }, 'Design System · developer preview'))),
       h('div', { class: 'top-r' }, h('span', { class: 'chip good', 'data-testid': 'readonly' }, 'READ-ONLY'), h('span', { class: 'chip muted' }, 'OFFLINE'))),
     h('nav', { class: 'tabs', role: 'tablist' }, TABS.map(([id, label]) => h('button', { role: 'tab', class: state.tab === id ? 'tab on' : 'tab', 'data-tab': id, 'aria-selected': state.tab === id, onclick: () => { state.tab = id; render(); } }, label,
-      id === 'diagnostics' ? [badge(r.errors, 'bad'), badge(r.warnings, 'warn')] : null))),
+      id === 'diagnostics' ? [badge(r.errors + (state.newerResult?.errors ?? 0), 'bad'), badge(r.warnings + (state.newerResult?.warnings ?? 0), 'warn')] : null))),
   );
   const view = state.tab === 'overview' ? overview() : state.tab === 'packages' ? packages(render) : state.tab === 'tokens' ? tokens(render) : state.tab === 'components' ? components(render) : state.tab === 'diagnostics' ? diagnostics(render) : preview(render);
   view.querySelectorAll('[data-goto]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); state.tab = (a as HTMLElement).dataset.goto as Tab; render(); }));

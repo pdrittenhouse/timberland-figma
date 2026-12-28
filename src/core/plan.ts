@@ -35,8 +35,8 @@ export function planApplication(session: SessionResult, destination?: Destinatio
   const toks = session.tokenInventory?.rows ?? []; const comps = session.componentInventory?.rows ?? [];
   const tokenById = new Map(toks.map(t => [t.id, t]));
   const noDest = !destination;
-  const banner = noDest ? 'No destination evidence was supplied. Nothing here describes a Figma document: every item is unverified until a destination is measured.'
-    : `SIMULATED against the synthetic destination inventory "${destination!.label}". It is a test input, not a measured Figma document.`;
+  const banner = noDest ? 'No destination evidence was supplied. Figma availability has not been measured and this preview does not inspect the current document, so every item is unverified.'
+    : `SIMULATED against the synthetic destination inventory "${destination!.label}". It is a test input, not a measurement of any Figma document.`;
   const tokenAction = new Map<string, ActionClass>();
   // A rejected selection (any slot rejected) is not a basis for any plan: nothing from it is trusted.
   if (session.compatibility === 'rejected') return blockedPlan({ reason: 'rejected-package', sides: [{ side: 'selection', slots: rejectedSlots(session), errors: session.errors }] }, `No plan: the selected ${rejectedSlots(session).join(' and ')} package was rejected, so nothing in this selection is trusted. Correct the package (see Diagnostics) and load it again.`);
