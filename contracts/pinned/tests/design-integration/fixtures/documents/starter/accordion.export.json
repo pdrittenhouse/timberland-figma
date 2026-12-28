@@ -1,0 +1,333 @@
+{
+  "contract": {
+    "kind": "design-export",
+    "version": "1.0.0"
+  },
+  "provenance": {
+    "synthetic": true,
+    "provisional": true,
+    "evidence": "simulated",
+    "generator": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "generatedAt": "2026-12-27T00:00:00Z"
+  },
+  "exportSchemaVersion": "1.0.0",
+  "bindingVersion": "1.0.0",
+  "source": {
+    "fileRef": "synthetic-consumer",
+    "rootNode": "1:1",
+    "revision": null,
+    "readingOrigin": "plugin-api"
+  },
+  "capture": {
+    "tool": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "capturedAt": "2026-12-27T00:00:00Z",
+    "selectedRegions": [
+      "faq"
+    ]
+  },
+  "coverage": {
+    "status": "complete",
+    "regions": [
+      {
+        "id": "faq",
+        "status": "complete",
+        "categories": [
+          "content"
+        ]
+      }
+    ]
+  },
+  "viewports": [
+    {
+      "id": "desktop",
+      "name": "Desktop",
+      "width": 1440
+    },
+    {
+      "id": "tablet",
+      "name": "Tablet",
+      "width": 768
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile",
+      "width": 390
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "faq",
+      "name": "faq",
+      "parent": null,
+      "order": 0,
+      "component": "timberland/block/accordion",
+      "nodes": {
+        "desktop": "10:201",
+        "tablet": "20:201",
+        "mobile": "30:201"
+      },
+      "identity": {
+        "evidence": {
+          "node": {
+            "id": "10:201",
+            "type": "INSTANCE",
+            "componentKey": "synth_acc_0001",
+            "componentSetKey": null
+          },
+          "markers": {
+            "shared": "faq",
+            "private": "faq"
+          },
+          "read": {
+            "access": "ok",
+            "traversalComplete": true,
+            "truncatedAtDepth": false,
+            "componentMapEntry": "present"
+          }
+        },
+        "binding": {
+          "version": "1.0.0",
+          "libraryRelease": "lib-r1",
+          "mappingRevision": 1,
+          "schemaDigest": "sha256:22e6429f16a8c5751828670697d13efd115f684266af09983861a64adb6a2151",
+          "logicalId": "timberland/block/accordion"
+        },
+        "priorBinding": null
+      },
+      "fields": [
+        {
+          "path": "flush",
+          "category": "style",
+          "present": true,
+          "value": false,
+          "source": "property"
+        },
+        {
+          "path": "alwaysOpen",
+          "category": "state",
+          "present": true,
+          "value": false,
+          "source": "property"
+        }
+      ],
+      "slots": {
+        "items": [
+          "faq-ship",
+          "faq-return",
+          "faq-gift"
+        ]
+      }
+    },
+    {
+      "id": "faq-ship",
+      "name": "faq-ship",
+      "parent": "faq",
+      "order": 0,
+      "component": "timberland/block/accordion-item",
+      "nodes": {
+        "desktop": "10:202",
+        "tablet": "20:202",
+        "mobile": "30:202"
+      },
+      "identity": {
+        "evidence": {
+          "node": {
+            "id": "10:202",
+            "type": "INSTANCE",
+            "componentKey": "synth_acci_0001",
+            "componentSetKey": null
+          },
+          "markers": {
+            "shared": "faq-ship",
+            "private": "faq-ship"
+          },
+          "read": {
+            "access": "ok",
+            "traversalComplete": true,
+            "truncatedAtDepth": false,
+            "componentMapEntry": "present"
+          }
+        },
+        "binding": {
+          "version": "1.0.0",
+          "libraryRelease": "lib-r1",
+          "mappingRevision": 1,
+          "schemaDigest": "sha256:bac6b058e5736459e724bca75cacc66db046b5ff37ae223b1c2222d46a3e40c8",
+          "logicalId": "timberland/block/accordion-item"
+        },
+        "priorBinding": null
+      },
+      "fields": [
+        {
+          "path": "question",
+          "category": "content",
+          "present": true,
+          "value": "When will my order ship?",
+          "source": "property"
+        },
+        {
+          "path": "open",
+          "category": "state",
+          "present": true,
+          "value": false,
+          "source": "property"
+        },
+        {
+          "path": "headingLevel",
+          "category": "meta",
+          "present": true,
+          "value": "h3",
+          "source": "property"
+        }
+      ],
+      "slots": {
+        "body": []
+      }
+    },
+    {
+      "id": "faq-return",
+      "name": "faq-return",
+      "parent": "faq",
+      "order": 1,
+      "component": "timberland/block/accordion-item",
+      "nodes": {
+        "desktop": "10:203",
+        "tablet": "20:203",
+        "mobile": "30:203"
+      },
+      "identity": {
+        "evidence": {
+          "node": {
+            "id": "10:203",
+            "type": "INSTANCE",
+            "componentKey": "synth_acci_0001",
+            "componentSetKey": null
+          },
+          "markers": {
+            "shared": "faq-return",
+            "private": "faq-return"
+          },
+          "read": {
+            "access": "ok",
+            "traversalComplete": true,
+            "truncatedAtDepth": false,
+            "componentMapEntry": "present"
+          }
+        },
+        "binding": {
+          "version": "1.0.0",
+          "libraryRelease": "lib-r1",
+          "mappingRevision": 1,
+          "schemaDigest": "sha256:bac6b058e5736459e724bca75cacc66db046b5ff37ae223b1c2222d46a3e40c8",
+          "logicalId": "timberland/block/accordion-item"
+        },
+        "priorBinding": null
+      },
+      "fields": [
+        {
+          "path": "question",
+          "category": "content",
+          "present": true,
+          "value": "Can I return an item?",
+          "source": "property"
+        },
+        {
+          "path": "open",
+          "category": "state",
+          "present": true,
+          "value": true,
+          "source": "property"
+        },
+        {
+          "path": "headingLevel",
+          "category": "meta",
+          "present": true,
+          "value": "h3",
+          "source": "property"
+        }
+      ],
+      "slots": {
+        "body": []
+      }
+    },
+    {
+      "id": "faq-gift",
+      "name": "faq-gift",
+      "parent": "faq",
+      "order": 2,
+      "component": "timberland/block/accordion-item",
+      "nodes": {
+        "desktop": "10:204",
+        "tablet": "20:204",
+        "mobile": "30:204"
+      },
+      "identity": {
+        "evidence": {
+          "node": {
+            "id": "10:204",
+            "type": "INSTANCE",
+            "componentKey": "synth_acci_0001",
+            "componentSetKey": null
+          },
+          "markers": {
+            "shared": "faq-gift",
+            "private": "faq-gift"
+          },
+          "read": {
+            "access": "ok",
+            "traversalComplete": true,
+            "truncatedAtDepth": false,
+            "componentMapEntry": "present"
+          }
+        },
+        "binding": {
+          "version": "1.0.0",
+          "libraryRelease": "lib-r1",
+          "mappingRevision": 1,
+          "schemaDigest": "sha256:bac6b058e5736459e724bca75cacc66db046b5ff37ae223b1c2222d46a3e40c8",
+          "logicalId": "timberland/block/accordion-item"
+        },
+        "priorBinding": null
+      },
+      "fields": [
+        {
+          "path": "question",
+          "category": "content",
+          "present": true,
+          "value": "Do you offer gift wrapping?",
+          "source": "property"
+        },
+        {
+          "path": "open",
+          "category": "state",
+          "present": true,
+          "value": false,
+          "source": "property"
+        },
+        {
+          "path": "headingLevel",
+          "category": "meta",
+          "present": true,
+          "value": "h3",
+          "source": "property"
+        }
+      ],
+      "slots": {
+        "body": []
+      },
+      "lock": "locked"
+    }
+  ],
+  "digests": {
+    "content": "sha256:d9472ecd44b7618566c3f40f9ea42b4e0c723374886a1d537f19e01048fb606b",
+    "semantic": "sha256:0b83b5cb1c9d5a89504a788f3228bec4007bce42a089ec1f1a38b66dbf48c6cd",
+    "source": "sha256:bd845c4adc27e7a6be718c525386313f2188db72e11a7d5a11b9484b396fe893",
+    "structure": "sha256:92a76dd0ec4c30eb4c6983a71cd5738fd4fe424f7d179c8a656180b15b23aa66"
+  }
+}

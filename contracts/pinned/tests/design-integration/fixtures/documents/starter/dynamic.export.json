@@ -1,0 +1,178 @@
+{
+  "contract": {
+    "kind": "design-export",
+    "version": "1.0.0"
+  },
+  "provenance": {
+    "synthetic": true,
+    "provisional": true,
+    "evidence": "simulated",
+    "generator": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "generatedAt": "2026-12-27T00:00:00Z"
+  },
+  "exportSchemaVersion": "1.0.0",
+  "bindingVersion": "1.0.0",
+  "source": {
+    "fileRef": "synthetic-consumer",
+    "rootNode": "1:1",
+    "revision": null,
+    "readingOrigin": "plugin-api"
+  },
+  "capture": {
+    "tool": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "capturedAt": "2026-12-27T00:00:00Z",
+    "selectedRegions": [
+      "shop"
+    ]
+  },
+  "coverage": {
+    "status": "partial",
+    "regions": [
+      {
+        "id": "shop",
+        "status": "partial",
+        "categories": [
+          "content"
+        ],
+        "omittedNodes": [
+          "10:999"
+        ],
+        "missingDependencies": [
+          "product-query"
+        ]
+      }
+    ]
+  },
+  "viewports": [
+    {
+      "id": "desktop",
+      "name": "Desktop",
+      "width": 1440
+    },
+    {
+      "id": "tablet",
+      "name": "Tablet",
+      "width": 768
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile",
+      "width": 390
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "shop-teaser",
+      "name": "shop-teaser",
+      "parent": null,
+      "order": 0,
+      "component": "timberland/dynamic/product-teaser",
+      "nodes": {
+        "desktop": "10:401",
+        "tablet": "20:401",
+        "mobile": "30:401"
+      },
+      "identity": {
+        "evidence": {
+          "node": {
+            "id": "10:401",
+            "type": "INSTANCE",
+            "componentKey": "synth_prod_0001",
+            "componentSetKey": null
+          },
+          "markers": {
+            "shared": "shop-teaser",
+            "private": "shop-teaser"
+          },
+          "read": {
+            "access": "ok",
+            "traversalComplete": true,
+            "truncatedAtDepth": false,
+            "componentMapEntry": "present"
+          }
+        },
+        "binding": {
+          "version": "1.0.0",
+          "libraryRelease": "lib-r1",
+          "mappingRevision": 1,
+          "schemaDigest": "sha256:ae5f29b6ad48d209b0ae7a05cea9154e2852e8c52e44d3a62da014b4edaafd8a",
+          "logicalId": "timberland/dynamic/product-teaser"
+        },
+        "priorBinding": null
+      },
+      "fields": [],
+      "dynamic": {
+        "kind": "product",
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "shop-cta",
+      "name": "shop-cta",
+      "parent": null,
+      "order": 1,
+      "component": "timberland/block/button",
+      "nodes": {
+        "desktop": "10:402",
+        "tablet": "20:402",
+        "mobile": "30:402"
+      },
+      "identity": {
+        "evidence": {
+          "node": {
+            "id": "10:402",
+            "type": "INSTANCE",
+            "componentKey": "synth_btn_0001",
+            "componentSetKey": null
+          },
+          "markers": {
+            "shared": "shop-cta",
+            "private": "shop-cta"
+          },
+          "read": {
+            "access": "ok",
+            "traversalComplete": true,
+            "truncatedAtDepth": false,
+            "componentMapEntry": "present"
+          }
+        },
+        "binding": {
+          "version": "1.0.0",
+          "libraryRelease": "lib-r1",
+          "mappingRevision": 1,
+          "schemaDigest": "sha256:06af94d985770bf6d11576ea6745d000629d272f93c3bba2b11b4553ea9b94c6",
+          "logicalId": "timberland/block/button"
+        },
+        "priorBinding": null
+      },
+      "fields": [
+        {
+          "path": "label",
+          "category": "content",
+          "present": true,
+          "value": "See all",
+          "source": "property"
+        },
+        {
+          "path": "destination",
+          "category": "link",
+          "present": true,
+          "value": "/shop",
+          "source": "property"
+        }
+      ]
+    }
+  ],
+  "digests": {
+    "content": "sha256:8a9e45b1b6095c727839a30a3ba8010f6e3c698750775e62619ce5487d3fe08c",
+    "semantic": "sha256:a20301260dfaa02cd8c83b5798cc9eb4083347e2b2330e3f7ff895a528716faa",
+    "source": "sha256:3b2f02ac2d4c31358d74936ecaa6508f33832c94e18ceb052f95d73d0d690fcd",
+    "structure": "sha256:a781fb671c311ecf06648520676b286bd0f3b4355e37f51acb15251ccd50337a"
+  }
+}

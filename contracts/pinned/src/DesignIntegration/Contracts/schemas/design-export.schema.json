@@ -1,0 +1,100 @@
+{
+  "$id": "design-export.schema.json",
+  "title": "Structured design export produced by the (future) Figma plugin; optional Design Sync extension 1.0",
+  "type": "object", "additionalProperties": false, "required": ["contract", "provenance", "source", "capture", "coverage", "viewports", "occurrences"],
+  "properties": {
+    "contract": { "$ref": "common.schema.json#/$defs/contract" },
+    "provenance": { "$ref": "common.schema.json#/$defs/provenance" },
+    "exportSchemaVersion": { "$ref": "common.schema.json#/$defs/semver" },
+    "bindingVersion": { "$ref": "common.schema.json#/$defs/semver" },
+    "source": { "type": "object", "additionalProperties": false, "required": ["fileRef", "rootNode", "revision", "readingOrigin"],
+      "properties": { "fileRef": { "$ref": "common.schema.json#/$defs/id" }, "rootNode": { "$ref": "common.schema.json#/$defs/nodeId" }, "url": { "type": "string", "maxLength": 512 },
+        "revision": { "type": ["string", "null"] }, "readingOrigin": { "type": "string", "enum": ["plugin-api", "rest-authorized", "supplied-unverified"] } } },
+    "capture": { "type": "object", "additionalProperties": false, "required": ["tool", "selectedRegions"],
+      "properties": { "tool": { "type": "object", "additionalProperties": false, "required": ["name"], "properties": { "name": { "type": "string" }, "version": { "type": "string" } } },
+        "capturedAt": { "type": "string" }, "selectedRegions": { "$ref": "common.schema.json#/$defs/idList" } } },
+    "coverage": { "type": "object", "additionalProperties": false, "required": ["status", "regions"],
+      "properties": { "status": { "$ref": "common.schema.json#/$defs/coverageStatus" },
+        "regions": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "status"],
+          "properties": { "id": { "$ref": "common.schema.json#/$defs/id" }, "status": { "$ref": "common.schema.json#/$defs/coverageStatus" },
+            "categories": { "type": "array", "items": { "type": "string" } }, "omittedNodes": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/nodeId" } },
+            "unsupportedProperties": { "type": "array", "items": { "type": "string" } }, "missingDependencies": { "type": "array", "items": { "type": "string" } } } } } } },
+    "viewports": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "type": "object", "additionalProperties": false, "required": ["id", "name", "width"],
+      "properties": { "id": { "$ref": "common.schema.json#/$defs/id" }, "name": { "$ref": "common.schema.json#/$defs/label" }, "width": { "type": "integer", "minimum": 1, "maximum": 10000 } } } },
+    "occurrences": { "type": "array", "items": { "$ref": "#/$defs/occurrence" } },
+    "assets": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "kind", "source"],
+      "properties": { "id": { "$ref": "common.schema.json#/$defs/id" }, "kind": { "type": "string", "enum": ["image", "icon", "svg", "video"] },
+        "source": { "type": "object", "additionalProperties": false, "required": ["kind", "ref"], "properties": { "kind": { "type": "string", "enum": ["library", "upload", "external"] }, "ref": { "type": "string", "maxLength": 512 } } },
+        "alt": { "type": "string", "maxLength": 512 },
+        "crop": { "type": "object", "additionalProperties": false, "required": ["x", "y", "w", "h"], "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" } } } } } },
+    "variableRef": { "type": "object", "additionalProperties": false, "required": ["digest"], "properties": { "digest": { "$ref": "common.schema.json#/$defs/digest" } } },
+    "unsupported": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["node", "type", "reason"],
+      "properties": { "node": { "$ref": "common.schema.json#/$defs/nodeId" }, "type": { "type": "string" }, "reason": { "type": "string" } } } },
+    "excluded": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["region", "reason"],
+      "properties": { "region": { "$ref": "common.schema.json#/$defs/id" }, "reason": { "type": "string" } } } },
+    "removals": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["occurrence", "evidence"],
+      "properties": { "occurrence": { "$ref": "common.schema.json#/$defs/id" },
+        "evidence": { "type": "object", "additionalProperties": false, "required": ["kind", "region"], "properties": { "kind": { "type": "string", "enum": ["explicit-delete", "tombstone"] }, "region": { "$ref": "common.schema.json#/$defs/id" } } } } } },
+    "sync": { "$ref": "#/$defs/syncExtension" },
+    "digests": { "type": "object", "additionalProperties": { "$ref": "common.schema.json#/$defs/digest" } }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object", "additionalProperties": false, "required": ["node", "read"],
+      "properties": {
+        "node": { "type": "object", "additionalProperties": false, "required": ["id", "type"],
+          "properties": { "id": { "$ref": "common.schema.json#/$defs/nodeId" }, "type": { "$ref": "common.schema.json#/$defs/nonBlank" }, "componentKey": { "type": ["string", "null"], "pattern": "[^\u0009-\u000d\u0020\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]" }, "componentSetKey": { "type": ["string", "null"], "pattern": "[^\u0009-\u000d\u0020\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]" } } },
+        "markers": { "type": "object", "additionalProperties": false, "properties": { "shared": { "type": ["string", "null"] }, "private": { "type": ["string", "null"] } } },
+        "read": { "type": "object", "additionalProperties": false, "required": ["access", "traversalComplete", "componentMapEntry"],
+          "properties": { "access": { "type": "string", "enum": ["ok", "inaccessible", "partial"] }, "traversalComplete": { "type": "boolean" }, "truncatedAtDepth": { "type": "boolean" },
+            "componentMapEntry": { "type": "string", "enum": ["present", "absent", "not-applicable"] } } }
+      }
+    },
+    "binding": {
+      "type": ["object", "null"], "$comment": "null means no record; a record is validated field by field so a blank identifier is reported at its own path", "additionalProperties": false, "required": ["version", "libraryRelease", "mappingRevision", "schemaDigest"],
+      "properties": { "version": { "$ref": "common.schema.json#/$defs/semver" }, "libraryRelease": { "$ref": "common.schema.json#/$defs/id" }, "mappingRevision": { "type": "integer", "minimum": 1 },
+        "schemaDigest": { "$ref": "common.schema.json#/$defs/digest" }, "logicalId": { "$ref": "common.schema.json#/$defs/id" }, "componentKey": { "$ref": "common.schema.json#/$defs/nonBlank" } }
+    },
+    "occurrence": {
+      "type": "object", "additionalProperties": false, "required": ["id", "parent", "order", "component", "nodes", "identity", "fields"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "name": { "type": "string", "maxLength": 200, "description": "Display-only layer name. Excluded from every semantic digest." },
+        "parent": { "type": ["string", "null"], "minLength": 1, "pattern": "^[a-z0-9][a-z0-9._:/-]*$", "maxLength": 128 },
+        "order": { "type": "integer", "minimum": 0 },
+        "component": { "type": ["string", "null"], "minLength": 1, "pattern": "^[a-z0-9][a-z0-9._:/-]*$", "maxLength": 128 },
+        "nodes": { "type": "object", "additionalProperties": { "$ref": "common.schema.json#/$defs/nodeId" } },
+        "identity": { "type": "object", "additionalProperties": false, "required": ["evidence"],
+          "properties": { "evidence": { "$ref": "#/$defs/evidence" }, "binding": { "$ref": "#/$defs/binding" }, "priorBinding": { "$ref": "#/$defs/binding" } } },
+        "variant": { "type": "object", "additionalProperties": { "type": "string" } },
+        "fields": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["path", "category", "present"],
+          "properties": { "path": { "type": "string", "minLength": 1, "maxLength": 128 }, "category": { "type": "string", "enum": ["content", "style", "layout", "state", "link", "media", "meta"] },
+            "present": { "type": "boolean" }, "value": { "type": ["string", "number", "boolean", "object", "array", "null"] },
+            "source": { "type": "string", "enum": ["property", "layer-name", "text", "asset", "variable"] }, "viewport": { "$ref": "common.schema.json#/$defs/id" } } } },
+        "slots": { "type": "object", "additionalProperties": { "$ref": "common.schema.json#/$defs/idList" } },
+        "assets": { "$ref": "common.schema.json#/$defs/idList" },
+        "tokens": { "$ref": "common.schema.json#/$defs/idList" },
+        "variables": { "$ref": "common.schema.json#/$defs/idList" },
+        "dynamic": { "type": "object", "additionalProperties": false, "required": ["kind", "status"],
+          "properties": { "kind": { "type": "string", "enum": ["query", "menu", "media", "product", "shared-pattern"] }, "status": { "type": "string", "enum": ["approved", "unresolved"] }, "binding": { "type": "string" } } },
+        "lock": { "type": "string", "enum": ["locked", "local"] },
+        "unsupportedProperties": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "syncExtension": {
+      "type": "object", "additionalProperties": false, "required": ["version", "scope", "anchors", "fieldPaths", "dependencies"],
+      "properties": {
+        "version": { "$ref": "common.schema.json#/$defs/semver" },
+        "scope": { "type": "object", "additionalProperties": false, "required": ["regions"], "properties": { "regions": { "$ref": "common.schema.json#/$defs/idList" } } },
+        "anchors": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["occurrence", "before", "after"],
+          "properties": { "occurrence": { "$ref": "common.schema.json#/$defs/id" }, "before": { "type": ["string", "null"] }, "after": { "type": ["string", "null"] } } } },
+        "fieldPaths": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["occurrence", "path", "ownership"],
+          "properties": { "occurrence": { "$ref": "common.schema.json#/$defs/id" }, "path": { "type": "string" }, "ownership": { "type": "string", "enum": ["design", "editorial", "protected"] } } } },
+        "dependencies": { "type": "object", "additionalProperties": false, "properties": { "libraryMapDigest": { "$ref": "common.schema.json#/$defs/digest" }, "bundleDigest": { "$ref": "common.schema.json#/$defs/digest" },
+          "tokenDigest": { "$ref": "common.schema.json#/$defs/digest" }, "assetDigest": { "$ref": "common.schema.json#/$defs/digest" } } },
+        "comparisonProjection": { "$ref": "common.schema.json#/$defs/semver" },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

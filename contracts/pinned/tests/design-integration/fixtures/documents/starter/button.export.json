@@ -1,0 +1,177 @@
+{
+  "contract": {
+    "kind": "design-export",
+    "version": "1.0.0"
+  },
+  "provenance": {
+    "synthetic": true,
+    "provisional": true,
+    "evidence": "simulated",
+    "generator": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "generatedAt": "2026-12-27T00:00:00Z"
+  },
+  "exportSchemaVersion": "1.0.0",
+  "bindingVersion": "1.0.0",
+  "source": {
+    "fileRef": "synthetic-consumer",
+    "rootNode": "1:1",
+    "revision": null,
+    "readingOrigin": "plugin-api"
+  },
+  "capture": {
+    "tool": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "capturedAt": "2026-12-27T00:00:00Z",
+    "selectedRegions": [
+      "hero"
+    ]
+  },
+  "coverage": {
+    "status": "complete",
+    "regions": [
+      {
+        "id": "hero",
+        "status": "complete",
+        "categories": [
+          "content",
+          "link",
+          "style"
+        ]
+      }
+    ]
+  },
+  "viewports": [
+    {
+      "id": "desktop",
+      "name": "Desktop",
+      "width": 1440
+    },
+    {
+      "id": "tablet",
+      "name": "Tablet",
+      "width": 768
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile",
+      "width": 390
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "hero-cta-01",
+      "name": "hero-cta-01",
+      "parent": null,
+      "order": 0,
+      "component": "timberland/block/button",
+      "nodes": {
+        "desktop": "10:101",
+        "tablet": "20:101",
+        "mobile": "30:101"
+      },
+      "identity": {
+        "evidence": {
+          "node": {
+            "id": "10:101",
+            "type": "INSTANCE",
+            "componentKey": "synth_btn_0001",
+            "componentSetKey": null
+          },
+          "markers": {
+            "shared": "hero-cta-01",
+            "private": "hero-cta-01"
+          },
+          "read": {
+            "access": "ok",
+            "traversalComplete": true,
+            "truncatedAtDepth": false,
+            "componentMapEntry": "present"
+          }
+        },
+        "binding": {
+          "version": "1.0.0",
+          "libraryRelease": "lib-r1",
+          "mappingRevision": 1,
+          "schemaDigest": "sha256:06af94d985770bf6d11576ea6745d000629d272f93c3bba2b11b4553ea9b94c6",
+          "logicalId": "timberland/block/button"
+        },
+        "priorBinding": null
+      },
+      "variant": {
+        "appearance": "primary"
+      },
+      "fields": [
+        {
+          "path": "label",
+          "category": "content",
+          "present": true,
+          "value": "Shop now",
+          "source": "property"
+        },
+        {
+          "path": "destination",
+          "category": "link",
+          "present": true,
+          "value": "https://example.test/shop",
+          "source": "property"
+        },
+        {
+          "path": "newTab",
+          "category": "link",
+          "present": true,
+          "value": false,
+          "source": "property"
+        },
+        {
+          "path": "style",
+          "category": "style",
+          "present": true,
+          "value": "primary",
+          "source": "property"
+        },
+        {
+          "path": "size",
+          "category": "style",
+          "present": true,
+          "value": "lg",
+          "source": "property"
+        },
+        {
+          "path": "outline",
+          "category": "style",
+          "present": true,
+          "value": false,
+          "source": "property"
+        },
+        {
+          "path": "showLeftIcon",
+          "category": "style",
+          "present": true,
+          "value": false,
+          "source": "property"
+        },
+        {
+          "path": "dropdown",
+          "category": "state",
+          "present": true,
+          "value": false,
+          "source": "property"
+        }
+      ],
+      "tokens": [
+        "color.primary"
+      ]
+    }
+  ],
+  "digests": {
+    "content": "sha256:626240a3a3cd977dd5be1f75ed9451eafdd5e42bf497a96a8aaf5c12c77117f1",
+    "semantic": "sha256:9ed31b278cbee6c563af37f54d7b1c6e6653ef5fc1e5d32ad7cf7a86b8cff0f0",
+    "source": "sha256:a47b583bc283293768d862c858b4b6ffe7693bd62b4e9868e2bb1325447daefd",
+    "structure": "sha256:8143b152404443d9b0a2b224e82b771059ebf0bc68b4b4c1766920c95c491087"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "note": "The complete vocabulary of transformations a mapping may name. A mapping is declarative data: it can select among these and nothing else. There is no expression language, callback, path, template or arbitrary block-name input.",
+  "transforms": {
+    "identity": { "args": [] },
+    "text": { "args": ["maxLength"] },
+    "url": { "args": ["schemes"] },
+    "link": { "args": ["titleFrom", "urlFrom", "targetFrom"] },
+    "boolean": { "args": [] },
+    "enum": { "args": ["map"] },
+    "number": { "args": ["min", "max"] },
+    "media": { "args": [] },
+    "token": { "args": ["group"] }
+  },
+  "urlSchemes": ["http", "https", "mailto", "tel"],
+  "wrapperBlocks": ["core/group", "core/columns", "core/column"],
+  "nodeTypes": { "recognisable": ["INSTANCE"], "bindable": ["INSTANCE", "COMPONENT", "COMPONENT_SET"] },
+  "chromeClassifications": ["header", "footer", "navigation"]
+}

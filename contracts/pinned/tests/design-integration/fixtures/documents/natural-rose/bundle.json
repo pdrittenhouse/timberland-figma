@@ -1,0 +1,104 @@
+{
+  "contract": {
+    "kind": "bundle",
+    "version": "1.0.0"
+  },
+  "provenance": {
+    "synthetic": true,
+    "provisional": true,
+    "evidence": "simulated",
+    "generator": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "generatedAt": "2026-12-27T00:00:00Z",
+    "note": "Synthetic reference bundle. Not a project release."
+  },
+  "framework": {
+    "version": "2.3.6"
+  },
+  "project": {
+    "id": "ds02-synthetic-natural-rose",
+    "kind": "synthetic"
+  },
+  "parent": "starter",
+  "child": "child",
+  "tiers": [
+    {
+      "id": "framework",
+      "rank": 0
+    },
+    {
+      "id": "plugin",
+      "rank": 1,
+      "plugin": true
+    },
+    {
+      "id": "starter",
+      "rank": 2
+    },
+    {
+      "id": "child",
+      "rank": 3
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "tokens",
+      "kind": "tokens",
+      "digest": "sha256:ae76663d604bfa1e8b60c37960ba1b4dffbacc16ed004385de14a4643d44d9f5",
+      "version": "1.0.0"
+    },
+    {
+      "name": "components",
+      "kind": "components",
+      "digest": "sha256:dbdbf04f554b88e1b187ca0700bce8cbf13502d49e4f2cb2d2234774a85a7a64",
+      "version": "1.0.0"
+    },
+    {
+      "name": "mapping",
+      "kind": "mapping",
+      "digest": "sha256:e7a6f48a3e9088676b4ed702a9889e5fcb1b3388546f72b12d71f578611330f5",
+      "version": "1.0.0"
+    },
+    {
+      "name": "library-map",
+      "kind": "library-map",
+      "digest": "sha256:ff9fc797f5f399df4c1a35303015565ff8ce27cd927bed71e368d466941a7707",
+      "version": "1.0.0"
+    },
+    {
+      "name": "variables",
+      "kind": "variable-export",
+      "digest": "sha256:56efeac3a9fcbcc703c3eb3a02ac8a4f730a9360ac432f2eaa36ddb9535f0b26",
+      "version": "1.0.0"
+    }
+  ],
+  "releases": {
+    "componentLibrary": "ds02-synthetic-natural-rose-r1",
+    "tokens": "tokens-r1",
+    "designSystem": "ds-r1"
+  },
+  "mappingVersions": {
+    "timberland/block/button": 1
+  },
+  "requires": {
+    "capabilities": [
+      "contracts-1"
+    ]
+  },
+  "capabilities": [
+    "contracts-1",
+    "offline-validation"
+  ],
+  "coverage": {
+    "status": "partial",
+    "note": "DS-02 fixtures only; no production token or runtime inventory export"
+  },
+  "validation": {
+    "status": "unvalidated"
+  },
+  "digests": {
+    "semantic": "sha256:70a3843bc32e0f7454e2f727fc6cfba9e62a7528b323354c4ffee5a5f45b5312"
+  }
+}

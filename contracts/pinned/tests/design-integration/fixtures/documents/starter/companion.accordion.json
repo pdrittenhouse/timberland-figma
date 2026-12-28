@@ -1,0 +1,132 @@
+{
+  "contract": {
+    "kind": "sync-companion",
+    "version": "1.0.0"
+  },
+  "provenance": {
+    "synthetic": true,
+    "provisional": true,
+    "evidence": "simulated",
+    "generator": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "generatedAt": "2026-12-27T00:00:00Z"
+  },
+  "target": {
+    "kind": "synthetic-test-only"
+  },
+  "entries": [
+    {
+      "occurrence": "faq",
+      "locked": false,
+      "blocks": [
+        {
+          "taipbId": "af88e26c818da51064b42334ed552201",
+          "block": "acf/accordion",
+          "recipeSlot": "accordion",
+          "parent": null,
+          "order": 0
+        }
+      ],
+      "ownership": [
+        {
+          "path": "flush",
+          "owner": "design"
+        },
+        {
+          "path": "alwaysOpen",
+          "owner": "design"
+        }
+      ]
+    },
+    {
+      "occurrence": "faq-ship",
+      "locked": false,
+      "blocks": [
+        {
+          "taipbId": "e94682072b642ed3cd331c0203908a54",
+          "block": "acf/accordion-item",
+          "recipeSlot": "item",
+          "parent": null,
+          "order": 0
+        }
+      ],
+      "ownership": [
+        {
+          "path": "question",
+          "owner": "design"
+        },
+        {
+          "path": "open",
+          "owner": "design"
+        },
+        {
+          "path": "headingLevel",
+          "owner": "design"
+        }
+      ]
+    },
+    {
+      "occurrence": "faq-return",
+      "locked": false,
+      "blocks": [
+        {
+          "taipbId": "95fe11c579ffd109f3882a8cda0a72d8",
+          "block": "acf/accordion-item",
+          "recipeSlot": "item",
+          "parent": null,
+          "order": 0
+        }
+      ],
+      "ownership": [
+        {
+          "path": "question",
+          "owner": "design"
+        },
+        {
+          "path": "open",
+          "owner": "design"
+        },
+        {
+          "path": "headingLevel",
+          "owner": "design"
+        }
+      ]
+    },
+    {
+      "occurrence": "faq-gift",
+      "locked": true,
+      "blocks": [
+        {
+          "taipbId": "24c3a5f5134f6d669b430b380b8d095e",
+          "block": "acf/accordion-item",
+          "recipeSlot": "item",
+          "parent": null,
+          "order": 0
+        }
+      ],
+      "ownership": [
+        {
+          "path": "question",
+          "owner": "protected"
+        },
+        {
+          "path": "open",
+          "owner": "protected"
+        },
+        {
+          "path": "headingLevel",
+          "owner": "protected"
+        }
+      ]
+    }
+  ],
+  "tombstones": [
+    {
+      "occurrence": "faq-removed",
+      "taipbId": "16984bfe8cbb47161e19099a146aaba6",
+      "reason": "removed in an earlier accepted sync"
+    }
+  ]
+}

@@ -1,0 +1,1064 @@
+{
+ "format": 1,
+ "note": "Single catalogue of finding codes shared by the PHP and JavaScript validators. Severity and blocking flags are defined here and nowhere else; every code is exercised by at least one negative fixture (tests enforce this).",
+ "findings": {
+  "binding.duplicate-key": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Bind each published component key to one logical component; a shared key is ambiguous."
+  },
+  "binding.invalid-nested": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Bind nested components to a declared slot and a registered component."
+  },
+  "binding.node-type-ineligible": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Bind only eligible node types."
+  },
+  "binding.retired-release": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Bind against a current library release."
+  },
+  "binding.stale-mapping-revision": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Re-review the binding against the current mapping revision."
+  },
+  "binding.stale-schema-digest": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Re-review the binding against the component's current schema digest."
+  },
+  "binding.unknown-logical-id": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Bind a registered logical component."
+  },
+  "binding.unknown-property": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Bind a property the component declares."
+  },
+  "binding.unsupported-version": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use a supported binding version or update the reader."
+  },
+  "bundle.artifact-digest-mismatch": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Regenerate the bundle: an artifact changed after its digest was recorded."
+  },
+  "bundle.invalid-tiers": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Declare unique tiers and reference only declared tiers."
+  },
+  "bundle.missing-artifact": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Supply every artifact the bundle lists."
+  },
+  "bundle.release-mismatch": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Make the bundle release agree with the registry release."
+  },
+  "bundle.synthetic-mislabelled": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Mark synthetic bundles synthetic, and only those."
+  },
+  "bundle.unsupported-capability": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Declare each capability the bundle requires, or remove the requirement."
+  },
+  "companion.block-mismatch": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": false,
+   "blocksSync": true,
+   "remediation": "Use the block the recipe slot names."
+  },
+  "companion.duplicate-taipb-id": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": false,
+   "blocksSync": true,
+   "remediation": "Give every block its own taipbId."
+  },
+  "companion.missing-parent": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": false,
+   "blocksSync": true,
+   "remediation": "Reference a block present in the companion."
+  },
+  "companion.missing-recipe-slot": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": false,
+   "blocksSync": true,
+   "remediation": "Associate a block with every recipe slot of the occurrence."
+  },
+  "companion.tombstone-conflict": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": false,
+   "blocksSync": true,
+   "remediation": "A tombstoned identity cannot also be live."
+  },
+  "companion.unknown-occurrence": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": false,
+   "blocksSync": true,
+   "remediation": "Associate blocks only with occurrences of the export."
+  },
+  "companion.unknown-recipe-slot": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": false,
+   "blocksSync": true,
+   "remediation": "Use a recipe slot of the mapping."
+  },
+  "context.invalid": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "The supplied context document is malformed, of the wrong kind or of an unsupported version; validate it on its own first."
+  },
+  "context.incompatible": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "The supplied context document is well-formed but semantically incompatible (the path names the document and the field; `expected` carries the underlying finding code). Fix or replace that context document; the primary document cannot rely on it."
+  },
+  "context.unverifiable": {
+   "severity": "warning",
+   "blocksExport": false,
+   "blocksImport": false,
+   "blocksSync": true,
+   "remediation": "A supplied context document could not be checked for semantic compatibility because the documents it depends on were not supplied. This is not evidence of compatibility; supply them, or treat the context as unverified."
+  },
+  "context.missing": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Supply every context document this kind is validated against; a document is never accepted on the strength of a check that could not run."
+  },
+  "contract.kind-mismatch": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Submit the document to the validator for its own kind."
+  },
+  "contract.unknown-kind": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Name a contract kind this reader supports."
+  },
+  "contract.unsupported-version": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Obtain a document at a supported contract version, or update the reader; unknown versions are never guessed at."
+  },
+  "digest.mismatch": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Recompute the digest from the current content; do not edit a document without regenerating it."
+  },
+  "export.conflicting-responsive-content": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Make the copy agree across viewports or mark the difference as an explicit override."
+  },
+  "export.coverage-inconsistent": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Declare partial coverage when nodes are omitted or dependencies are missing."
+  },
+  "export.duplicate-field": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Provide each field once per viewport."
+  },
+  "export.duplicate-node": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "One design node belongs to one occurrence."
+  },
+  "export.duplicate-occurrence": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Give each placed occurrence its own identifier; reissue the identifier of a copy."
+  },
+  "export.duplicate-order": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Give each sibling a distinct order."
+  },
+  "export.field-inconsistent": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Omit the value when the field is not present."
+  },
+  "export.incomplete-coverage": {
+   "severity": "info",
+   "blocksExport": false,
+   "blocksImport": false,
+   "blocksSync": false,
+   "remediation": "A partial export is valid but never implies removals outside its verified coverage."
+  },
+  "export.incomplete-viewport-coverage": {
+   "severity": "warning",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Provide each viewport representation, or confirm the occurrence is intentionally single-viewport."
+  },
+  "export.invalid-ancestor": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Place the occurrence inside a required ancestor."
+  },
+  "export.invalid-anchor": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Anchor to a sibling occurrence."
+  },
+  "export.invalid-asset-ref": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Declare the asset or reference an existing one."
+  },
+  "export.invalid-child": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Place only allowed children in this parent or slot."
+  },
+  "export.invalid-field-path": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Reference a field the occurrence exports."
+  },
+  "export.invalid-parent": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Move the occurrence under an allowed parent."
+  },
+  "export.invalid-url": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use an http, https, mailto, tel or relative URL without credentials."
+  },
+  "export.invalid-value": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use a value of the declared type and enumeration."
+  },
+  "export.invalid-viewport": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use a declared viewport."
+  },
+  "export.missing-dependency": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Supply a structured variable export with the design export."
+  },
+  "export.missing-parent": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Reference an existing parent occurrence."
+  },
+  "export.missing-required-child": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Add the required children to the slot."
+  },
+  "export.missing-required-field": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Provide the required field."
+  },
+  "export.orphan": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Place the component inside one of its allowed parents."
+  },
+  "export.parent-cycle": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Break the parent cycle."
+  },
+  "export.preview-only-exported": {
+   "severity": "warning",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": false,
+   "remediation": "Do not export preview-only properties as content."
+  },
+  "export.removal-conflict": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Do not report an occurrence as removed while it is present."
+  },
+  "export.removal-without-evidence": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "A removal needs explicit evidence inside a region with complete coverage."
+  },
+  "export.slot-cardinality": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Reduce the children in the slot to its maximum."
+  },
+  "export.slot-mismatch": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Make the slot membership agree with the child's parent."
+  },
+  "export.unknown-component": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use a registered logical component."
+  },
+  "export.unknown-slot": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use a slot the component declares."
+  },
+  "export.unresolved-variable": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Export the variable with a resolvable value or exclude the occurrence."
+  },
+  "export.unsupported-conditional-field": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Provide the field only when its controlling property allows it."
+  },
+  "export.unsupported-dynamic": {
+   "severity": "warning",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Provide an approved dynamic binding or exclude the region."
+  },
+  "export.unsupported-export-schema": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use a supported export schema version."
+  },
+  "export.unsupported-external-asset": {
+   "severity": "warning",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use a library or uploaded asset; external assets are not imported."
+  },
+  "export.unsupported-node-type": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use an eligible node type for a recognised component."
+  },
+  "export.unsupported-property": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Remove the property or leave it at its default; it is not supported."
+  },
+  "export.unsupported-variant": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use a variant the component supports."
+  },
+  "identity.ambiguous": {
+   "severity": "warning",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Resolve the ambiguity by hand; identity evidence is insufficient or contradictory."
+  },
+  "identity.contradictory": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Supplied identity evidence contradicts the registry, the library map or other evidence for the same occurrence. Correct or re-export the evidence; a contradictory occurrence is never recognised and never authorises a change."
+  },
+  "identity.detached": {
+   "severity": "warning",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Reserved: the 1.0.0 evidence contract cannot establish confirmed detachment, so no validator emits this code (see identity.ambiguous, reason suspected-detachment). Detachment never deletes or replaces content automatically.",
+   "reserved": true
+  },
+  "identity.duplicate-identity": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Reissue the occurrence identifier of the copy."
+  },
+  "identity.inaccessible": {
+   "severity": "warning",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Identity evidence could not be read completely; repeat the export with access, full depth and the component map."
+  },
+  "identity.stale-binding": {
+   "severity": "warning",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "The binding predates the current library release or mapping revision; review and re-pin it."
+  },
+  "identity.unlinked": {
+   "severity": "warning",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Review the node: it is not a component instance; link it to a component or exclude it."
+  },
+  "identity.unsupported": {
+   "severity": "warning",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "The component, binding version or schema is not supported; map it or exclude it."
+  },
+  "intent.chrome-in-content": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Keep header, footer and navigation out of editable post content."
+  },
+  "intent.content-in-chrome": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Keep editable content out of chrome regions."
+  },
+  "intent.excluded-node-present": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Do not emit nodes for excluded or unsupported occurrences."
+  },
+  "intent.missing-mapping": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Add an approved mapping for the component."
+  },
+  "intent.node-in-excluded-region": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Remove the node or reclassify the region."
+  },
+  "intent.parent-cycle": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Break the parent cycle."
+  },
+  "intent.parent-region-mismatch": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Keep parent and child in one region."
+  },
+  "intent.review-not-flagged": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Flag every node whose identity is not recognised as review required."
+  },
+  "intent.unknown-block": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use the component's registered target block."
+  },
+  "json.duplicate-key": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Remove the repeated object key; a document may carry each key once."
+  },
+  "json.invalid-unicode": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use valid UTF-8 and paired surrogate escapes only."
+  },
+  "json.syntax": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Send well-formed JSON text."
+  },
+  "json.too-deep": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Flatten the nesting below the depth limit."
+  },
+  "json.too-large": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Reduce the document below the size limit or split the export by region."
+  },
+  "json.unsupported-number": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use finite numbers within 1e-9 to 2^53-1 and at most 16 integer digits."
+  },
+  "limit.exceeded": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Reduce the collection or node count, or split the export by region."
+  },
+  "mapping.component-not-ready": {
+   "severity": "warning",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Only components marked ready may generate content; finish the mapping and runtime evidence first."
+  },
+  "mapping.duplicate-component": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Define one mapping per component."
+  },
+  "mapping.duplicate-slot": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Give each recipe node a unique slot identifier."
+  },
+  "mapping.excluded-mapped": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Remove the binding or remove the exclusion."
+  },
+  "mapping.invalid-binding": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Give each binding exactly one source and one destination."
+  },
+  "mapping.invalid-child": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Place the block only under a parent its registry entry allows."
+  },
+  "mapping.invalid-enum-map": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Map only values the property declares."
+  },
+  "mapping.invalid-field": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Target a field, and a subkey, that exist in the effective schema."
+  },
+  "mapping.kind-mismatch": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Declare a recipe with children as one-to-many."
+  },
+  "mapping.preview-only-mapped": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Remove the binding: preview-only properties never reach WordPress content."
+  },
+  "mapping.required-property-unmapped": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Map the required property or exclude it explicitly."
+  },
+  "mapping.revision-mismatch": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Bring the mapping revision into agreement with the registry."
+  },
+  "mapping.stale-schema-digest": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "The component schema changed: review and re-pin the mapping to the new digest."
+  },
+  "mapping.unknown-component": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Map a registered component."
+  },
+  "mapping.unknown-property": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Map a property the component declares."
+  },
+  "mapping.unknown-slot": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Repeat for a slot that the parent component declares."
+  },
+  "mapping.unknown-target": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use the component's registered target, or an allowlisted wrapper block marked as a wrapper."
+  },
+  "mapping.unknown-transform": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use a transform from the allowlisted vocabulary."
+  },
+  "mapping.unknown-transform-arg": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use only the arguments the transform declares."
+  },
+  "mapping.unknown-vocabulary-version": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use the supported transform vocabulary version."
+  },
+  "mapping.unsafe-url-scheme": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Allow only the permitted URL schemes."
+  },
+  "mapping.unsupported-property-mapped": {
+   "severity": "error",
+   "blocksExport": false,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Remove the binding: the property is not supported by the pilot."
+  },
+  "ref.duplicate-id": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Give each item a unique identifier."
+  },
+  "ref.missing": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Reference an identifier that exists in the same artifact or the supplied context."
+  },
+  "registry.property-invalid": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Declare the values an enum property accepts."
+  },
+  "registry.ready-without-runtime-evidence": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Mark a component ready only after a runtime-verified registration with evidence; a manifest entry alone is a source candidate."
+  },
+  "registry.slot-invalid": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Make the slot maximum at least its minimum."
+  },
+  "registry.stale-schema-digest": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Recompute the schema digest from the current schema and review the dependent mappings."
+  },
+  "registry.unknown-field": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Reference a field that exists in the effective schema."
+  },
+  "registry.unknown-reference": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Reference a registered component."
+  },
+  "schema.additional-property": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Remove the undeclared property or add it to the schema through a contract version change."
+  },
+  "schema.const": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use the single value the schema fixes here."
+  },
+  "schema.enum": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use one of the values the schema allows."
+  },
+  "schema.max-items": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Remove the surplus items."
+  },
+  "schema.max-length": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Shorten the value."
+  },
+  "schema.maximum": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use a value at or below the maximum."
+  },
+  "schema.min-items": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Add the missing items."
+  },
+  "schema.min-length": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Provide a longer value."
+  },
+  "schema.minimum": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use a value at or above the minimum."
+  },
+  "schema.oneof": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Provide exactly one of the documented shapes."
+  },
+  "schema.pattern": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Match the documented format."
+  },
+  "schema.required": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Add the required property."
+  },
+  "schema.type": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use the type the schema declares at this path."
+  },
+  "token.alias-cycle": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Break the alias cycle."
+  },
+  "token.alias-missing": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Point the alias at an existing token."
+  },
+  "token.alias-type-mismatch": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Alias a token of the same type."
+  },
+  "token.invalid-key": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Name the token with a lowercase dotted path."
+  },
+  "token.modes-invalid": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Declare exactly one default mode when more than one mode exists."
+  },
+  "token.origin-mismatch": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Make the declared origin agree with the value: alias origin needs an alias reference, and an unsupported origin needs unsupported status."
+  },
+  "token.unknown-tier": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use a tier the bundle declares."
+  },
+  "token.unresolved-literalized": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Do not attach a value to a token that is not resolved; leave it unresolved and visible."
+  },
+  "token.unsupported-mode": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use a mode the document declares."
+  },
+  "variable.alias-cycle": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Break the alias cycle."
+  },
+  "variable.alias-missing": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Point the alias at an exported variable."
+  },
+  "variable.alias-type-mismatch": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Alias a variable of the same type."
+  },
+  "variable.coverage-inconsistent": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Declare partial coverage and list inaccessible collections, or export the missing data."
+  },
+  "variable.mode-missing": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Use a mode that the collection declares."
+  },
+  "variable.unresolved-literalized": {
+   "severity": "error",
+   "blocksExport": true,
+   "blocksImport": true,
+   "blocksSync": true,
+   "remediation": "Leave variables of an inaccessible collection unresolved; do not supply literal values for them."
+  }
+ }
+}

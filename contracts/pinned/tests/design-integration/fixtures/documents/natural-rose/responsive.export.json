@@ -1,0 +1,265 @@
+{
+  "contract": {
+    "kind": "design-export",
+    "version": "1.0.0"
+  },
+  "provenance": {
+    "synthetic": true,
+    "provisional": true,
+    "evidence": "simulated",
+    "generator": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "generatedAt": "2026-12-27T00:00:00Z"
+  },
+  "exportSchemaVersion": "1.0.0",
+  "bindingVersion": "1.0.0",
+  "source": {
+    "fileRef": "synthetic-consumer",
+    "rootNode": "1:1",
+    "revision": null,
+    "readingOrigin": "plugin-api"
+  },
+  "capture": {
+    "tool": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "capturedAt": "2026-12-27T00:00:00Z",
+    "selectedRegions": [
+      "story"
+    ]
+  },
+  "coverage": {
+    "status": "complete",
+    "regions": [
+      {
+        "id": "story",
+        "status": "complete",
+        "categories": [
+          "content",
+          "layout"
+        ]
+      }
+    ]
+  },
+  "viewports": [
+    {
+      "id": "desktop",
+      "name": "Desktop",
+      "width": 1440
+    },
+    {
+      "id": "tablet",
+      "name": "Tablet",
+      "width": 768
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile",
+      "width": 390
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "story-row",
+      "name": "story-row",
+      "parent": null,
+      "order": 0,
+      "component": "timberland/layout/media-text",
+      "nodes": {
+        "desktop": "10:301",
+        "tablet": "20:301",
+        "mobile": "30:301"
+      },
+      "identity": {
+        "evidence": {
+          "node": {
+            "id": "10:301",
+            "type": "INSTANCE",
+            "componentKey": "synth_mt_0001",
+            "componentSetKey": null
+          },
+          "markers": {
+            "shared": "story-row",
+            "private": "story-row"
+          },
+          "read": {
+            "access": "ok",
+            "traversalComplete": true,
+            "truncatedAtDepth": false,
+            "componentMapEntry": "present"
+          }
+        },
+        "binding": {
+          "version": "1.0.0",
+          "libraryRelease": "lib-r1",
+          "mappingRevision": 1,
+          "schemaDigest": "sha256:8cb0e4e270c8c5ad75ef6ab42b3200f45fd74322dfeebd3dad8351f0ce715c2e",
+          "logicalId": "timberland/layout/media-text"
+        },
+        "priorBinding": null
+      },
+      "fields": [
+        {
+          "path": "heading",
+          "category": "content",
+          "present": true,
+          "value": "Our story",
+          "source": "property",
+          "viewport": "desktop"
+        },
+        {
+          "path": "heading",
+          "category": "content",
+          "present": true,
+          "value": "Our story",
+          "source": "property",
+          "viewport": "tablet"
+        },
+        {
+          "path": "heading",
+          "category": "content",
+          "present": true,
+          "value": "Our story",
+          "source": "property",
+          "viewport": "mobile"
+        },
+        {
+          "path": "body",
+          "category": "content",
+          "present": true,
+          "value": "Made by hand since 1998.",
+          "source": "property"
+        },
+        {
+          "path": "image",
+          "category": "media",
+          "present": true,
+          "value": "img-story",
+          "source": "property"
+        },
+        {
+          "path": "layout",
+          "category": "layout",
+          "present": true,
+          "value": "text-left",
+          "source": "property",
+          "viewport": "desktop"
+        },
+        {
+          "path": "layout",
+          "category": "layout",
+          "present": true,
+          "value": "text-right",
+          "source": "property",
+          "viewport": "tablet"
+        },
+        {
+          "path": "layout",
+          "category": "layout",
+          "present": true,
+          "value": "stacked",
+          "source": "property",
+          "viewport": "mobile"
+        }
+      ],
+      "slots": {
+        "actions": [
+          "story-cta"
+        ]
+      },
+      "assets": [
+        "img-story"
+      ]
+    },
+    {
+      "id": "story-cta",
+      "name": "story-cta",
+      "parent": "story-row",
+      "order": 0,
+      "component": "timberland/block/button",
+      "nodes": {
+        "desktop": "10:302",
+        "tablet": "20:302",
+        "mobile": "30:302"
+      },
+      "identity": {
+        "evidence": {
+          "node": {
+            "id": "10:302",
+            "type": "INSTANCE",
+            "componentKey": "synth_btn_0001",
+            "componentSetKey": null
+          },
+          "markers": {
+            "shared": "story-cta",
+            "private": "story-cta"
+          },
+          "read": {
+            "access": "ok",
+            "traversalComplete": true,
+            "truncatedAtDepth": false,
+            "componentMapEntry": "present"
+          }
+        },
+        "binding": {
+          "version": "1.0.0",
+          "libraryRelease": "lib-r1",
+          "mappingRevision": 1,
+          "schemaDigest": "sha256:22bc08b570eec54a5c47cbbec89ab0bc357e092415e8b786d938d9cf8b42f0bd",
+          "logicalId": "timberland/block/button"
+        },
+        "priorBinding": null
+      },
+      "fields": [
+        {
+          "path": "label",
+          "category": "content",
+          "present": true,
+          "value": "Read more",
+          "source": "property"
+        },
+        {
+          "path": "destination",
+          "category": "link",
+          "present": true,
+          "value": "/about",
+          "source": "property"
+        },
+        {
+          "path": "visible",
+          "category": "layout",
+          "present": true,
+          "value": false,
+          "source": "property",
+          "viewport": "mobile"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "img-story",
+      "kind": "image",
+      "source": {
+        "kind": "library",
+        "ref": "media/story"
+      },
+      "alt": "Workshop table",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.66
+      }
+    }
+  ],
+  "digests": {
+    "content": "sha256:fcefa12395b8f07e47435baf8f601fe79c90bfc74727a7c8327fd86aef4b0d19",
+    "semantic": "sha256:0d775185dc7b17ff9d3d2d35a3953472fd838c3814442257002a2f449c358e13",
+    "source": "sha256:02f731e764691b16b84a0ac01a53ba404dfa999debf632d39a8839ae1523e16d",
+    "structure": "sha256:11e5b26bd2a0179370c784b9bf8625027b0f5a23265d00f0e1b43c3c50ee9102"
+  }
+}

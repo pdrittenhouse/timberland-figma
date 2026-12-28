@@ -1,0 +1,330 @@
+{
+  "contract": {
+    "kind": "mapping",
+    "version": "1.0.0"
+  },
+  "provenance": {
+    "synthetic": true,
+    "provisional": true,
+    "evidence": "simulated",
+    "generator": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "generatedAt": "2026-12-27T00:00:00Z"
+  },
+  "vocabularyVersion": "1.0.0",
+  "mappings": [
+    {
+      "id": "map/block/button",
+      "component": "timberland/block/button",
+      "componentSchemaDigest": "sha256:06af94d985770bf6d11576ea6745d000629d272f93c3bba2b11b4553ea9b94c6",
+      "revision": 1,
+      "kind": "one-to-one",
+      "recipe": {
+        "slot": "button",
+        "block": "acf/button",
+        "fields": [
+          {
+            "from": {
+              "property": "label"
+            },
+            "to": {
+              "field": "link",
+              "subkey": "title"
+            },
+            "transform": {
+              "name": "text",
+              "args": {
+                "maxLength": 120
+              }
+            }
+          },
+          {
+            "from": {
+              "property": "destination"
+            },
+            "to": {
+              "field": "link",
+              "subkey": "url"
+            },
+            "transform": {
+              "name": "url",
+              "args": {
+                "schemes": [
+                  "http",
+                  "https",
+                  "mailto",
+                  "tel"
+                ]
+              }
+            }
+          },
+          {
+            "from": {
+              "property": "newTab"
+            },
+            "to": {
+              "field": "link",
+              "subkey": "target"
+            },
+            "transform": {
+              "name": "enum",
+              "args": {
+                "map": {
+                  "true": "_blank",
+                  "false": ""
+                }
+              }
+            }
+          },
+          {
+            "from": {
+              "property": "style"
+            },
+            "to": {
+              "field": "style"
+            },
+            "transform": {
+              "name": "enum",
+              "args": {
+                "map": {
+                  "default": "default",
+                  "primary": "primary",
+                  "secondary": "secondary",
+                  "tertiary": "tertiary",
+                  "quaternary": "quaternary",
+                  "link": "link"
+                }
+              }
+            }
+          },
+          {
+            "from": {
+              "property": "size"
+            },
+            "to": {
+              "field": "size"
+            },
+            "transform": {
+              "name": "enum",
+              "args": {
+                "map": {
+                  "": "",
+                  "sm": "sm",
+                  "lg": "lg"
+                }
+              }
+            }
+          },
+          {
+            "from": {
+              "property": "outline"
+            },
+            "to": {
+              "field": "outline"
+            },
+            "transform": {
+              "name": "boolean"
+            }
+          },
+          {
+            "from": {
+              "property": "showLeftIcon"
+            },
+            "to": {
+              "field": "show_left_icon"
+            },
+            "transform": {
+              "name": "boolean"
+            }
+          },
+          {
+            "from": {
+              "property": "leftIcon"
+            },
+            "to": {
+              "field": "icon_left_icon"
+            },
+            "transform": {
+              "name": "identity"
+            }
+          }
+        ]
+      },
+      "exclusions": [
+        "dropdown"
+      ],
+      "previewOnly": [
+        "state"
+      ]
+    },
+    {
+      "id": "map/block/accordion",
+      "component": "timberland/block/accordion",
+      "componentSchemaDigest": "sha256:22e6429f16a8c5751828670697d13efd115f684266af09983861a64adb6a2151",
+      "revision": 1,
+      "kind": "one-to-many",
+      "recipe": {
+        "slot": "accordion",
+        "block": "acf/accordion",
+        "fields": [
+          {
+            "from": {
+              "property": "flush"
+            },
+            "to": {
+              "field": "flush"
+            },
+            "transform": {
+              "name": "boolean"
+            }
+          },
+          {
+            "from": {
+              "property": "alwaysOpen"
+            },
+            "to": {
+              "field": "always_open"
+            },
+            "transform": {
+              "name": "boolean"
+            }
+          }
+        ],
+        "children": [
+          {
+            "slot": "items",
+            "block": "acf/accordion-item",
+            "repeatFor": "items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "map/block/accordion-item",
+      "component": "timberland/block/accordion-item",
+      "componentSchemaDigest": "sha256:bac6b058e5736459e724bca75cacc66db046b5ff37ae223b1c2222d46a3e40c8",
+      "revision": 1,
+      "kind": "one-to-one",
+      "recipe": {
+        "slot": "item",
+        "block": "acf/accordion-item",
+        "fields": [
+          {
+            "from": {
+              "property": "question"
+            },
+            "to": {
+              "field": "header"
+            },
+            "transform": {
+              "name": "text",
+              "args": {
+                "maxLength": 200
+              }
+            }
+          },
+          {
+            "from": {
+              "property": "open"
+            },
+            "to": {
+              "field": "active"
+            },
+            "transform": {
+              "name": "boolean"
+            }
+          },
+          {
+            "from": {
+              "property": "headingLevel"
+            },
+            "to": {
+              "field": "header_element"
+            },
+            "transform": {
+              "name": "enum",
+              "args": {
+                "map": {
+                  "h2": "h2",
+                  "h3": "h3",
+                  "h4": "h4",
+                  "div": "div"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "map/layout/media-text",
+      "component": "timberland/layout/media-text",
+      "componentSchemaDigest": "sha256:8cb0e4e270c8c5ad75ef6ab42b3200f45fd74322dfeebd3dad8351f0ce715c2e",
+      "revision": 1,
+      "kind": "one-to-many",
+      "recipe": {
+        "slot": "columns",
+        "block": "core/columns",
+        "fields": [],
+        "children": [
+          {
+            "slot": "media-column",
+            "block": "core/column",
+            "wrapper": true,
+            "fields": [
+              {
+                "from": {
+                  "property": "image"
+                },
+                "to": {
+                  "attribute": "mediaId"
+                },
+                "transform": {
+                  "name": "media"
+                }
+              }
+            ]
+          },
+          {
+            "slot": "text-column",
+            "block": "core/column",
+            "wrapper": true,
+            "fields": [
+              {
+                "from": {
+                  "property": "heading"
+                },
+                "to": {
+                  "attribute": "heading"
+                },
+                "transform": {
+                  "name": "text"
+                }
+              },
+              {
+                "from": {
+                  "property": "body"
+                },
+                "to": {
+                  "attribute": "body"
+                },
+                "transform": {
+                  "name": "text"
+                }
+              }
+            ],
+            "children": [
+              {
+                "slot": "actions",
+                "block": "acf/button",
+                "repeatFor": "actions"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

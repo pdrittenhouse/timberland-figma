@@ -1,0 +1,116 @@
+{
+  "contract": {
+    "kind": "sync-companion",
+    "version": "1.0.0"
+  },
+  "provenance": {
+    "synthetic": true,
+    "provisional": true,
+    "evidence": "simulated",
+    "generator": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "generatedAt": "2026-12-27T00:00:00Z"
+  },
+  "target": {
+    "kind": "synthetic-test-only"
+  },
+  "entries": [
+    {
+      "occurrence": "story-row",
+      "locked": false,
+      "blocks": [
+        {
+          "taipbId": "47e5709d6d0a289084946fedd8e5fb8a",
+          "block": "core/columns",
+          "recipeSlot": "columns",
+          "parent": null,
+          "order": 0
+        },
+        {
+          "taipbId": "20dbe6cfc72aed67091152147f6f565e",
+          "block": "core/column",
+          "recipeSlot": "media-column",
+          "parent": "47e5709d6d0a289084946fedd8e5fb8a",
+          "order": 1
+        },
+        {
+          "taipbId": "3a47aecb8ce2024b2dc381b8633fcb04",
+          "block": "core/column",
+          "recipeSlot": "text-column",
+          "parent": "47e5709d6d0a289084946fedd8e5fb8a",
+          "order": 2
+        }
+      ],
+      "ownership": [
+        {
+          "path": "heading",
+          "owner": "design"
+        },
+        {
+          "path": "heading",
+          "owner": "design"
+        },
+        {
+          "path": "heading",
+          "owner": "design"
+        },
+        {
+          "path": "body",
+          "owner": "design"
+        },
+        {
+          "path": "image",
+          "owner": "design"
+        },
+        {
+          "path": "layout",
+          "owner": "design"
+        },
+        {
+          "path": "layout",
+          "owner": "design"
+        },
+        {
+          "path": "layout",
+          "owner": "design"
+        }
+      ]
+    },
+    {
+      "occurrence": "story-cta",
+      "locked": false,
+      "blocks": [
+        {
+          "taipbId": "70b1478f2e11ae8404edab482c9fc50f",
+          "block": "acf/button",
+          "recipeSlot": "button",
+          "parent": null,
+          "order": 0
+        }
+      ],
+      "ownership": [
+        {
+          "path": "label",
+          "owner": "design"
+        },
+        {
+          "path": "destination",
+          "owner": "design"
+        },
+        {
+          "path": "visible",
+          "owner": "design"
+        }
+      ]
+    }
+  ],
+  "tombstones": [
+    {
+      "occurrence": "faq-removed",
+      "taipbId": "16984bfe8cbb47161e19099a146aaba6",
+      "reason": "removed in an earlier accepted sync"
+    }
+  ]
+}

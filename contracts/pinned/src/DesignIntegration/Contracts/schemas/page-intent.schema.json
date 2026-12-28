@@ -1,0 +1,31 @@
+{
+  "$id": "page-intent.schema.json",
+  "title": "Page implementation intent: deterministic intermediate between a structured design export and native block serialization",
+  "type": "object", "additionalProperties": false, "required": ["contract", "provenance", "exportRef", "template", "regions", "nodes"],
+  "properties": {
+    "contract": { "$ref": "common.schema.json#/$defs/contract" },
+    "provenance": { "$ref": "common.schema.json#/$defs/provenance" },
+    "bundleRef": { "type": "object", "additionalProperties": false, "required": ["digest"], "properties": { "digest": { "$ref": "common.schema.json#/$defs/digest" } } },
+    "exportRef": { "type": "object", "additionalProperties": false, "required": ["digest"], "properties": { "digest": { "$ref": "common.schema.json#/$defs/digest" } } },
+    "template": { "type": "object", "additionalProperties": false, "required": ["decision"],
+      "properties": { "decision": { "type": "string", "enum": ["unchanged", "select", "review"] }, "template": { "type": "string" } } },
+    "regions": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "kind", "order"],
+      "properties": { "id": { "$ref": "common.schema.json#/$defs/id" }, "kind": { "type": "string", "enum": ["content", "chrome", "excluded", "review"] },
+        "order": { "type": "integer", "minimum": 0 }, "reason": { "type": "string" } } } },
+    "nodes": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "occurrence", "region", "component", "block", "mapping", "parent", "order", "values", "reviewRequired"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" }, "occurrence": { "$ref": "common.schema.json#/$defs/id" }, "region": { "$ref": "common.schema.json#/$defs/id" },
+        "component": { "$ref": "common.schema.json#/$defs/id" }, "block": { "type": "string" }, "mapping": { "$ref": "common.schema.json#/$defs/id" },
+        "parent": { "type": ["string", "null"] }, "order": { "type": "integer", "minimum": 0 }, "recipeSlot": { "$ref": "common.schema.json#/$defs/id" },
+        "values": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "object", "array", "null"] } },
+        "responsive": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["viewport", "overrides"],
+          "properties": { "viewport": { "$ref": "common.schema.json#/$defs/id" }, "overrides": { "type": "object" } } } },
+        "assets": { "$ref": "common.schema.json#/$defs/idList" }, "dynamicDependencies": { "type": "array", "items": { "type": "string" } },
+        "reviewRequired": { "type": "boolean" }, "reviewReason": { "type": "string" }
+      } } },
+    "unsupported": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["occurrence", "reason"],
+      "properties": { "occurrence": { "$ref": "common.schema.json#/$defs/id" }, "reason": { "type": "string" } } } },
+    "excluded": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["occurrence", "reason"],
+      "properties": { "occurrence": { "$ref": "common.schema.json#/$defs/id" }, "reason": { "type": "string" } } } }
+  }
+}

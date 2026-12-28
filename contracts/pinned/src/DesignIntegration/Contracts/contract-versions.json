@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "note": "Each contract kind is versioned independently. A reader accepts only a listed version of the matching kind and fails closed on any other, including a newer minor version it has not been told about (compatibility policy: docs/guides/design-integration.md).",
+  "kinds": {
+    "bundle": { "current": "1.0.0", "supported": ["1.0.0"], "schema": "bundle.schema.json" },
+    "tokens": { "current": "1.0.0", "supported": ["1.0.0"], "schema": "tokens.schema.json" },
+    "components": { "current": "1.0.0", "supported": ["1.0.0"], "schema": "components.schema.json" },
+    "mapping": { "current": "1.0.0", "supported": ["1.0.0"], "schema": "mapping.schema.json" },
+    "library-map": { "current": "1.0.0", "supported": ["1.0.0"], "schema": "library-map.schema.json" },
+    "design-export": { "current": "1.0.0", "supported": ["1.0.0"], "schema": "design-export.schema.json" },
+    "variable-export": { "current": "1.0.0", "supported": ["1.0.0"], "schema": "variable-export.schema.json" },
+    "page-intent": { "current": "1.0.0", "supported": ["1.0.0"], "schema": "page-intent.schema.json" },
+    "sync-companion": { "current": "1.0.0", "supported": ["1.0.0"], "schema": "sync-companion.schema.json" },
+    "validation-report": { "current": "1.0.0", "supported": ["1.0.0"], "schema": "validation-report.schema.json" }
+  },
+  "extensions": {
+    "design-sync": { "current": "1.0.0", "supported": ["1.0.0"], "carriedBy": "design-export", "optional": true }
+  },
+  "bindingVersions": { "current": "1.0.0", "supported": ["1.0.0"] },
+  "exportSchemaVersions": { "current": "1.0.0", "supported": ["1.0.0"] },
+  "transformVocabulary": { "current": "1.0.0", "supported": ["1.0.0"] }
+}

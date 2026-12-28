@@ -1,0 +1,35 @@
+{
+  "$id": "variable-export.schema.json",
+  "title": "Structured variable interchange exported from the Figma Plugin API (primary mechanism; REST Variables access is optional)",
+  "type": "object", "additionalProperties": false, "required": ["contract", "provenance", "source", "coverage", "collections", "selectedModes"],
+  "properties": {
+    "contract": { "$ref": "common.schema.json#/$defs/contract" },
+    "provenance": { "$ref": "common.schema.json#/$defs/provenance" },
+    "source": { "type": "object", "additionalProperties": false, "required": ["fileRef", "readingOrigin"],
+      "properties": { "fileRef": { "$ref": "common.schema.json#/$defs/id" }, "readingOrigin": { "type": "string", "enum": ["plugin-api", "rest-authorized", "supplied-unverified"] } } },
+    "coverage": { "type": "object", "additionalProperties": false, "required": ["status"],
+      "properties": { "status": { "$ref": "common.schema.json#/$defs/coverageStatus" }, "inaccessibleCollections": { "$ref": "common.schema.json#/$defs/idList" } } },
+    "collections": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "name", "modes", "defaultMode", "accessible", "variables"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" }, "name": { "$ref": "common.schema.json#/$defs/label" },
+        "modes": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["id", "name"],
+          "properties": { "id": { "$ref": "common.schema.json#/$defs/id" }, "name": { "$ref": "common.schema.json#/$defs/label" } } } },
+        "defaultMode": { "$ref": "common.schema.json#/$defs/id" },
+        "remote": { "type": "boolean" },
+        "accessible": { "type": "boolean" },
+        "variables": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "name", "type", "values"],
+          "properties": {
+            "id": { "$ref": "common.schema.json#/$defs/id" }, "name": { "$ref": "common.schema.json#/$defs/label" },
+            "type": { "type": "string", "enum": ["COLOR", "FLOAT", "STRING", "BOOLEAN"] },
+            "scopes": { "type": "array", "items": { "type": "string" } },
+            "values": { "type": "object", "additionalProperties": { "type": "object", "required": ["kind"],
+              "oneOf": [
+                { "type": "object", "additionalProperties": false, "required": ["kind", "value"], "properties": { "kind": { "const": "literal" }, "value": { "type": ["string", "number", "boolean"] } } },
+                { "type": "object", "additionalProperties": false, "required": ["kind", "target"], "properties": { "kind": { "const": "alias" }, "target": { "$ref": "common.schema.json#/$defs/id" } } },
+                { "type": "object", "additionalProperties": false, "required": ["kind", "reason"], "properties": { "kind": { "const": "unresolved" }, "reason": { "type": "string", "enum": ["inaccessible-collection", "missing-alias-target", "unsupported-binding", "not-exported"] } } }
+              ] } }
+          } } }
+      } } },
+    "selectedModes": { "type": "object", "additionalProperties": { "$ref": "common.schema.json#/$defs/id" } }
+  }
+}

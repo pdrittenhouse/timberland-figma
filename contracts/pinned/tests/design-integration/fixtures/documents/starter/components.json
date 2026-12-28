@@ -1,0 +1,514 @@
+{
+  "contract": {
+    "kind": "components",
+    "version": "1.0.0"
+  },
+  "provenance": {
+    "synthetic": true,
+    "provisional": true,
+    "evidence": "simulated",
+    "generator": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "generatedAt": "2026-12-27T00:00:00Z"
+  },
+  "release": "ds02-synthetic-starter-r1",
+  "components": [
+    {
+      "owner": "framework",
+      "effectiveTier": "framework",
+      "slots": [],
+      "properties": [
+        {
+          "id": "label",
+          "type": "string",
+          "required": true,
+          "field": "link"
+        },
+        {
+          "id": "destination",
+          "type": "url",
+          "required": true,
+          "field": "link"
+        },
+        {
+          "id": "newTab",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "field": "link"
+        },
+        {
+          "id": "style",
+          "type": "enum",
+          "required": false,
+          "field": "style",
+          "values": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "quaternary",
+            "link"
+          ],
+          "default": "default"
+        },
+        {
+          "id": "size",
+          "type": "enum",
+          "required": false,
+          "field": "size",
+          "values": [
+            "",
+            "sm",
+            "lg"
+          ],
+          "default": ""
+        },
+        {
+          "id": "outline",
+          "type": "boolean",
+          "required": false,
+          "field": "outline",
+          "default": false
+        },
+        {
+          "id": "showLeftIcon",
+          "type": "boolean",
+          "required": false,
+          "field": "show_left_icon",
+          "default": false
+        },
+        {
+          "id": "leftIcon",
+          "type": "string",
+          "required": false,
+          "field": "icon_left_icon",
+          "conditionalOn": {
+            "property": "showLeftIcon",
+            "equals": true
+          }
+        },
+        {
+          "id": "dropdown",
+          "type": "boolean",
+          "required": false,
+          "field": "dropdown",
+          "default": false,
+          "unsupported": true
+        },
+        {
+          "id": "state",
+          "type": "string",
+          "required": false,
+          "previewOnly": true
+        },
+        {
+          "id": "visible",
+          "type": "boolean",
+          "required": false,
+          "default": true
+        }
+      ],
+      "mappingRevision": 1,
+      "readiness": "ready",
+      "registration": {
+        "state": "runtime-verified",
+        "evidence": "synthetic:ds02",
+        "note": "synthetic fixture registration"
+      },
+      "evidence": [
+        "fixture:ds02"
+      ],
+      "id": "timberland/block/button",
+      "name": "Button",
+      "classification": "block",
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/button"
+      },
+      "schemaRef": "button.schema.json",
+      "schemaDigest": "sha256:06af94d985770bf6d11576ea6745d000629d272f93c3bba2b11b4553ea9b94c6",
+      "schemaFields": [
+        {
+          "name": "link",
+          "key": "field_634b9262e0f69",
+          "type": "link",
+          "subkeys": [
+            "title",
+            "url",
+            "target"
+          ]
+        },
+        {
+          "name": "style",
+          "key": "field_634b9262e0f6d",
+          "type": "select"
+        },
+        {
+          "name": "size",
+          "key": "field_634b9262e0f72",
+          "type": "radio"
+        },
+        {
+          "name": "outline",
+          "key": "field_634b9262e0f73",
+          "type": "true_false"
+        },
+        {
+          "name": "disabled",
+          "key": "field_634b9262e0f7e",
+          "type": "true_false"
+        },
+        {
+          "name": "element",
+          "key": "field_634b9262e0f68",
+          "type": "radio"
+        },
+        {
+          "name": "dropdown",
+          "key": "field_635f404a98821",
+          "type": "true_false"
+        },
+        {
+          "name": "hide_label",
+          "key": "field_6363537ea6633",
+          "type": "true_false"
+        },
+        {
+          "name": "show_left_icon",
+          "key": "field_6354350fb47f3",
+          "type": "true_false"
+        },
+        {
+          "name": "icon_left_type",
+          "key": "field_635406cfd4432",
+          "type": "select"
+        },
+        {
+          "name": "icon_left_icon",
+          "key": "field_635406cfd4433",
+          "type": "select"
+        }
+      ],
+      "effectiveFieldCount": 150,
+      "variants": [
+        {
+          "id": "appearance",
+          "values": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "quaternary",
+            "link"
+          ],
+          "default": "default"
+        }
+      ],
+      "states": [
+        {
+          "id": "default",
+          "supported": true
+        },
+        {
+          "id": "hover",
+          "supported": false
+        },
+        {
+          "id": "focus",
+          "supported": false
+        },
+        {
+          "id": "disabled",
+          "supported": false
+        }
+      ],
+      "tokenDependencies": [
+        "color.primary",
+        "font.family.heading"
+      ],
+      "responsive": {
+        "supportsOverrides": false
+      },
+      "docs": [
+        "button.md"
+      ],
+      "lock": {
+        "templateLock": "all"
+      }
+    },
+    {
+      "owner": "framework",
+      "effectiveTier": "framework",
+      "slots": [
+        {
+          "id": "items",
+          "min": 1,
+          "max": null,
+          "allowedChildren": [
+            "timberland/block/accordion-item"
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "id": "flush",
+          "type": "boolean",
+          "required": false,
+          "field": "flush",
+          "default": false
+        },
+        {
+          "id": "alwaysOpen",
+          "type": "boolean",
+          "required": false,
+          "field": "always_open",
+          "default": false
+        }
+      ],
+      "mappingRevision": 1,
+      "readiness": "ready",
+      "registration": {
+        "state": "runtime-verified",
+        "evidence": "synthetic:ds02",
+        "note": "synthetic fixture registration"
+      },
+      "evidence": [
+        "fixture:ds02"
+      ],
+      "id": "timberland/block/accordion",
+      "name": "Accordion",
+      "classification": "block",
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/accordion"
+      },
+      "schemaRef": "accordion.schema.json",
+      "schemaDigest": "sha256:22e6429f16a8c5751828670697d13efd115f684266af09983861a64adb6a2151",
+      "schemaFields": [
+        {
+          "name": "flush",
+          "key": "field_6339ed3ff5ff0",
+          "type": "true_false"
+        },
+        {
+          "name": "always_open",
+          "key": "field_6339eda3f5ff1",
+          "type": "true_false"
+        }
+      ],
+      "effectiveFieldCount": 24,
+      "children": [
+        "timberland/block/accordion-item"
+      ],
+      "docs": [
+        "accordion.md"
+      ]
+    },
+    {
+      "owner": "framework",
+      "effectiveTier": "framework",
+      "slots": [
+        {
+          "id": "body",
+          "min": 0,
+          "max": null
+        }
+      ],
+      "properties": [
+        {
+          "id": "question",
+          "type": "string",
+          "required": true,
+          "field": "header"
+        },
+        {
+          "id": "open",
+          "type": "boolean",
+          "required": false,
+          "field": "active",
+          "default": false
+        },
+        {
+          "id": "headingLevel",
+          "type": "enum",
+          "required": false,
+          "field": "header_element",
+          "values": [
+            "h2",
+            "h3",
+            "h4",
+            "div"
+          ],
+          "default": "div"
+        }
+      ],
+      "mappingRevision": 1,
+      "readiness": "ready",
+      "registration": {
+        "state": "runtime-verified",
+        "evidence": "synthetic:ds02",
+        "note": "synthetic fixture registration"
+      },
+      "evidence": [
+        "fixture:ds02"
+      ],
+      "id": "timberland/block/accordion-item",
+      "name": "Accordion Item",
+      "classification": "block",
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/accordion-item"
+      },
+      "schemaRef": "accordion-item.schema.json",
+      "schemaDigest": "sha256:bac6b058e5736459e724bca75cacc66db046b5ff37ae223b1c2222d46a3e40c8",
+      "schemaFields": [
+        {
+          "name": "active",
+          "key": "field_633a629c4f555",
+          "type": "true_false"
+        },
+        {
+          "name": "header_element",
+          "key": "field_633a629c4f554",
+          "type": "select"
+        },
+        {
+          "name": "header",
+          "key": "field_633a629c4f558",
+          "type": "textarea"
+        }
+      ],
+      "effectiveFieldCount": 122,
+      "parents": [
+        "timberland/block/accordion"
+      ],
+      "docs": [
+        "accordion-item.md"
+      ]
+    },
+    {
+      "owner": "framework",
+      "effectiveTier": "framework",
+      "slots": [
+        {
+          "id": "actions",
+          "min": 0,
+          "max": 2,
+          "allowedChildren": [
+            "timberland/block/button"
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "id": "heading",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "body",
+          "type": "richtext",
+          "required": true
+        },
+        {
+          "id": "image",
+          "type": "media",
+          "required": true
+        },
+        {
+          "id": "layout",
+          "type": "enum",
+          "required": false,
+          "field": "layout",
+          "values": [
+            "text-left",
+            "text-right",
+            "stacked"
+          ],
+          "default": "text-left"
+        }
+      ],
+      "mappingRevision": 1,
+      "readiness": "ready",
+      "registration": {
+        "state": "runtime-verified",
+        "evidence": "synthetic:ds02",
+        "note": "synthetic fixture registration"
+      },
+      "evidence": [
+        "fixture:ds02"
+      ],
+      "id": "timberland/layout/media-text",
+      "name": "Media and text",
+      "classification": "layout",
+      "target": {
+        "kind": "core-block",
+        "name": "core/columns"
+      },
+      "schemaRef": "media-text.schema.json",
+      "schemaDigest": "sha256:8cb0e4e270c8c5ad75ef6ab42b3200f45fd74322dfeebd3dad8351f0ce715c2e",
+      "schemaFields": [
+        {
+          "name": "layout",
+          "key": "field_synthetic_mt_layout",
+          "type": "select"
+        }
+      ],
+      "children": [
+        "timberland/block/button"
+      ]
+    },
+    {
+      "owner": "framework",
+      "effectiveTier": "framework",
+      "slots": [],
+      "properties": [],
+      "mappingRevision": 1,
+      "readiness": "design-only",
+      "registration": {
+        "state": "source-candidate",
+        "note": "synthetic fixture registration"
+      },
+      "evidence": [
+        "fixture:ds02"
+      ],
+      "id": "timberland/chrome/site-header",
+      "name": "Site header",
+      "classification": "header",
+      "target": {
+        "kind": "partial",
+        "name": "header"
+      },
+      "schemaRef": "site-header.schema.json",
+      "schemaDigest": "sha256:99e8da018d2b0d36edff93798046f4fa1dc22220982b49438d01f01d7ea9ae7d"
+    },
+    {
+      "owner": "framework",
+      "effectiveTier": "framework",
+      "slots": [],
+      "properties": [],
+      "mappingRevision": 1,
+      "readiness": "needs-mapping",
+      "registration": {
+        "state": "source-candidate",
+        "note": "synthetic fixture registration"
+      },
+      "evidence": [
+        "fixture:ds02"
+      ],
+      "id": "timberland/dynamic/product-teaser",
+      "name": "Product teaser",
+      "classification": "woocommerce",
+      "target": {
+        "kind": "dynamic",
+        "name": "product-teaser"
+      },
+      "schemaRef": "product-teaser.schema.json",
+      "schemaDigest": "sha256:ae5f29b6ad48d209b0ae7a05cea9154e2852e8c52e44d3a62da014b4edaafd8a",
+      "dynamic": true
+    }
+  ]
+}

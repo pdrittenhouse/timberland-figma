@@ -1,0 +1,33 @@
+{
+  "$id": "common.schema.json",
+  "title": "Timberland design integration: shared definitions",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._:/-]*$", "minLength": 1, "maxLength": 128 },
+    "nonBlank": { "type": "string", "pattern": "[^\u0009-\u000d\u0020\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]", "$comment": "A supplied identifier or key: present means non-empty and not whitespace-only (Unicode White_Space, listed explicitly so every engine agrees). No Figma key format is assumed." },
+    "text": { "type": "string", "maxLength": 4096 },
+    "label": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "propertyId": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$", "minLength": 1, "maxLength": 64 },
+    "semver": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "nodeId": { "type": "string", "pattern": "^I?[0-9]+:[0-9]+(;[0-9]+:[0-9]+)*$" },
+    "taipbId": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+    "scalar": { "type": ["string", "number", "boolean", "null"] },
+    "idList": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+    "contract": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "version"],
+      "properties": { "kind": { "type": "string" }, "version": { "$ref": "#/$defs/semver" } }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false, "required": ["synthetic", "provisional"],
+      "properties": {
+        "synthetic": { "type": "boolean" },
+        "provisional": { "type": "boolean" },
+        "evidence": { "type": "string", "enum": ["simulated", "measured", "mixed", "none"] },
+        "generator": { "type": "object", "additionalProperties": false, "required": ["name"], "properties": { "name": { "type": "string" }, "version": { "type": "string" } } },
+        "generatedAt": { "type": "string", "description": "Volatile: excluded from every semantic digest." },
+        "note": { "$ref": "#/$defs/text" }
+      }
+    },
+    "coverageStatus": { "type": "string", "enum": ["complete", "partial"] }
+  }
+}

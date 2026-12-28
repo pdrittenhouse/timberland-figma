@@ -1,0 +1,47 @@
+{
+  "$id": "tokens.schema.json",
+  "title": "Timberland design tokens (DTCG-compatible flat projection with Timberland extensions)",
+  "$comment": "Token members use the DTCG names ($type, $value, $description, $extensions). The map is flat and keyed by dotted token path; a nested DTCG tree is a lossless projection produced by the later token exporter. Aliases are written as \"{token.path}\" in $value.",
+  "type": "object", "additionalProperties": false, "required": ["contract", "provenance", "modes", "tokens"],
+  "properties": {
+    "contract": { "$ref": "common.schema.json#/$defs/contract" },
+    "provenance": { "$ref": "common.schema.json#/$defs/provenance" },
+    "modes": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["id", "name"],
+      "properties": { "id": { "$ref": "common.schema.json#/$defs/id" }, "name": { "$ref": "common.schema.json#/$defs/label" }, "default": { "type": "boolean" } } } },
+    "tokens": { "type": "object", "additionalProperties": { "$ref": "#/$defs/token" } }
+  },
+  "$defs": {
+    "token": {
+      "type": "object", "additionalProperties": false, "required": ["$type", "$value", "$extensions"],
+      "properties": {
+        "$type": { "type": "string", "enum": ["color", "dimension", "fontFamily", "fontWeight", "duration", "cubicBezier", "number", "string", "boolean", "shadow", "border", "typography"] },
+        "$value": { "type": ["string", "number", "boolean", "object", "array"] },
+        "$description": { "$ref": "common.schema.json#/$defs/text" },
+        "$extensions": { "type": "object", "additionalProperties": false, "required": ["timberland"],
+          "properties": { "timberland": { "$ref": "#/$defs/extension" } } }
+      }
+    },
+    "extension": {
+      "type": "object", "additionalProperties": false, "required": ["group", "tier", "sourcePath", "origin", "resolution"],
+      "properties": {
+        "group": { "type": "string", "enum": ["primitive-color", "semantic-color", "typography", "font-family", "font-weight", "responsive-font-size", "spacing", "breakpoint",
+          "container-width", "grid-layout", "border-radius", "shadow", "button-variable", "component", "motion", "icon", "z-index", "bootstrap", "css-custom-property"] },
+        "tier": { "$ref": "common.schema.json#/$defs/id" },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "origin": { "type": "string", "enum": ["literal", "alias", "derived", "runtime-override", "unsupported"] },
+        "expression": { "type": "string", "maxLength": 512 },
+        "unit": { "type": "string", "enum": ["px", "rem", "em", "%", "vw", "ms", "s", "unitless"] },
+        "referenceRoot": { "type": "number", "minimum": 1 },
+        "resolution": { "type": "object", "additionalProperties": false, "required": ["status"],
+          "properties": {
+            "status": { "type": "string", "enum": ["resolved", "unresolved", "unverified", "unsupported", "missing-weight"] },
+            "value": { "type": ["string", "number", "boolean", "object", "array"] },
+            "note": { "$ref": "common.schema.json#/$defs/text" } } },
+        "modes": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false, "required": ["$value"],
+          "properties": { "$value": { "type": ["string", "number", "boolean", "object", "array"] } } } },
+        "runtimeOverride": { "type": "object", "additionalProperties": false, "required": ["value", "source"],
+          "properties": { "value": { "type": ["string", "number", "boolean"] }, "source": { "type": "string" } } }
+      }
+    }
+  }
+}

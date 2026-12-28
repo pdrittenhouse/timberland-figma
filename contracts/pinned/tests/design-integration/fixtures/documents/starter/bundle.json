@@ -1,0 +1,95 @@
+{
+  "contract": {
+    "kind": "bundle",
+    "version": "1.0.0"
+  },
+  "provenance": {
+    "synthetic": true,
+    "provisional": true,
+    "evidence": "simulated",
+    "generator": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "generatedAt": "2026-12-27T00:00:00Z",
+    "note": "Synthetic reference bundle. Not a project release."
+  },
+  "framework": {
+    "version": "2.3.6"
+  },
+  "project": {
+    "id": "ds02-synthetic-starter",
+    "kind": "synthetic"
+  },
+  "parent": null,
+  "child": null,
+  "tiers": [
+    {
+      "id": "framework",
+      "rank": 0
+    },
+    {
+      "id": "starter",
+      "rank": 1
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "tokens",
+      "kind": "tokens",
+      "digest": "sha256:ab48f6d83800e65768f68c24861f3ade83321c765110aaf03bd305a6cf1f75f9",
+      "version": "1.0.0"
+    },
+    {
+      "name": "components",
+      "kind": "components",
+      "digest": "sha256:7e17b355660f222d190f457a24fa66905ebfd65a45687a8fbbfbbbfa2059ef8d",
+      "version": "1.0.0"
+    },
+    {
+      "name": "mapping",
+      "kind": "mapping",
+      "digest": "sha256:2650a83c082f540b13adf5d89749829351c6819ebf516ad47482ebd8a1f012ba",
+      "version": "1.0.0"
+    },
+    {
+      "name": "library-map",
+      "kind": "library-map",
+      "digest": "sha256:884aea5ef0e6e566dbebad47a00f01f3e965f3c855ab2f983912a284c76265e1",
+      "version": "1.0.0"
+    },
+    {
+      "name": "variables",
+      "kind": "variable-export",
+      "digest": "sha256:0e107724567af13b37863051e61f56c543fe64439344d82b365979099bcce0cf",
+      "version": "1.0.0"
+    }
+  ],
+  "releases": {
+    "componentLibrary": "ds02-synthetic-starter-r1",
+    "tokens": "tokens-r1",
+    "designSystem": "ds-r1"
+  },
+  "mappingVersions": {
+    "timberland/block/button": 1
+  },
+  "requires": {
+    "capabilities": [
+      "contracts-1"
+    ]
+  },
+  "capabilities": [
+    "contracts-1",
+    "offline-validation"
+  ],
+  "coverage": {
+    "status": "partial",
+    "note": "DS-02 fixtures only; no production token or runtime inventory export"
+  },
+  "validation": {
+    "status": "unvalidated"
+  },
+  "digests": {
+    "semantic": "sha256:2024b7658d687d24098306371404bc24f2fe73272bf174bef4ebed87926f02b9"
+  }
+}

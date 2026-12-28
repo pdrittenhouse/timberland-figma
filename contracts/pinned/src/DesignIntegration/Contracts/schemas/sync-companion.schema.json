@@ -1,0 +1,22 @@
+{
+  "$id": "sync-companion.schema.json",
+  "title": "Companion implementation representation: how design occurrences associate with WordPress block identities and recipe slots (synthetic, test-only; no production storage)",
+  "type": "object", "additionalProperties": false, "required": ["contract", "provenance", "target", "entries"],
+  "properties": {
+    "contract": { "$ref": "common.schema.json#/$defs/contract" },
+    "provenance": { "$ref": "common.schema.json#/$defs/provenance" },
+    "target": { "type": "object", "additionalProperties": false, "required": ["kind"], "properties": { "kind": { "type": "string", "const": "synthetic-test-only" } } },
+    "entries": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["occurrence", "blocks", "locked"],
+      "properties": {
+        "occurrence": { "$ref": "common.schema.json#/$defs/id" },
+        "blocks": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["taipbId", "block", "recipeSlot", "parent", "order"],
+          "properties": { "taipbId": { "$ref": "common.schema.json#/$defs/taipbId" }, "block": { "type": "string" }, "recipeSlot": { "$ref": "common.schema.json#/$defs/id" },
+            "parent": { "oneOf": [ { "type": "null" }, { "$ref": "common.schema.json#/$defs/taipbId" } ] }, "order": { "type": "integer", "minimum": 0 } } } },
+        "ownership": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["path", "owner"],
+          "properties": { "path": { "type": "string" }, "owner": { "type": "string", "enum": ["design", "editorial", "protected"] } } } },
+        "locked": { "type": "boolean" }
+      } } },
+    "tombstones": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["occurrence", "taipbId", "reason"],
+      "properties": { "occurrence": { "$ref": "common.schema.json#/$defs/id" }, "taipbId": { "$ref": "common.schema.json#/$defs/taipbId" }, "reason": { "type": "string" } } } }
+  }
+}

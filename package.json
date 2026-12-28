@@ -1,0 +1,11 @@
+{
+  "name": "timberland-figma",
+  "private": true,
+  "type": "module",
+  "description": "Timberland for Figma. DS-02 adds the pinned contract package, plugin-side contract types and the identity-evidence adapter. The plugin itself is not built.",
+  "scripts": {
+    "contracts:verify": "node tools/contracts-verify.mjs",
+    "test": "node --test tests/contracts/*.test.mjs && node fixtures/design-sync/button-pair/check.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

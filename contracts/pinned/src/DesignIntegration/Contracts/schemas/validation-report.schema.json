@@ -1,0 +1,21 @@
+{
+  "$id": "validation-report.schema.json",
+  "title": "Validation report",
+  "type": "object", "additionalProperties": false, "required": ["contract", "subject", "accepted", "summary", "findings"],
+  "properties": {
+    "contract": { "$ref": "common.schema.json#/$defs/contract" },
+    "subject": { "type": "object", "additionalProperties": false, "required": ["kind", "version", "artifact"],
+      "properties": { "kind": { "type": "string" }, "version": { "type": ["string", "null"] }, "artifact": { "type": ["string", "null"] }, "digest": { "type": ["string", "null"] } } },
+    "accepted": { "type": "boolean" },
+    "summary": { "type": "object", "additionalProperties": false, "required": ["error", "warning", "info"],
+      "properties": { "error": { "type": "integer", "minimum": 0 }, "warning": { "type": "integer", "minimum": 0 }, "info": { "type": "integer", "minimum": 0 } } },
+    "findings": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["code", "severity", "path", "remediation", "blocks"],
+      "properties": {
+        "code": { "type": "string" }, "severity": { "type": "string", "enum": ["error", "warning", "info"] },
+        "contractVersion": { "type": ["string", "null"] }, "artifact": { "type": ["string", "null"] }, "occurrence": { "type": "string" },
+        "path": { "type": "string" }, "expected": { "type": "string" }, "actual": { "type": "string" }, "remediation": { "type": "string" },
+        "blocks": { "type": "object", "additionalProperties": false, "required": ["export", "import", "sync"],
+          "properties": { "export": { "type": "boolean" }, "import": { "type": "boolean" }, "sync": { "type": "boolean" } } }
+      } } }
+  }
+}

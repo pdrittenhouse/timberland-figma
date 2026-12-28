@@ -1,0 +1,150 @@
+{
+  "contract": {
+    "kind": "variable-export",
+    "version": "1.0.0"
+  },
+  "provenance": {
+    "synthetic": true,
+    "provisional": true,
+    "evidence": "simulated",
+    "generator": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "generatedAt": "2026-12-27T00:00:00Z"
+  },
+  "source": {
+    "fileRef": "synthetic-consumer",
+    "readingOrigin": "plugin-api"
+  },
+  "coverage": {
+    "status": "partial",
+    "inaccessibleCollections": [
+      "remote-lib"
+    ]
+  },
+  "collections": [
+    {
+      "id": "brand",
+      "name": "Brand",
+      "modes": [
+        {
+          "id": "default",
+          "name": "Default"
+        },
+        {
+          "id": "high-contrast",
+          "name": "High contrast"
+        }
+      ],
+      "defaultMode": "default",
+      "accessible": true,
+      "variables": [
+        {
+          "id": "brand/primary",
+          "name": "primary",
+          "type": "COLOR",
+          "scopes": [
+            "ALL_FILLS"
+          ],
+          "values": {
+            "default": {
+              "kind": "literal",
+              "value": "#fe5d04"
+            },
+            "high-contrast": {
+              "kind": "literal",
+              "value": "#7a1109"
+            }
+          }
+        },
+        {
+          "id": "brand/action",
+          "name": "action",
+          "type": "COLOR",
+          "values": {
+            "default": {
+              "kind": "alias",
+              "target": "brand/primary"
+            },
+            "high-contrast": {
+              "kind": "alias",
+              "target": "brand/primary"
+            }
+          }
+        },
+        {
+          "id": "brand/action-on-remote",
+          "name": "action-remote",
+          "type": "COLOR",
+          "values": {
+            "default": {
+              "kind": "alias",
+              "target": "remote/accent"
+            },
+            "high-contrast": {
+              "kind": "alias",
+              "target": "remote/accent"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "spacing",
+      "name": "Spacing",
+      "modes": [
+        {
+          "id": "default",
+          "name": "Default"
+        }
+      ],
+      "defaultMode": "default",
+      "accessible": true,
+      "variables": [
+        {
+          "id": "space/6",
+          "name": "6",
+          "type": "FLOAT",
+          "values": {
+            "default": {
+              "kind": "literal",
+              "value": 16
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remote-lib",
+      "name": "Remote library",
+      "modes": [
+        {
+          "id": "default",
+          "name": "Default"
+        }
+      ],
+      "defaultMode": "default",
+      "remote": true,
+      "accessible": false,
+      "variables": [
+        {
+          "id": "remote/accent",
+          "name": "accent",
+          "type": "COLOR",
+          "values": {
+            "default": {
+              "kind": "unresolved",
+              "reason": "inaccessible-collection"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "selectedModes": {
+    "brand": "default",
+    "spacing": "default",
+    "remote-lib": "default"
+  }
+}

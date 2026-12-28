@@ -1,0 +1,38 @@
+{
+  "$id": "library-map.schema.json",
+  "title": "Figma binding contract (library map): logical component identities to published library objects",
+  "type": "object", "additionalProperties": false, "required": ["contract", "provenance", "bindingVersion", "library", "bindings"],
+  "properties": {
+    "contract": { "$ref": "common.schema.json#/$defs/contract" },
+    "provenance": { "$ref": "common.schema.json#/$defs/provenance" },
+    "bindingVersion": { "$ref": "common.schema.json#/$defs/semver" },
+    "library": { "type": "object", "additionalProperties": false, "required": ["id", "release"],
+      "properties": { "id": { "$ref": "common.schema.json#/$defs/id" }, "release": { "$ref": "common.schema.json#/$defs/id" }, "retired": { "$ref": "common.schema.json#/$defs/idList" } } },
+    "bindings": { "type": "array", "items": { "$ref": "#/$defs/binding" } }
+  },
+  "$defs": {
+    "binding": {
+      "type": "object", "additionalProperties": false, "required": ["logicalId", "componentKey", "nodeTypes", "mappingRevision", "schemaDigest", "provenance"],
+      "properties": {
+        "logicalId": { "$ref": "common.schema.json#/$defs/id" },
+        "componentKey": { "type": "string", "pattern": "^[A-Za-z0-9_-]{4,64}$" },
+        "componentSetKey": { "type": "string", "pattern": "^[A-Za-z0-9_-]{4,64}$" },
+        "nodeTypes": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "variants": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["key", "values"],
+          "properties": { "key": { "type": "string" }, "values": { "type": "object", "additionalProperties": { "type": "string" } } } } },
+        "properties": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["figma", "type", "property"],
+          "properties": { "figma": { "type": "string", "minLength": 1 }, "type": { "type": "string", "enum": ["TEXT", "BOOLEAN", "INSTANCE_SWAP", "VARIANT"] }, "property": { "$ref": "common.schema.json#/$defs/propertyId" } } } },
+        "nestedBindings": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["slot", "logicalId"],
+          "properties": { "slot": { "$ref": "common.schema.json#/$defs/id" }, "logicalId": { "$ref": "common.schema.json#/$defs/id" } } } },
+        "variableBindings": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["variable", "token"],
+          "properties": { "variable": { "type": "string" }, "token": { "type": "string" } } } },
+        "modes": { "type": "object", "additionalProperties": { "$ref": "common.schema.json#/$defs/id" } },
+        "states": { "type": "object", "additionalProperties": false, "properties": { "supported": { "$ref": "common.schema.json#/$defs/idList" }, "unsupported": { "$ref": "common.schema.json#/$defs/idList" } } },
+        "mappingRevision": { "type": "integer", "minimum": 1 },
+        "schemaDigest": { "$ref": "common.schema.json#/$defs/digest" },
+        "provenance": { "type": "object", "additionalProperties": false, "required": ["source"],
+          "properties": { "source": { "type": "string", "enum": ["reviewed", "generated", "synthetic"] }, "reviewedBy": { "type": "string" } } }
+      }
+    }
+  }
+}

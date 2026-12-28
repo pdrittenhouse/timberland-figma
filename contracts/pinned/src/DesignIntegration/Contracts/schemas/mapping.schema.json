@@ -1,0 +1,46 @@
+{
+  "$id": "mapping.schema.json",
+  "title": "Component mapping and recipe contract (declarative, allowlisted)",
+  "type": "object", "additionalProperties": false, "required": ["contract", "provenance", "vocabularyVersion", "mappings"],
+  "properties": {
+    "contract": { "$ref": "common.schema.json#/$defs/contract" },
+    "provenance": { "$ref": "common.schema.json#/$defs/provenance" },
+    "vocabularyVersion": { "$ref": "common.schema.json#/$defs/semver" },
+    "mappings": { "type": "array", "items": { "$ref": "#/$defs/mapping" } }
+  },
+  "$defs": {
+    "mapping": {
+      "type": "object", "additionalProperties": false, "required": ["id", "component", "componentSchemaDigest", "revision", "kind", "recipe"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "component": { "$ref": "common.schema.json#/$defs/id" },
+        "componentSchemaDigest": { "$ref": "common.schema.json#/$defs/digest" },
+        "revision": { "type": "integer", "minimum": 1 },
+        "kind": { "type": "string", "enum": ["one-to-one", "one-to-many"] },
+        "recipe": { "$ref": "#/$defs/node" },
+        "exclusions": { "$ref": "common.schema.json#/$defs/idList" },
+        "previewOnly": { "$ref": "common.schema.json#/$defs/idList" }
+      }
+    },
+    "node": {
+      "type": "object", "additionalProperties": false, "required": ["slot", "block"],
+      "properties": {
+        "slot": { "$ref": "common.schema.json#/$defs/id" },
+        "block": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" },
+        "wrapper": { "type": "boolean" },
+        "fields": { "type": "array", "items": { "$ref": "#/$defs/binding" } },
+        "attributes": { "type": "array", "items": { "$ref": "#/$defs/binding" } },
+        "repeatFor": { "$ref": "common.schema.json#/$defs/id" },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/node" } }
+      }
+    },
+    "binding": {
+      "type": "object", "additionalProperties": false, "required": ["from", "to", "transform"],
+      "properties": {
+        "from": { "type": "object", "additionalProperties": false, "properties": { "property": { "$ref": "common.schema.json#/$defs/propertyId" }, "slot": { "$ref": "common.schema.json#/$defs/id" }, "literal": { "$ref": "common.schema.json#/$defs/scalar" } } },
+        "to": { "type": "object", "additionalProperties": false, "properties": { "field": { "type": "string", "minLength": 1 }, "subkey": { "type": "string" }, "attribute": { "type": "string", "minLength": 1 } } },
+        "transform": { "type": "object", "additionalProperties": false, "required": ["name"], "properties": { "name": { "type": "string" }, "args": { "type": "object" } } }
+      }
+    }
+  }
+}

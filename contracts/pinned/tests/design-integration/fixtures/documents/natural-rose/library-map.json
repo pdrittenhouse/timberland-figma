@@ -1,0 +1,134 @@
+{
+  "contract": {
+    "kind": "library-map",
+    "version": "1.0.0"
+  },
+  "provenance": {
+    "synthetic": true,
+    "provisional": true,
+    "evidence": "simulated",
+    "generator": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "generatedAt": "2026-12-27T00:00:00Z"
+  },
+  "bindingVersion": "1.0.0",
+  "library": {
+    "id": "ds02-synthetic-library",
+    "release": "lib-r1",
+    "retired": [
+      "lib-r0"
+    ]
+  },
+  "bindings": [
+    {
+      "logicalId": "timberland/block/button",
+      "componentKey": "synth_btn_0001",
+      "componentSetKey": "synth_btnset_0001",
+      "nodeTypes": [
+        "INSTANCE",
+        "COMPONENT"
+      ],
+      "mappingRevision": 1,
+      "schemaDigest": "sha256:22bc08b570eec54a5c47cbbec89ab0bc357e092415e8b786d938d9cf8b42f0bd",
+      "provenance": {
+        "source": "synthetic"
+      },
+      "properties": [
+        {
+          "figma": "Label",
+          "type": "TEXT",
+          "property": "label"
+        },
+        {
+          "figma": "Appearance",
+          "type": "VARIANT",
+          "property": "style"
+        },
+        {
+          "figma": "Show icon",
+          "type": "BOOLEAN",
+          "property": "showLeftIcon"
+        },
+        {
+          "figma": "Icon",
+          "type": "INSTANCE_SWAP",
+          "property": "leftIcon"
+        }
+      ],
+      "variants": [
+        {
+          "key": "synth_btnvar_0001",
+          "values": {
+            "Appearance": "primary"
+          }
+        }
+      ],
+      "variableBindings": [
+        {
+          "variable": "brand/primary",
+          "token": "color.primary"
+        }
+      ],
+      "modes": {
+        "mode-default": "default"
+      },
+      "states": {
+        "supported": [
+          "default"
+        ],
+        "unsupported": [
+          "hover",
+          "focus",
+          "disabled"
+        ]
+      }
+    },
+    {
+      "logicalId": "timberland/block/accordion",
+      "componentKey": "synth_acc_0001",
+      "nodeTypes": [
+        "INSTANCE",
+        "COMPONENT"
+      ],
+      "mappingRevision": 1,
+      "schemaDigest": "sha256:22e6429f16a8c5751828670697d13efd115f684266af09983861a64adb6a2151",
+      "provenance": {
+        "source": "synthetic"
+      }
+    },
+    {
+      "logicalId": "timberland/block/accordion-item",
+      "componentKey": "synth_acci_0001",
+      "nodeTypes": [
+        "INSTANCE",
+        "COMPONENT"
+      ],
+      "mappingRevision": 1,
+      "schemaDigest": "sha256:bac6b058e5736459e724bca75cacc66db046b5ff37ae223b1c2222d46a3e40c8",
+      "provenance": {
+        "source": "synthetic"
+      }
+    },
+    {
+      "logicalId": "timberland/layout/media-text",
+      "componentKey": "synth_mt_0001",
+      "nodeTypes": [
+        "INSTANCE",
+        "COMPONENT"
+      ],
+      "mappingRevision": 1,
+      "schemaDigest": "sha256:8cb0e4e270c8c5ad75ef6ab42b3200f45fd74322dfeebd3dad8351f0ce715c2e",
+      "provenance": {
+        "source": "synthetic"
+      },
+      "nestedBindings": [
+        {
+          "slot": "actions",
+          "logicalId": "timberland/block/button"
+        }
+      ]
+    }
+  ]
+}

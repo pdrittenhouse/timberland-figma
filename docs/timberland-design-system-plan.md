@@ -65,12 +65,14 @@ The first end-to-end checkpoint is DS-05 at 17–28 person-days. Stop expanding 
 
 ## DS-02 · Define the shared contracts
 
-- [ ] Define schemas in Timberland under `src/DesignIntegration/Contracts/` and authored rules under `Mappings/` in that module. Keep Figma-specific binding details here. Publish versioned interchange fixtures and pin them in this repo. Test from independent checkouts.
-- [ ] Add synthetic starter and child fixtures for a button and nested accordion, including approved key maps, node IDs, field transformations, viewport associations and expected review output.
-- [ ] Implement validators for missing references, cycles, duplicate identities, unknown versions, stale digests, invalid nesting and unsupported conditional fields. Return severity, code, node, property, expected value and remediation.
-- [ ] Compare fixture results in JavaScript and PHP. Add proposed `design-system:validate` and `design-system:export` scripts and tests in the same change.
+- [x] Define schemas in Timberland under `src/DesignIntegration/Contracts/` and authored rules under `Mappings/` in that module. Keep Figma-specific binding details here. Publish versioned interchange fixtures and pin them in this repo. Test from independent checkouts.
+- [x] Add synthetic starter and child fixtures for a button and nested accordion, including approved key maps, node IDs, field transformations, viewport associations and expected review output.
+- [x] Implement validators for missing references, cycles, duplicate identities, unknown versions, stale digests, invalid nesting and unsupported conditional fields. Return severity, code, node, property, expected value and remediation.
+- [x] Compare fixture results in JavaScript and PHP. Add proposed `design-system:validate` and `design-system:export` scripts and tests in the same change.
 
 **Exit evidence** — Both consumers agree on valid and invalid fixtures. A changed schema invalidates the affected mapping without invalidating unrelated component identities.
+
+*DS-02 status: CONDITIONAL.* Items above are done against simulated fixtures only. Nine DS-01 real-Figma identity gates remain unverified and are tracked in `docs/audits/DS-02-ACCEPTANCE-MATRIX.md`.
 
 ## DS-03 · Build the token exporter
 

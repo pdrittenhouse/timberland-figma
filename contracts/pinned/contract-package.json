@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "kind": "timberland-design-contract-package",
+  "status": "provisional",
+  "synthetic": true,
+  "note": "Contract versions and fixtures are provisional and synthetic. Passing them is not evidence of Figma behaviour and does not upgrade any DS-01 acceptance classification.",
+  "contracts": {
+    "kinds": {
+      "bundle": "1.0.0",
+      "tokens": "1.0.0",
+      "components": "1.0.0",
+      "mapping": "1.0.0",
+      "library-map": "1.0.0",
+      "design-export": "1.0.0",
+      "variable-export": "1.0.0",
+      "page-intent": "1.0.0",
+      "sync-companion": "1.0.0",
+      "validation-report": "1.0.0"
+    },
+    "extensions": {
+      "design-sync": "1.0.0"
+    },
+    "bindingVersion": "1.0.0",
+    "exportSchemaVersion": "1.0.0",
+    "transformVocabulary": "1.0.0"
+  },
+  "files": {
+    "src/DesignIntegration/Contracts/contract-versions.json": {
+      "digest": "sha256:904912a6466413f7a9bb38a83f35e98365957c72f839b558e21c5a07d43ca2cc",
+      "bytes": 1697
+    },
+    "src/DesignIntegration/Contracts/findings.json": {
+      "digest": "sha256:2b1070e5dcb0a5b6ef7ce9777db53c88415577cb7ba96223a3dbd47439bbf4f1",
+      "bytes": 32554
+    },
+    "src/DesignIntegration/Contracts/schemas/bundle.schema.json": {
+      "digest": "sha256:e9851f3a6f82fdc9701dd5864131e2ae0be8f03e75ec4e3210ad8b42ad6caf28",
+      "bytes": 2938
+    },
+    "src/DesignIntegration/Contracts/schemas/common.schema.json": {
+      "digest": "sha256:172782446cb3308550b610d9ab362d14ac4abe9f9105ae572a135d2842e8863b",
+      "bytes": 2169
+    },
+    "src/DesignIntegration/Contracts/schemas/components.schema.json": {
+      "digest": "sha256:ebad39b4e0bcee8ae13e40727ef0ddc7e2c30925d5ee0024223ad7ff72b2d8ab",
+      "bytes": 5628
+    },
+    "src/DesignIntegration/Contracts/schemas/design-export.schema.json": {
+      "digest": "sha256:79d507cbb5686c1ca360750e2d6c3bfa1651cf6a32895c2fc219ce7968ed0473",
+      "bytes": 11045
+    },
+    "src/DesignIntegration/Contracts/schemas/library-map.schema.json": {
+      "digest": "sha256:cf8c9172b148b34885241e54694c1657b9ec94daac8979ad9267887c5efebb15",
+      "bytes": 3285
+    },
+    "src/DesignIntegration/Contracts/schemas/mapping.schema.json": {
+      "digest": "sha256:17fb26179a0f44c28b789b1b77e0b81223fffd6a2d4b4080798fe4fce797da13",
+      "bytes": 2704
+    },
+    "src/DesignIntegration/Contracts/schemas/page-intent.schema.json": {
+      "digest": "sha256:5dd9ee286f505ee286654e0cc97b94be7c3a5ca47f2f688911c3682f6d0a34ca",
+      "bytes": 3273
+    },
+    "src/DesignIntegration/Contracts/schemas/sync-companion.schema.json": {
+      "digest": "sha256:5c4fa2494f185208f91efcb3cfdf64c93445d1606b4d9b8c75863b1eef6c4595",
+      "bytes": 2055
+    },
+    "src/DesignIntegration/Contracts/schemas/tokens.schema.json": {
+      "digest": "sha256:75c7735ca04045c5db1f74f5f86b39db793e72a3903aff36282e15f9a3ae906a",
+      "bytes": 3639
+    },
+    "src/DesignIntegration/Contracts/schemas/validation-report.schema.json": {
+      "digest": "sha256:5042f5b6813b6903e58795c3bde6a1b778501e4a8b78c2490c57df6dd66835b9",
+      "bytes": 1720
+    },
+    "src/DesignIntegration/Contracts/schemas/variable-export.schema.json": {
+      "digest": "sha256:de064cebf8a6ddbcee14ace99f009abbc081653c8371a397fb1d06f674b8048d",
+      "bytes": 3213
+    },
+    "src/DesignIntegration/Mappings/transforms.json": {
+      "digest": "sha256:0e8874e40fb17cff5b854d4a4c3ef41ae0999f7075b6e726055ed970b79a0b59",
+      "bytes": 915
+    },
+    "src/tools/design-integration/lib/canonical.mjs": {
+      "digest": "sha256:4df8561839e0bce4c882881057587a64efd97542e56cf46557e547b6dad15d21",
+      "bytes": 3108
+    },
+    "src/tools/design-integration/lib/digests.mjs": {
+      "digest": "sha256:0d4442dc1098db6cbce575e28be71956aceb6bbdf83f11160f387cdb3a9a8e23",
+      "bytes": 4608
+    },
+    "src/tools/design-integration/lib/findings.mjs": {
+      "digest": "sha256:3138e091542f0b97671c018f96eb500dd4704c480b3c3f9f123055f8bd293f53",
+      "bytes": 2477
+    },
+    "src/tools/design-integration/lib/identity.mjs": {
+      "digest": "sha256:2f771e4797c0c6d39c1ca4928d5aab515d62e160545f8f1d32f3a8a4ae342ccc",
+      "bytes": 9002
+    },
+    "src/tools/design-integration/lib/index.mjs": {
+      "digest": "sha256:16dc134d68d5963623b6f5f5cf60ac7ca9e4d84f60902396c5a31c7e9c95752f",
+      "bytes": 8306
+    },
+    "src/tools/design-integration/lib/patch.mjs": {
+      "digest": "sha256:c70610f2f95632a7390bf83cd8c92acac7b668b4dc3dc0b895b26a38e5f19504",
+      "bytes": 2085
+    },
+    "src/tools/design-integration/lib/rules.mjs": {
+      "digest": "sha256:1271120655a9b36dd88ebd99277e86c5262202cbfc2b8754ae066e31b61f93c1",
+      "bytes": 43903
+    },
+    "src/tools/design-integration/lib/runner.mjs": {
+      "digest": "sha256:86913b93b25c0cb3bffe57a470c08924f3daf81707997aa31ea7429919a7bc20",
+      "bytes": 5515
+    },
+    "src/tools/design-integration/lib/schema.mjs": {
+      "digest": "sha256:101ce80fd6294bc1499d802161aa4ead27aaf4649f33ab8a908dc871657d16ae",
+      "bytes": 6051
+    },
+    "src/tools/design-integration/lib/strict-json.mjs": {
+      "digest": "sha256:785c3f32392464bfde180f5e8e25f184dd4fc6a126bd40513a80bfa5c75e562f",
+      "bytes": 5990
+    },
+    "src/tools/design-integration/lib/variables.mjs": {
+      "digest": "sha256:7fc3651cdf2c805196951a245568b13451b99bcb22db8a2f2743d4bdc77d98ac",
+      "bytes": 2002
+    },
+    "src/tools/design-integration/validate.mjs": {
+      "digest": "sha256:5ebbd9165713ea547b91e110c39cc5822e4e0b97088e6c5f8c44f2a99ab50582",
+      "bytes": 3617
+    },
+    "tests/design-integration/fixtures/catalogue.json": {
+      "digest": "sha256:e4b447a5d424573b4bd9f799129129189c31a6a522948f521ca9183d845cee5f",
+      "bytes": 3520916
+    },
+    "tests/design-integration/fixtures/documents/natural-rose/accordion.export.json": {
+      "digest": "sha256:6fd4d34e6f2bac3dfe8fcb96000d17b56ab1159486059ea0c38ac1e98b9a9778",
+      "bytes": 8231
+    },
+    "tests/design-integration/fixtures/documents/natural-rose/bundle.json": {
+      "digest": "sha256:98621672dfcd1c6e5115801510297191ce9bfd1626f201114342d533dc1fa215",
+      "bytes": 2346
+    },
+    "tests/design-integration/fixtures/documents/natural-rose/button.export.json": {
+      "digest": "sha256:b0ce9b7f2eb7a19e608b8d940e9097beea924a6ac60330d7213bda56dc28645b",
+      "bytes": 4178
+    },
+    "tests/design-integration/fixtures/documents/natural-rose/components.json": {
+      "digest": "sha256:997a6933f1208a45571e47a2e537038c31082fe8e480f1c6b68683d4cf334f09",
+      "bytes": 12467
+    },
+    "tests/design-integration/fixtures/documents/natural-rose/dynamic.export.json": {
+      "digest": "sha256:f65ece116ec518c04d3a9b63a162d3f88a4574801a4d0c7ca6cc4796fa5cb001",
+      "bytes": 4359
+    },
+    "tests/design-integration/fixtures/documents/natural-rose/library-map.json": {
+      "digest": "sha256:8b3f392caf338df9baa4093a1697d411da2eabbd4871b3dfca30bc4f4e5c4a5e",
+      "bytes": 3090
+    },
+    "tests/design-integration/fixtures/documents/natural-rose/mapping.json": {
+      "digest": "sha256:701abe53db95154537e1d12744c53a1a099540585f7f1607d6b6e4e451e001db",
+      "bytes": 7865
+    },
+    "tests/design-integration/fixtures/documents/natural-rose/responsive.export.json": {
+      "digest": "sha256:7e32bd6593ec6fed4b00e322584cd86bac73edbfd1a5c86c5d98286026ce6cbc",
+      "bytes": 6357
+    },
+    "tests/design-integration/fixtures/documents/natural-rose/schema-sources.json": {
+      "digest": "sha256:f5570c390160a2be7af1de4edd0ca4ad4de3b963d67ac9dcf6480a7a13801812",
+      "bytes": 3013
+    },
+    "tests/design-integration/fixtures/documents/natural-rose/tokens.json": {
+      "digest": "sha256:a4ee61cefca2a3decf1eb12f300cdd27a56847c9506c56bc07896dba488185ca",
+      "bytes": 8843
+    },
+    "tests/design-integration/fixtures/documents/natural-rose/variables.json": {
+      "digest": "sha256:8a2979fb4fb8e796783e5da73400bafc427a6e79e60e6b05e8713e1a02a5fee7",
+      "bytes": 3164
+    },
+    "tests/design-integration/fixtures/documents/starter/accordion.export.json": {
+      "digest": "sha256:6fd4d34e6f2bac3dfe8fcb96000d17b56ab1159486059ea0c38ac1e98b9a9778",
+      "bytes": 8231
+    },
+    "tests/design-integration/fixtures/documents/starter/bundle.json": {
+      "digest": "sha256:4651b003a69fba74feff1960f9230f5eb3037ad712516f6ffd7c5e0c34339a1a",
+      "bytes": 2205
+    },
+    "tests/design-integration/fixtures/documents/starter/button.export.json": {
+      "digest": "sha256:7d6e405afdbe216206889820ad1c9804b1a2c2e86292b273793951c01b1c2734",
+      "bytes": 4178
+    },
+    "tests/design-integration/fixtures/documents/starter/companion.accordion.json": {
+      "digest": "sha256:6147ed6baa26e03dc54421da83a6df0f6f4b94d3bf16903115b26ac999294bc3",
+      "bytes": 2710
+    },
+    "tests/design-integration/fixtures/documents/starter/companion.responsive.json": {
+      "digest": "sha256:06894f286bd36041ef9a640c674c0601873b4ff2f85ff826a7a799c82cf28109",
+      "bytes": 2499
+    },
+    "tests/design-integration/fixtures/documents/starter/components.json": {
+      "digest": "sha256:88daa8b6bd009036a98840634d48d8f3c0edce3f3f5e6ef13e577c2f7735f9a6",
+      "bytes": 12199
+    },
+    "tests/design-integration/fixtures/documents/starter/dynamic.export.json": {
+      "digest": "sha256:331bc44b8d65df0e92a52b4d065d7e05e930bc3eb074136356589438f8dd9fc0",
+      "bytes": 4359
+    },
+    "tests/design-integration/fixtures/documents/starter/intent.accordion.json": {
+      "digest": "sha256:c18ca1e48dc38474affef767224b0c66c6c8691cd33633085cd2d70a476d7337",
+      "bytes": 2483
+    },
+    "tests/design-integration/fixtures/documents/starter/library-map.json": {
+      "digest": "sha256:af8e8c997ce9d7607148c3fff4840ec13c980abc942fd412224677cacd077a2b",
+      "bytes": 3090
+    },
+    "tests/design-integration/fixtures/documents/starter/mapping.json": {
+      "digest": "sha256:8b916418dc319b052c4c12abc70e53a8b0dca804cc2ecf98c5772a7959983631",
+      "bytes": 7865
+    },
+    "tests/design-integration/fixtures/documents/starter/responsive.export.json": {
+      "digest": "sha256:7e259c0ff97a244165ae41462bba3b92096da82f470ace73ff0c4ec01933875b",
+      "bytes": 6357
+    },
+    "tests/design-integration/fixtures/documents/starter/schema-sources.json": {
+      "digest": "sha256:6581932284ec63d7bacc1c18125d8c3dc17002d16c90cf046ab9dc2f074a7fbe",
+      "bytes": 2770
+    },
+    "tests/design-integration/fixtures/documents/starter/tokens.json": {
+      "digest": "sha256:346557ee40334b7ab311d49b1053ffac6cd4acfdf74eb82b96d858fed3c4c09b",
+      "bytes": 8917
+    },
+    "tests/design-integration/fixtures/documents/starter/variables.json": {
+      "digest": "sha256:fd53cef3fbd282eef0cf272cecd032d3bf2b05ced206eb84fdac74986c6e8ed1",
+      "bytes": 3164
+    }
+  },
+  "packageDigest": "sha256:5012f9c8124791859dc0cd6ca6debd838a436361b182b91ca8084b4b91d58ade"
+}

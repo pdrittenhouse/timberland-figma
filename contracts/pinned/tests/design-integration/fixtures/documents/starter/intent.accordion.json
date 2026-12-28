@@ -1,0 +1,106 @@
+{
+  "contract": {
+    "kind": "page-intent",
+    "version": "1.0.0"
+  },
+  "provenance": {
+    "synthetic": true,
+    "provisional": true,
+    "evidence": "simulated",
+    "generator": {
+      "name": "ds02-fixture-builder",
+      "version": "1.0.0"
+    },
+    "generatedAt": "2026-12-27T00:00:00Z"
+  },
+  "exportRef": {
+    "digest": "sha256:0b83b5cb1c9d5a89504a788f3228bec4007bce42a089ec1f1a38b66dbf48c6cd"
+  },
+  "template": {
+    "decision": "unchanged"
+  },
+  "regions": [
+    {
+      "id": "faq",
+      "kind": "content",
+      "order": 0
+    },
+    {
+      "id": "site-header",
+      "kind": "chrome",
+      "order": 1,
+      "reason": "page chrome stays outside editable content"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n-faq",
+      "occurrence": "faq",
+      "region": "faq",
+      "component": "timberland/block/accordion",
+      "block": "acf/accordion",
+      "mapping": "map/block/accordion",
+      "parent": null,
+      "order": 0,
+      "values": {
+        "flush": false,
+        "alwaysOpen": false
+      },
+      "assets": [],
+      "reviewRequired": false
+    },
+    {
+      "id": "n-faq-ship",
+      "occurrence": "faq-ship",
+      "region": "faq",
+      "component": "timberland/block/accordion-item",
+      "block": "acf/accordion-item",
+      "mapping": "map/block/accordion-item",
+      "parent": "n-faq",
+      "order": 0,
+      "values": {
+        "question": "When will my order ship?",
+        "open": false,
+        "headingLevel": "h3"
+      },
+      "assets": [],
+      "reviewRequired": false
+    },
+    {
+      "id": "n-faq-return",
+      "occurrence": "faq-return",
+      "region": "faq",
+      "component": "timberland/block/accordion-item",
+      "block": "acf/accordion-item",
+      "mapping": "map/block/accordion-item",
+      "parent": "n-faq",
+      "order": 1,
+      "values": {
+        "question": "Can I return an item?",
+        "open": true,
+        "headingLevel": "h3"
+      },
+      "assets": [],
+      "reviewRequired": false
+    },
+    {
+      "id": "n-faq-gift",
+      "occurrence": "faq-gift",
+      "region": "faq",
+      "component": "timberland/block/accordion-item",
+      "block": "acf/accordion-item",
+      "mapping": "map/block/accordion-item",
+      "parent": "n-faq",
+      "order": 2,
+      "values": {
+        "question": "Do you offer gift wrapping?",
+        "open": false,
+        "headingLevel": "h3"
+      },
+      "assets": [],
+      "reviewRequired": false
+    }
+  ],
+  "unsupported": [],
+  "excluded": []
+}

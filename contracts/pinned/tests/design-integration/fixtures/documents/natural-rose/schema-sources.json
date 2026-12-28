@@ -1,0 +1,137 @@
+{
+  "button.schema.json": {
+    "component": "timberland/block/button",
+    "tier": "plugin",
+    "sourceFields": 3,
+    "fields": [
+      {
+        "name": "link",
+        "key": "field_634b9262e0f69",
+        "type": "link",
+        "subkeys": [
+          "title",
+          "url",
+          "target"
+        ]
+      },
+      {
+        "name": "style",
+        "key": "field_634b9262e0f6d",
+        "type": "select"
+      },
+      {
+        "name": "size",
+        "key": "field_634b9262e0f72",
+        "type": "radio"
+      },
+      {
+        "name": "outline",
+        "key": "field_634b9262e0f73",
+        "type": "true_false"
+      },
+      {
+        "name": "disabled",
+        "key": "field_634b9262e0f7e",
+        "type": "true_false"
+      },
+      {
+        "name": "element",
+        "key": "field_634b9262e0f68",
+        "type": "radio"
+      },
+      {
+        "name": "dropdown",
+        "key": "field_635f404a98821",
+        "type": "true_false"
+      },
+      {
+        "name": "hide_label",
+        "key": "field_6363537ea6633",
+        "type": "true_false"
+      },
+      {
+        "name": "show_left_icon",
+        "key": "field_6354350fb47f3",
+        "type": "true_false"
+      },
+      {
+        "name": "icon_left_type",
+        "key": "field_635406cfd4432",
+        "type": "select"
+      },
+      {
+        "name": "icon_left_icon",
+        "key": "field_635406cfd4433",
+        "type": "select"
+      },
+      {
+        "name": "append_query_string",
+        "key": "field_tb_btn_append_qs",
+        "type": "true_false"
+      },
+      {
+        "name": "query_params",
+        "key": "field_tb_btn_query_params",
+        "type": "repeater"
+      }
+    ]
+  },
+  "accordion.schema.json": {
+    "component": "timberland/block/accordion",
+    "tier": "framework",
+    "fields": [
+      {
+        "name": "flush",
+        "key": "field_6339ed3ff5ff0",
+        "type": "true_false"
+      },
+      {
+        "name": "always_open",
+        "key": "field_6339eda3f5ff1",
+        "type": "true_false"
+      }
+    ]
+  },
+  "accordion-item.schema.json": {
+    "component": "timberland/block/accordion-item",
+    "tier": "framework",
+    "fields": [
+      {
+        "name": "active",
+        "key": "field_633a629c4f555",
+        "type": "true_false"
+      },
+      {
+        "name": "header_element",
+        "key": "field_633a629c4f554",
+        "type": "select"
+      },
+      {
+        "name": "header",
+        "key": "field_633a629c4f558",
+        "type": "textarea"
+      }
+    ]
+  },
+  "media-text.schema.json": {
+    "component": "timberland/layout/media-text",
+    "tier": "framework",
+    "fields": [
+      {
+        "name": "layout",
+        "key": "field_synthetic_mt_layout",
+        "type": "select"
+      }
+    ]
+  },
+  "site-header.schema.json": {
+    "component": "timberland/chrome/site-header",
+    "tier": "framework",
+    "fields": []
+  },
+  "product-teaser.schema.json": {
+    "component": "timberland/dynamic/product-teaser",
+    "tier": "framework",
+    "fields": []
+  }
+}

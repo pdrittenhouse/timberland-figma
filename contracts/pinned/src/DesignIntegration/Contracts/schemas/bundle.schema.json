@@ -1,0 +1,26 @@
+{
+  "$id": "bundle.schema.json",
+  "title": "Design-system bundle: the envelope connecting the exported design-system artifacts",
+  "type": "object", "additionalProperties": false, "required": ["contract", "provenance", "framework", "project", "tiers", "artifacts", "releases", "validation"],
+  "properties": {
+    "contract": { "$ref": "common.schema.json#/$defs/contract" },
+    "provenance": { "$ref": "common.schema.json#/$defs/provenance" },
+    "framework": { "type": "object", "additionalProperties": false, "required": ["version"], "properties": { "version": { "$ref": "common.schema.json#/$defs/semver" }, "revision": { "type": "string" } } },
+    "project": { "type": "object", "additionalProperties": false, "required": ["id", "kind"], "properties": { "id": { "$ref": "common.schema.json#/$defs/id" }, "kind": { "type": "string", "enum": ["synthetic", "project"] } } },
+    "parent": { "type": ["string", "null"] },
+    "child": { "type": ["string", "null"] },
+    "tiers": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["id", "rank"],
+      "properties": { "id": { "$ref": "common.schema.json#/$defs/id" }, "rank": { "type": "integer", "minimum": 0 }, "plugin": { "type": "boolean" } } } },
+    "sourceRevisions": { "type": "object", "additionalProperties": { "type": "string" } },
+    "artifacts": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "kind", "digest"],
+      "properties": { "name": { "$ref": "common.schema.json#/$defs/id" }, "kind": { "type": "string" }, "path": { "type": "string" }, "digest": { "$ref": "common.schema.json#/$defs/digest" }, "version": { "$ref": "common.schema.json#/$defs/semver" } } } },
+    "releases": { "type": "object", "additionalProperties": false, "required": ["componentLibrary", "tokens", "designSystem"],
+      "properties": { "componentLibrary": { "$ref": "common.schema.json#/$defs/id" }, "tokens": { "$ref": "common.schema.json#/$defs/id" }, "designSystem": { "$ref": "common.schema.json#/$defs/id" } } },
+    "mappingVersions": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1 } },
+    "requires": { "type": "object", "additionalProperties": false, "properties": { "capabilities": { "$ref": "common.schema.json#/$defs/idList" } } },
+    "capabilities": { "$ref": "common.schema.json#/$defs/idList" },
+    "coverage": { "type": "object", "additionalProperties": false, "required": ["status"], "properties": { "status": { "$ref": "common.schema.json#/$defs/coverageStatus" }, "note": { "$ref": "common.schema.json#/$defs/text" } } },
+    "validation": { "type": "object", "additionalProperties": false, "required": ["status"], "properties": { "status": { "type": "string", "enum": ["valid", "invalid", "unvalidated"] } } },
+    "digests": { "type": "object", "additionalProperties": { "$ref": "common.schema.json#/$defs/digest" } }
+  }
+}
