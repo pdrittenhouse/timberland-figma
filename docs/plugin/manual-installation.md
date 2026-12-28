@@ -145,10 +145,11 @@ A reimport with the *same id* updates the existing development plugin rather tha
 If Figma's developer console shows Content Security Policy errors such as `font-src data:` for Inter web fonts on `static.figma.com`:
 
 * The plugin's own page names no web font, defines no `@font-face` and uses the system font stack; the bundle inspection fails the build if that changes.
-* Chromium logs a violation for **every `@font-face` URL a document defines** that its CSP forbids, whether or not any text uses the font (measured in
-  headless Chromium by the browser tests). If Figma's injected styles define Inter faces in the plugin's frame, the messages appear regardless of the
-  plugin's own typography. Whether Figma does so is established only by the controlled Desktop comparison in `DS-04B1-DESKTOP-RETEST.md`.
-* The page's CSP deliberately keeps `font-src data:`, `connect-src 'none'` and `allowedDomains: ["none"]`. Do not loosen them, and do not allow Figma hosts, to silence the message.
+* **Known Figma Desktop host behaviour (controlled reproduction).** An empty plugin UI that contains no Timberland code, with the manifest's
+  `themeColors` on or off, produces the same 36 blocked font URLs as this plugin. Figma injects 18 `@font-face` rules into the plugin frame, and Chromium logs
+  a violation for every `@font-face` URL a document defines that its CSP forbids, whether or not any text uses the font (also measured in headless
+  Chromium by the browser tests). The messages are therefore expected and harmless here.
+* The page's CSP deliberately keeps `font-src data:`, `connect-src 'none'` and `allowedDomains: ["none"]`. Do not loosen them, do not allow Figma hosts, and do not try to suppress the messages.
 
 ## 8. Load token and component exports
 
