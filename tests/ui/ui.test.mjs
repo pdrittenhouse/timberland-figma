@@ -173,7 +173,7 @@ test('R01 in the browser: a manifest declaring an unsupported contract version i
     assert.match(await statusOf(page, 'integrity'), /REJECTED/); assert.match(await statusOf(page, 'readiness'), /Not assessed/);
     assert.match(await page.locator('.stat', { hasText: 'Ready' }).textContent(), /—/);
     await tab(page, 'diagnostics'); assert.match(await page.locator('[data-testid=findings]').textContent(), /Unsupported contract version/);
-    await tab(page, 'preview'); { const t = await page.locator('.view').textContent(); assert.match(t, /Blocked: a package was rejected|Nothing to preview yet/); assert.doesNotMatch(t, /[1-9][0-9]*Would (create|update)/); }
+    await tab(page, 'preview'); { const t = await page.locator('.view').textContent(); assert.match(t, /No plan: the selected|Comparison blocked|Nothing to preview yet/); assert.doesNotMatch(t, /[1-9][0-9]*Would (create|update)/); }
     assert.deepEqual(log.errors, []); assert.deepEqual(log.requests, []); await ctx.close();
   }
 });

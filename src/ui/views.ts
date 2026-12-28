@@ -20,7 +20,7 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 function scrollBox(table: HTMLElement, label: string): HTMLElement {
   const box = h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': label }, table);
   const hint = h('div', { class: 'scroll-hint', hidden: true }, 'More columns to the right: scroll sideways or use the arrow keys.');
-  const wrap = h('div', {}, box, hint);
+  const wrap = h('div', {}, hint, box);
   const check = () => { hint.hidden = !(box.scrollWidth > box.clientWidth + 2); };
   requestAnimationFrame(check); box.addEventListener('scroll', () => { if (box.scrollLeft > 0) hint.hidden = true; }, { passive: true });
   return wrap;
@@ -342,8 +342,7 @@ export function preview(rerender: Rerender): HTMLElement {
     } else plan = planApplication(state.result, syntheticDestination(mode));
     state.plan = plan; if (!plan) return;
     if (plan.state === 'blocked') {
-      out.append(h('div', { class: 'note bad', 'data-testid': 'plan-blocked' }, h('b', {}, plan.blocked?.reason === 'nothing-to-compare' ? 'Comparison blocked: nothing comparable. ' : 'Blocked: a package was rejected. '), plan.banner,
-        h('div', { class: 'fine' }, 'Nothing is proposed or inferred. This is an input problem, not an empty destination.'),
+      out.append(h('div', { class: 'note bad', 'data-testid': 'plan-blocked' }, h('div', {}, h('b', {}, plan.banner)),
         h('div', {}, h('a', { href: '#', 'data-testid': 'goto-diagnostics', onclick: (e: Event) => { e.preventDefault(); const f = state.findingFilter; f.q = ''; f.severity = ''; f.slot = ''; f.selection = contextForBlock(plan); state.tab = 'diagnostics'; rerender('all'); } }, 'Open Diagnostics'))));
       const failing: [string, SessionResult_][] = [];
       if (plan.blocked?.sides.some(x => x.side === 'earlier' || x.side === 'selection')) failing.push([mode === 'compare' ? 'Earlier selection (loaded packages)' : 'Selected packages', state.result]);

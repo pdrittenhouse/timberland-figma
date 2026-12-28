@@ -97,7 +97,7 @@ export function compareExports(before: SessionResult, after: SessionResult): Pla
   if (bad.length > 0) {
     const sides = bad.map(([side, x]) => ({ side, slots: rejectedSlots(x), errors: x.errors }));
     const who = sides.map(x => `the ${x.side} selection (${x.slots.length ? x.slots.join(' and ') + ' package' : 'selection'} rejected, ${x.errors} error${x.errors === 1 ? '' : 's'})`).join(' and ');
-    return blockedPlan({ reason: 'rejected-package', sides }, `Comparison blocked: ${who}. A rejected package is not an inventory, so no change is proposed and nothing is inferred as created, updated or removed. Correct the package (see Diagnostics) and compare again.`);
+    return blockedPlan({ reason: 'rejected-package', sides }, `Comparison blocked: ${who}. A rejected package is not an inventory: no change is proposed and nothing is inferred as created, updated or removed. This is an input problem, not an empty destination. Correct the package (see Diagnostics) and compare again.`);
   }
   // 2. Only equivalent accepted scopes are compared; an omitted package never means "everything removed" or "everything created".
   const scope = { tokens: (before.tokenInventory && after.tokenInventory ? 'compared' : 'not-compared') as ScopeState, components: (before.componentInventory && after.componentInventory ? 'compared' : 'not-compared') as ScopeState };
