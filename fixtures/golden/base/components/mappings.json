@@ -1,0 +1,295 @@
+{
+  "contract": {
+    "kind": "mapping",
+    "version": "1.0.0"
+  },
+  "mappings": [
+    {
+      "component": "timberland/block/accordion",
+      "componentSchemaDigest": "sha256:01a11c0fb891d5b98762dd8347b7290b067814f59ff3b50a3a78d58900620e7b",
+      "id": "map/block/accordion",
+      "kind": "one-to-many",
+      "recipe": {
+        "block": "acf/accordion",
+        "children": [
+          {
+            "block": "acf/accordion-item",
+            "repeatFor": "items",
+            "slot": "items"
+          }
+        ],
+        "fields": [
+          {
+            "from": {
+              "property": "flush"
+            },
+            "to": {
+              "field": "flush"
+            },
+            "transform": {
+              "name": "boolean"
+            }
+          },
+          {
+            "from": {
+              "property": "alwaysOpen"
+            },
+            "to": {
+              "field": "always_open"
+            },
+            "transform": {
+              "name": "boolean"
+            }
+          },
+          {
+            "from": {
+              "property": "faqSchema"
+            },
+            "to": {
+              "field": "schema_faq"
+            },
+            "transform": {
+              "name": "boolean"
+            }
+          }
+        ],
+        "slot": "accordion"
+      },
+      "revision": 1
+    },
+    {
+      "component": "timberland/block/accordion-item",
+      "componentSchemaDigest": "sha256:2b8f4b3868184a606b9be21ec9ee01f05e512c52e55a5afcd5e3d6e01436e11a",
+      "id": "map/block/accordion-item",
+      "kind": "one-to-one",
+      "recipe": {
+        "block": "acf/accordion-item",
+        "fields": [
+          {
+            "from": {
+              "property": "header"
+            },
+            "to": {
+              "field": "header"
+            },
+            "transform": {
+              "args": {
+                "maxLength": 200
+              },
+              "name": "text"
+            }
+          },
+          {
+            "from": {
+              "property": "open"
+            },
+            "to": {
+              "field": "active"
+            },
+            "transform": {
+              "name": "boolean"
+            }
+          },
+          {
+            "from": {
+              "property": "headingLevel"
+            },
+            "to": {
+              "field": "header_element"
+            },
+            "transform": {
+              "args": {
+                "map": {
+                  "div": "div",
+                  "h2": "h2",
+                  "h3": "h3",
+                  "h4": "h4"
+                }
+              },
+              "name": "enum"
+            }
+          }
+        ],
+        "slot": "item"
+      },
+      "revision": 1
+    },
+    {
+      "component": "timberland/block/button",
+      "componentSchemaDigest": "sha256:4c234d8a705a4af9aed9d4a46039f73763c06334a1c3f5fa65df401c73e67535",
+      "exclusions": [
+        "dropdown"
+      ],
+      "id": "map/block/button",
+      "kind": "one-to-many",
+      "previewOnly": [
+        "state"
+      ],
+      "recipe": {
+        "block": "acf/button",
+        "children": [
+          {
+            "block": "acf/button-text",
+            "fields": [
+              {
+                "from": {
+                  "property": "label"
+                },
+                "to": {
+                  "field": "button_text"
+                },
+                "transform": {
+                  "args": {
+                    "maxLength": 120
+                  },
+                  "name": "text"
+                }
+              }
+            ],
+            "slot": "label"
+          }
+        ],
+        "fields": [
+          {
+            "from": {
+              "literal": "a"
+            },
+            "to": {
+              "field": "element"
+            },
+            "transform": {
+              "name": "identity"
+            }
+          },
+          {
+            "from": {
+              "property": "destination"
+            },
+            "to": {
+              "field": "link",
+              "subkey": "url"
+            },
+            "transform": {
+              "args": {
+                "schemes": [
+                  "http",
+                  "https",
+                  "mailto",
+                  "tel"
+                ]
+              },
+              "name": "url"
+            }
+          },
+          {
+            "from": {
+              "property": "newTab"
+            },
+            "to": {
+              "field": "link",
+              "subkey": "target"
+            },
+            "transform": {
+              "args": {
+                "map": {
+                  "false": "",
+                  "true": "_blank"
+                }
+              },
+              "name": "enum"
+            }
+          },
+          {
+            "from": {
+              "property": "style"
+            },
+            "to": {
+              "field": "style"
+            },
+            "transform": {
+              "args": {
+                "map": {
+                  "default": "default",
+                  "link": "link",
+                  "primary": "primary",
+                  "quaternary": "quaternary",
+                  "secondary": "secondary",
+                  "tertiary": "tertiary"
+                }
+              },
+              "name": "enum"
+            }
+          },
+          {
+            "from": {
+              "property": "size"
+            },
+            "to": {
+              "field": "size"
+            },
+            "transform": {
+              "args": {
+                "map": {
+                  "lg": "lg",
+                  "sm": "sm"
+                }
+              },
+              "name": "enum"
+            }
+          },
+          {
+            "from": {
+              "property": "disabled"
+            },
+            "to": {
+              "field": "disabled"
+            },
+            "transform": {
+              "name": "boolean"
+            }
+          }
+        ],
+        "slot": "button"
+      },
+      "revision": 1
+    },
+    {
+      "component": "timberland/block/button-text",
+      "componentSchemaDigest": "sha256:e0c54a2eeda806ad078c673dec7cca207fea06009adb5d42b10bbe5c5fb16f1d",
+      "id": "map/block/button-text",
+      "kind": "one-to-one",
+      "recipe": {
+        "block": "acf/button-text",
+        "fields": [
+          {
+            "from": {
+              "property": "text"
+            },
+            "to": {
+              "field": "button_text"
+            },
+            "transform": {
+              "args": {
+                "maxLength": 120
+              },
+              "name": "text"
+            }
+          }
+        ],
+        "slot": "button-text"
+      },
+      "revision": 1
+    }
+  ],
+  "provenance": {
+    "evidence": "mixed",
+    "generator": {
+      "name": "timberland-component-registry",
+      "version": "1.0.0"
+    },
+    "note": "Reviewed mappings for runtime-verified components only; draft mappings are listed in diagnostics.",
+    "provisional": true,
+    "synthetic": false
+  },
+  "vocabularyVersion": "1.0.0"
+}

@@ -8,7 +8,7 @@
 //   * other numbers use the shortest round-trip digits rendered without an exponent, magnitude 1e-9 <= |n| < 1e15;
 //   * undefined is not a value: a missing property is absent from the output, which is NOT the same as null, false, 0 or "".
 
-import { createHash } from 'node:crypto';
+import { sha256Hex } from './sha256.mjs';
 import { MAX_SAFE } from './strict-json.mjs';
 
 export class CanonicalError extends Error {}
@@ -58,5 +58,6 @@ export function canonicalize(v) {
   }
 }
 
-export const digestOf = v => 'sha256:' + createHash('sha256').update(canonicalize(v), 'utf8').digest('hex');
-export const digestOfText = t => 'sha256:' + createHash('sha256').update(t, 'utf8').digest('hex');
+export const digestOf = v => 'sha256:' + sha256Hex(canonicalize(v));
+export const digestOfText = t => 'sha256:' + sha256Hex(t);
+export const digestOfBytes = b => 'sha256:' + sha256Hex(b);

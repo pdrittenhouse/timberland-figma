@@ -1,0 +1,1735 @@
+{
+  "components": {
+    "timberland/block/accordion": {
+      "acfGroup": {
+        "key": "group_6339e5d8bd527"
+      },
+      "blockName": "acf/accordion",
+      "compatibility": {
+        "label": "framework baseline (Starter without Extended, Extended installed but not selected: identical) + Extended selected",
+        "status": "approved"
+      },
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "mappingDigest": "sha256:1091dc425afb0aa3d585a7373c66909cda5a529f4a48a1e9deccadaffa08eddd",
+      "optionalChildren": [],
+      "parentRestriction": [],
+      "readinessBlockers": [],
+      "requiredChildren": [
+        "timberland/block/accordion-item"
+      ],
+      "reviewed": true,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:01a11c0fb891d5b98762dd8347b7290b067814f59ff3b50a3a78d58900620e7b",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "accordion",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ],
+      "tokenDependencies": [],
+      "unsupportedCapabilities": [
+        "accordion_layout (clone of the layout group; single value 'default')",
+        "id and margin clones"
+      ]
+    },
+    "timberland/block/accordion-item": {
+      "acfGroup": {
+        "key": "group_633a626c4f49b"
+      },
+      "blockName": "acf/accordion-item",
+      "compatibility": {
+        "label": "framework baseline (Starter without Extended, Extended installed but not selected: identical) + Extended selected",
+        "status": "approved"
+      },
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "mappingDigest": "sha256:1186ab1df97c82445b81b602525cb85d2ff3aa541043a3ae735488e9eb7b05fc",
+      "optionalChildren": [],
+      "parentRestriction": [
+        "acf/accordion"
+      ],
+      "readinessBlockers": [],
+      "requiredChildren": [],
+      "reviewed": true,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:2b8f4b3868184a606b9be21ec9ee01f05e512c52e55a5afcd5e3d6e01436e11a",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "accordion-item",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ],
+      "tokenDependencies": [],
+      "unsupportedCapabilities": [
+        "the cloned accordion-button style fields (about 17 button style fields)",
+        "header_element values h1, h5, h6, p, span",
+        "body content of core blocks: not flattened into properties"
+      ]
+    },
+    "timberland/block/alert": {
+      "acfGroup": {
+        "key": "group_696ef00d39157"
+      },
+      "blockName": "acf/alert",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:5d9a9b83f8b9f1638a98e6fdb8a2e0d07b98e4dabc716148b5a0ff7c3a8c7b6e",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "alert",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/branding": {
+      "acfGroup": {
+        "key": "group_648a0de8d7998"
+      },
+      "blockName": "acf/branding",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:0100b33da837c0212fa8802744497ddc1fadb6fb29eacc283bb9807302e6056d",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "branding",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/breadcrumb": {
+      "acfGroup": {
+        "key": "group_648108f097945"
+      },
+      "blockName": "acf/breadcrumb",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": true,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:deb179c2e8e10cec035ba2bbcfb3b3d931fa79a344f23e2e1c5d7052a8858fcf",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "breadcrumb",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/button": {
+      "acfGroup": {
+        "key": "group_6351b75f0ddc5"
+      },
+      "blockName": "acf/button",
+      "compatibility": {
+        "label": "framework baseline (Starter without Extended, Extended installed but not selected: identical)",
+        "status": "approved"
+      },
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "mappingDigest": "sha256:a2a7a846fa3393ed364d3e17f6ae920c5799be3367f81145f8c00036183b82f6",
+      "optionalChildren": [],
+      "parentRestriction": [],
+      "readinessBlockers": [],
+      "requiredChildren": [
+        "timberland/block/button-text"
+      ],
+      "reviewed": true,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:4c234d8a705a4af9aed9d4a46039f73763c06334a1c3f5fa65df401c73e67535",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "button",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ],
+      "tokenClosure": [
+        "button.bg",
+        "button.bg-hover"
+      ],
+      "tokenClosureDigest": "sha256:d3c75d57e203b58886d42bb8cacf454dc8e9bf6923303c24eba2b51a51c57270",
+      "tokenDependencies": [
+        {
+          "evidence": "style 'default' renders .btn-default, whose @include button() defaults $bgcolor to $btnBackgroundColor = var(--button-bg); button.bg is the exported value of that variable (sourcePath buttonVariables.bg)",
+          "role": "background of the default style",
+          "scope": "style=default",
+          "token": "button.bg",
+          "type": "color"
+        },
+        {
+          "evidence": "same mixin: $hover-bg-color defaults to $btnBackgroundHoverColor = var(--button-bg-hover)",
+          "role": "hover background of the default style",
+          "scope": "style=default",
+          "token": "button.bg-hover",
+          "type": "color"
+        }
+      ],
+      "tokenDependencyDigest": "sha256:d3c75d57e203b58886d42bb8cacf454dc8e9bf6923303c24eba2b51a51c57270",
+      "unsupportedCapabilities": [
+        "icons (show_left_icon, show_right_icon and their cloned icon fields)",
+        "hide_label, aria_label, close: accessibility and toggler options outside the pilot",
+        "display_*, alignment, margin, padding, border and custom-color clones: per-instance layout overrides",
+        "style values quinary..denary, white, black, light, dark, success, danger, warning, info, custom: no token dependency has been reviewed for them",
+        "query-string and link-parameter handling added by the Extended override of the template",
+        "element (a|button): fixed to a for the pilot; the button element needs a different destination model",
+        "link title member: it only feeds aria-label; the accessible name is the visible label unless aria_label is set (not exposed)"
+      ]
+    },
+    "timberland/block/button-group": {
+      "acfGroup": {
+        "key": "group_63365b18b35ee"
+      },
+      "blockName": "acf/button-group",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:4534b696cd4839ad2f4ec9c3900a3d77bdfacd2085af16c5821d7dcaa8984eeb",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "button-group",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/button-text": {
+      "acfGroup": {
+        "key": "group_63532ac1875e8"
+      },
+      "blockName": "acf/button-text",
+      "compatibility": {
+        "label": "framework baseline (Starter without Extended, Extended installed but not selected: identical) + Extended selected",
+        "status": "approved"
+      },
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "mappingDigest": "sha256:257bd2ae4acdd13517070e212d1e47a2b2c280c3bb54324279440f35f3d66921",
+      "optionalChildren": [],
+      "parentRestriction": [
+        "acf/button"
+      ],
+      "readinessBlockers": [],
+      "requiredChildren": [],
+      "reviewed": true,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:e0c54a2eeda806ad078c673dec7cca207fea06009adb5d42b10bbe5c5fb16f1d",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "button-text",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ],
+      "tokenDependencies": [],
+      "unsupportedCapabilities": [
+        "typography and background supports (block supports, not fields)"
+      ]
+    },
+    "timberland/block/card": {
+      "acfGroup": {
+        "key": "group_620837106a333"
+      },
+      "blockName": "acf/card",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:aa7de4fa7c346100816b0eec8836b1035abb59d773623f949c3a7a7180e91a57",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "card",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/card-grid": {
+      "acfGroup": {
+        "key": "group_6394b0454b131"
+      },
+      "blockName": "acf/card-grid",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:04debaea6a8f580cc547be98cfe4beb6db1abb794c79c5046450fdf0ad541ecc",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "card-grid",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/column": {
+      "acfGroup": {
+        "key": "group_623945d4162c9"
+      },
+      "blockName": "acf/column",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [
+        "acf/row"
+      ],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:309d557d4f873f390a3b35ce8ff63c95183d0c132ad148530d5b67837fc35f3c",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "column",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/copyright": {
+      "acfGroup": {
+        "key": "group_65f8c51c39b76"
+      },
+      "blockName": "acf/copyright",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:ea75dc32085894dc9b7c62555df62f795a6b3aed2756d982ef34ddfa334f16ef",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "copyright",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/group": {
+      "acfGroup": {
+        "key": "group_6362fce6629ac"
+      },
+      "blockName": "acf/group",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [
+        "acf/button-group"
+      ],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:a446804eb4a63bf156ff83d2dc3978a6af7f9501a13eea6593afe733b2734287",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "group",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/hero-unit": {
+      "acfGroup": {
+        "key": "group_63aa2488ba5a0"
+      },
+      "blockName": "acf/hero-unit",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:fb6d389a24f394d7e31061b2ed8ea80be2e39912a5548bccdfbd1062d03262a9",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "hero-unit",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/icons": {
+      "acfGroup": {
+        "key": "group_624b82695758f"
+      },
+      "blockName": "acf/icons",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:97f366a1be7aea252ba45fda37160241e2f5c41d76606b7b14f16f0d17013a82",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "icons",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/image": {
+      "acfGroup": {
+        "key": "group_67524a8c3e7d2"
+      },
+      "blockName": "acf/image",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:6c6d972891258312cfec188f57326231c4d7ab17b53f1334e31b36e3846d249c",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "image",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/jumbotron": {
+      "acfGroup": {
+        "key": "group_639034a0434de"
+      },
+      "blockName": "acf/jumbotron",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:febb077ab294d0e2928945ac9dfc4556f26cf20161bf60268541a1071b3dccce",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "jumbotron",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/link-group": {
+      "acfGroup": {
+        "key": "group_63ba4ca551ac0"
+      },
+      "blockName": "acf/link-group",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:fcec45167183f71a9b00fd7fd5642e4d34e556b46ff13eafdf0afc5414029945",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "link-group",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/menu": {
+      "acfGroup": {
+        "key": "group_64813b0ddb31f"
+      },
+      "blockName": "acf/menu",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": true,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:f78522ce1323cb7ed2876e471abaa85742a8fd83defd46d0b6e31bdae0bc759e",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "menu",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/modal": {
+      "acfGroup": {
+        "key": "group_62255e11c31c9"
+      },
+      "blockName": "acf/modal",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:abfe78de9bfba4e367191e760c9c6d8826cc0b66dd2489e4249b1b00ec9d9b0f",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "modal",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/offcanvas": {
+      "acfGroup": {
+        "key": "group_65ff80c1db6ba"
+      },
+      "blockName": "acf/offcanvas",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:26e2892120698a17e934e46d6de1bf7088abd2e8a18ad128be588a2deb57ee78",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "offcanvas",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/pattern": {
+      "acfGroup": {
+        "key": "group_63af2706c20dc"
+      },
+      "blockName": "acf/pattern",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": true,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:2a6c71310ad81c94319db22b06e76ea80bf521d38f6e412ebc920d7a06d97237",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "pattern",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/post-meta": {
+      "acfGroup": {
+        "key": "group_64b86c9b5d4b6"
+      },
+      "blockName": "acf/post-meta",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": true,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:c727e96b9a655e78cd6f83cdb2047e77cf59f3b413e5924fc42c1622b4e2f18f",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "post-meta",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/posts-loop": {
+      "acfGroup": {
+        "key": "group_633d6d5baf705"
+      },
+      "blockName": "acf/posts-loop",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": true,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:ef29ec7d1b1649545cf49cccd4b78f23cdbb2a2dc5e0ffd4ce4b8707c9bc4f7f",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "posts-loop",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/quote": {
+      "acfGroup": {
+        "key": "group_621d7accba8a2"
+      },
+      "blockName": "acf/quote",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:1d1abd0d70f638017e8990f13064ec61c4e3ca2e257973bfdd675a775d3a9f63",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "quote",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/row": {
+      "acfGroup": {
+        "key": "group_6237a0918a61b"
+      },
+      "blockName": "acf/row",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:c818050d721980929a97a728b35e89065fbcb491930552f7863302aceef36fd8",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "row",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/search-bar": {
+      "acfGroup": {
+        "key": "group_64a6275f6bc3b"
+      },
+      "blockName": "acf/search-bar",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": true,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:b4366c23f487c7106d4c73826f46be45e5c0f3a72b964ec025f29fec2f24fddc",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "search-bar",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/section": {
+      "acfGroup": {
+        "key": "group_634761876d790"
+      },
+      "blockName": "acf/section",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:2d2620c7de5c1ec5bc7ac2e7968a07e4e26541fc82078b55d3c1091dca1fd6e2",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "section",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/sidebar": {
+      "acfGroup": {
+        "key": "group_64a5e050eb696"
+      },
+      "blockName": "acf/sidebar",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": true,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:e34d010b9f116c2aa795290d6ce90ddaf2990bc38f8c9d7599961ecc1df8046a",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "sidebar",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/slide": {
+      "acfGroup": {
+        "key": "group_64096f7b92064"
+      },
+      "blockName": "acf/slide",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [
+        "acf/slider"
+      ],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:200a8f211873c4e64ee5d30587d2380c6557eab7f9279d8ffe2958b60fc3f111",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "slide",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/slider": {
+      "acfGroup": {
+        "key": "group_640971167a63b"
+      },
+      "blockName": "acf/slider",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:658313e70c1fa38c9a5825edf1bacc08a0547d22fe0ee4ed4dbca1b6e47336bc",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "slider",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/social-share": {
+      "acfGroup": {
+        "key": "group_654c59cae0b36"
+      },
+      "blockName": "acf/social-share",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:dd7010dd02ef599ac2ff1d6546f5542c3f53b963253285c35c3b6dda99c27b0b",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "social-share",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/tab": {
+      "acfGroup": {
+        "key": "group_6473c038d76c0"
+      },
+      "blockName": "acf/tab",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [
+        "acf/tabs"
+      ],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:3470ae6131f548b32e2b0a92224303ef4198be83b547bdedd64f2f01ade41250",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "tab",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/table": {
+      "acfGroup": {
+        "key": "group_67409f8a12b45"
+      },
+      "blockName": "acf/table",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:e3a2bece45a9033494650a8802a8af1073b54602eb834ff7f6675f571fb4eeb8",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "table",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/table-body": {
+      "acfGroup": {
+        "key": "group_67409f8a12b89"
+      },
+      "blockName": "acf/table-body",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [
+        "acf/table"
+      ],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:be4647e559166565b8221d0dde75d0fe913d22176707188747e09490805652f5",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "table-body",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/table-cell": {
+      "acfGroup": {
+        "key": "group_67409f8a12b82"
+      },
+      "blockName": "acf/table-cell",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [
+        "acf/table-row"
+      ],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:dc1888d1f4e52e1459485248d21f5812fb46bd22e24fb04899bfa0d7b09b3a49",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "table-cell",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/table-foot": {
+      "acfGroup": {
+        "key": "group_67409f8a12b7f"
+      },
+      "blockName": "acf/table-foot",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [
+        "acf/table"
+      ],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:cc4ca37fd66cabd21e03a411ebcd7adddbd0376f93dfd1fc99adbd9266395a66",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "table-foot",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/table-head": {
+      "acfGroup": {
+        "key": "group_67409f8a12b7e"
+      },
+      "blockName": "acf/table-head",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [
+        "acf/table"
+      ],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:5800ad2021998d2d4d2533b41b834e18737704f5fdf3a872d8bf582e0bcb0fd1",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "table-head",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/table-row": {
+      "acfGroup": {
+        "key": "group_67409f8a12b80"
+      },
+      "blockName": "acf/table-row",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [
+        "acf/table-head",
+        "acf/table-body",
+        "acf/table-foot"
+      ],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:4e2218650f336b3a3461ccb1e6341b91178c66b4d9713b9b546c3a090b3ced64",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "table-row",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/tabs": {
+      "acfGroup": {
+        "key": "group_64729c3ea234e"
+      },
+      "blockName": "acf/tabs",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:5bb7806bbc841dc4b15d70204a20ff9747b27b81b4dd8bef12026713ddf90607",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "tabs",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    },
+    "timberland/block/video": {
+      "acfGroup": {
+        "key": "group_63922eefdf834"
+      },
+      "blockName": "acf/video",
+      "definer": "framework",
+      "directoryTier": "framework",
+      "dynamic": false,
+      "effectiveTier": "framework",
+      "foreignParents": [],
+      "insertable": true,
+      "parentRestriction": [],
+      "reviewed": false,
+      "runtimeEvidence": {
+        "environment": {
+          "acf": "synthetic",
+          "isolation": "synthetic",
+          "php": "synthetic",
+          "wordpress": "synthetic"
+        },
+        "id": "rt-9d3a3f741481",
+        "insertable": true,
+        "topLevelFieldCount": null
+      },
+      "schemaPrefixDigests": [
+        {
+          "schemaDigest": "sha256:6a4bc1d2bff1ea4c67eb07d3d4824a30c748d6b4afba0b0d41bd246d0e59f12a",
+          "through": "framework"
+        }
+      ],
+      "schemaTier": "framework",
+      "slug": "video",
+      "tiersInChain": [
+        {
+          "definesBlock": true,
+          "tier": "framework"
+        }
+      ]
+    }
+  },
+  "counts": {
+    "components": 41,
+    "designOnly": 0,
+    "draftMappings": 0,
+    "mappings": 4,
+    "needsMapping": 37,
+    "ready": 4
+  },
+  "digests": {
+    "inventory": "sha256:74341e9f32e271bbd8fc5734093e2594251cf7a01eee26e33f3f7bd27dc5916f",
+    "mappingSet": "sha256:cf571af7797f6ee9d04ba7cb5b3f947020ac9ea5d58f49fb6038632b3fa8b8a0",
+    "schemaSources": "sha256:52d31ed43ce46110e452b89c2ddf63e6ebaf8a5d34c549519518a4890996f532"
+  },
+  "draftMappings": [],
+  "findings": [],
+  "format": "timberland-component-diagnostics/1",
+  "overrides": [],
+  "tiers": [
+    {
+      "id": "framework",
+      "revision": "rev-framework",
+      "revisionIsDeclaration": true,
+      "role": "framework"
+    }
+  ],
+  "unselectedTiers": []
+}

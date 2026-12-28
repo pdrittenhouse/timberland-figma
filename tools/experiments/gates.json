@@ -1,0 +1,121 @@
+{
+  "format": "timberland-experiment-gates/1",
+  "note": "Preparation for DS-04b.2. NOTHING here has been run: every gate is 'not-run' until an evidence record (tools/experiments/record.mjs) holds measured values. No gate may be classified passed from reasoning, documentation or a fixture.",
+  "files": {
+    "core": "Timberland - Core Sandbox",
+    "consumer": "Timberland - Consumer Sandbox",
+    "rule": "Both files are new, blank and entirely synthetic. They hold no customer content, no brand values and no real library. Create them from the Figma Desktop app; the plugin never creates files."
+  },
+  "gates": [
+    { "id": "E1", "order": 1, "legacyId": "G9", "title": "Structured variable interchange",
+      "question": "Can a DS-03 token document be represented as Figma variable collections, modes, typed variables and aliases, and read back identically?",
+      "files": ["core"], "needsLibraryPublish": false, "pluginCapabilityNeeded": "DS-04b.2 write probe (not built; this phase is read-only)",
+      "ownerSteps": [
+        { "text": "Create the blank file 'Timberland - Core Sandbox' in Figma Desktop (File > New design file).", "desktop": true },
+        { "text": "In Local variables, create a collection and try to add a 2nd, 3rd and 4th mode. Note the number of the first mode that is refused and the exact message.", "desktop": true },
+        { "text": "Create one variable of each type available (color, number/float, string, boolean) and note which DS-03 types (dimension, duration, fontFamily, fontWeight) have no native variable type.", "desktop": true },
+        { "text": "Create an alias from one variable to another in the same collection, and one across two collections. Note whether each is allowed.", "desktop": true }
+      ],
+      "measurements": ["maxModesObserved", "modeLimitMessage", "variableTypesAvailable", "ds03TypesWithoutNativeType", "aliasSameCollection", "aliasAcrossCollections", "aliasChainDepthAccepted"],
+      "acceptance": "Every supported DS-03 type has a recorded target or a recorded 'no target'; alias behaviour and the mode limit are recorded as observed numbers and messages.",
+      "ifItFails": "A type without a target is reported unsupported by the plugin; cross-collection aliases unavailable means flat collections; a low mode limit selects the per-project theme library fallback.",
+      "blocks": ["variable writing", "library release", "automatic sync"] },
+    { "id": "E2", "order": 2, "legacyId": "G1", "title": "Genuine before-and-after instance rename",
+      "question": "Does an instance keep its node id, component key and any identity marker when the owner renames the instance in the consumer?",
+      "files": ["core", "consumer"], "needsLibraryPublish": true, "pluginCapabilityNeeded": "read-only inspection (DS-04b.1 reads names only; marker writing is DS-04b.2)",
+      "ownerSteps": [
+        { "text": "In the Core Sandbox draw a simple component 'Probe/Box', publish the library (Assets > Library > Publish), and enable it in the Consumer Sandbox.", "desktop": true },
+        { "text": "In the Consumer Sandbox place three instances. Record the layer names.", "desktop": true },
+        { "text": "Run the inspection export (DS-04b.2) BEFORE renaming.", "desktop": true },
+        { "text": "Rename the second instance in the layers panel to 'Renamed by owner'.", "desktop": true },
+        { "text": "Run the inspection export again (AFTER). Both readings are needed; a single reading is not a rename test.", "desktop": true }
+      ],
+      "measurements": ["nodeIdBefore", "nodeIdAfter", "componentKeyBefore", "componentKeyAfter", "markerBefore", "markerAfter", "nameBefore", "nameAfter"],
+      "acceptance": "Node id, component key and marker identical before and after for the renamed instance; unchanged for the other two.",
+      "ifItFails": "Instance identity cannot rely on markers or keys: fall back to node id plus structural anchors.", "blocks": ["automatic sync"] },
+    { "id": "E3", "order": 3, "legacyId": "G7", "title": "Duplicate frame behaviour",
+      "question": "When a frame holding instances is duplicated, copied to another page or pasted into another file, what happens to plugin data and identity markers?",
+      "files": ["consumer"], "needsLibraryPublish": false, "pluginCapabilityNeeded": "marker write and read (DS-04b.2)",
+      "ownerSteps": [
+        { "text": "Duplicate the frame in place (Cmd+D).", "desktop": true }, { "text": "Copy the frame and paste it on another page.", "desktop": true },
+        { "text": "Paste the frame into a second blank file.", "desktop": true }, { "text": "Run the inspection export after each step.", "desktop": true }
+      ],
+      "measurements": ["markerCopiedInPlace", "markerCopiedAcrossPages", "markerCopiedAcrossFiles", "collisionDetectable"],
+      "acceptance": "Whether markers copy is recorded for each case, and duplicates are detectable from the readings alone.",
+      "ifItFails": "If collisions are undetectable across files, occurrence identity is file-scoped only.", "blocks": ["automatic sync"] },
+    { "id": "E4", "order": 4, "legacyId": "G8", "title": "Detachment versus inaccessible identity",
+      "question": "Can a detached instance be told apart from an instance whose main component is inaccessible?",
+      "files": ["consumer"], "needsLibraryPublish": false, "pluginCapabilityNeeded": "read-only inspection of main component access",
+      "ownerSteps": [
+        { "text": "Detach one instance (right-click > Detach instance).", "desktop": true }, { "text": "Run the inspection export.", "desktop": true },
+        { "text": "Disable the library in the Consumer Sandbox (Assets > Libraries), then run the inspection export again.", "desktop": true }, { "text": "Re-enable the library.", "desktop": true }
+      ],
+      "measurements": ["detachedNodeType", "detachedHasMainComponent", "inaccessibleNodeType", "inaccessibleMainComponentValue", "fourWayDistinctionReproducible"],
+      "acceptance": "Detached and inaccessible give distinct readings; inaccessible is never reported as detached.",
+      "ifItFails": "Both are 'review required' and synchronisation never proceeds.", "blocks": ["automatic sync"] },
+    { "id": "E5", "order": 5, "legacyId": "G3", "title": "Library republish",
+      "question": "Does republishing an unchanged library, or one with a changed variable value, change component keys, markers or overrides in the consumer?",
+      "files": ["core", "consumer"], "needsLibraryPublish": true, "pluginCapabilityNeeded": "read-only inspection",
+      "ownerSteps": [
+        { "text": "Give one consumer instance a text override.", "desktop": true }, { "text": "Inspect (BEFORE). Publish the library with no change; accept the update in the consumer; inspect (AFTER 1).", "desktop": true },
+        { "text": "Change one bound variable value in the library, publish, accept; inspect (AFTER 2).", "desktop": true }
+      ],
+      "measurements": ["keysStableAfterNoChangePublish", "overridesStableAfterNoChangePublish", "keysStableAfterValueChange", "instanceFollowsVariableValue"],
+      "acceptance": "Keys, markers and overrides are equal before and after; the instance appearance follows the changed value.",
+      "ifItFails": "Releases need migration notes and a re-sync step.", "blocks": ["library release", "automatic sync"] },
+    { "id": "E6", "order": 6, "legacyId": "G2", "title": "Main component rename and republish",
+      "question": "After the main component is renamed in the library and republished, do instances keep their component key and data?",
+      "files": ["core", "consumer"], "needsLibraryPublish": true, "pluginCapabilityNeeded": "read-only inspection",
+      "ownerSteps": [
+        { "text": "Inspect (BEFORE).", "desktop": true }, { "text": "In the Core Sandbox rename 'Probe/Box' to 'Probe/Box Renamed'; publish; accept the update in the consumer.", "desktop": true }, { "text": "Inspect (AFTER).", "desktop": true }
+      ],
+      "measurements": ["componentKeyBefore", "componentKeyAfter", "instanceStillResolves", "markerIntact", "instanceNameChanged"],
+      "acceptance": "Same component key before and after; the instance still resolves; the marker is intact.",
+      "ifItFails": "Component keys cannot be the long-lived identity: the library map must keep a logical-id-to-key history and releases must not rename components.", "blocks": ["library release", "automatic sync"] },
+    { "id": "E7", "order": 7, "legacyId": "G5", "title": "Variant changes",
+      "question": "How do instances behave when variants are added or removed, variant values are renamed, or a variant property is renamed?",
+      "files": ["core", "consumer"], "needsLibraryPublish": true, "pluginCapabilityNeeded": "read-only inspection of component properties",
+      "ownerSteps": [
+        { "text": "Make 'Probe/Box' a component set with properties Size {standard, sm, lg} and State {default, hover}. Publish; set the consumer instances to different values; inspect (BEFORE).", "desktop": true },
+        { "text": "(a) add a variant value; publish; inspect. (b) rename value 'sm' to 'small'; publish; inspect. (c) rename property Size to Scale; publish; inspect. (d) remove State 'hover'; publish; inspect.", "desktop": true }
+      ],
+      "measurements": ["addValueSafe", "renamedValueResultingInstanceValue", "renamedPropertyOverrideKept", "removedValueResultingInstanceValue", "componentSetKeyStable", "variantKeysStable"],
+      "acceptance": "Each of the four changes is classified as preserved, reset, stale or lost, with the reading that shows it.",
+      "ifItFails": "Variant and property names become frozen API after a release.", "blocks": ["Button release", "library release", "automatic sync"] },
+    { "id": "E8", "order": 8, "legacyId": "G4", "title": "Component restructure",
+      "question": "What happens to instance overrides when layers inside the main component are re-ordered, wrapped or removed?",
+      "files": ["core", "consumer"], "needsLibraryPublish": true, "pluginCapabilityNeeded": "read-only inspection of overrides",
+      "ownerSteps": [
+        { "text": "Give the component a text layer and an icon layer; override the text in a consumer instance; inspect (BEFORE).", "desktop": true },
+        { "text": "(a) reorder the layers; (b) wrap the text layer in a new auto-layout frame; (c) delete the icon layer. Publish and accept after each step; inspect after each.", "desktop": true }
+      ],
+      "measurements": ["overrideAfterReorder", "overrideAfterWrap", "overrideAfterDelete", "lossDetectableFromReadings"],
+      "acceptance": "Each step is classified preserved, remapped or lost, and every loss is detectable (no silent loss).",
+      "ifItFails": "Restructuring after a release is forbidden without a major version.", "blocks": ["library release", "automatic sync"] },
+    { "id": "E9", "order": 9, "legacyId": "G6", "title": "Nested override attribution",
+      "question": "Can an override be attributed to the right layer of the right instance when instances are nested in other instances?",
+      "files": ["core", "consumer"], "needsLibraryPublish": true, "pluginCapabilityNeeded": "read-only inspection; needs E7 and E8 files",
+      "ownerSteps": [
+        { "text": "Build a container component holding two instances of 'Probe/Box'. In the consumer, override the label of the second and swap the icon of the first.", "desktop": true }, { "text": "Run the inspection export.", "desktop": true }
+      ],
+      "measurements": ["attributionPathsUnique", "twoBoxesNeverConfused", "overridesListedAtBothLevels"],
+      "acceptance": "Every override maps to exactly one instance and layer path.",
+      "ifItFails": "Nested instances are marked 'needs review' and are not auto-synced.", "blocks": ["automatic sync"] },
+    { "id": "G-THEME", "order": 10, "legacyId": null, "title": "Consumer theme switching (architecture experiment)",
+      "question": "Does setting an explicit variable mode on a consumer frame change the bound visual values of a LIBRARY component instance inside it, without rebuilding the component?",
+      "files": ["core", "consumer"], "needsLibraryPublish": true, "pluginCapabilityNeeded": "none required for the first measurement: it can be done by hand",
+      "ownerSteps": [
+        { "text": "In the Core Sandbox create a collection 'Semantic' with two modes named exactly 'Synthetic Alder' and 'Synthetic Birch', and the variables in fixtures/experiments/synthetic-themes.json (values are invented; do not use any real brand colour).", "desktop": true },
+        { "text": "Build 'Probe/Themed Box': fill bound to semantic.surface, text colour bound to semantic.on-surface, corner radius bound to semantic.radius, text font family bound to semantic.font-body. Publish the library.", "desktop": true },
+        { "text": "In the Consumer Sandbox enable the library, place two frames each holding an instance. Set frame A's variable mode for 'Semantic' to 'Synthetic Alder' and frame B's to 'Synthetic Birch' (select the frame > Layer > Variable mode).", "desktop": true },
+        { "text": "Record whether the two instances look different (fill, text colour, radius, font). Then override a label text on instance A, switch frame A to 'Synthetic Birch' and record whether the override survives.", "desktop": true },
+        { "text": "Count how many modes the 'Semantic' collection accepts on your plan; try adding a third and a fourth.", "desktop": true },
+        { "text": "Make a second collection 'Primitives' and alias a Semantic variable to a Primitives variable. Switch modes again and record whether the alias follows the mode.", "desktop": true },
+        { "text": "Without touching the library, switch the consumer frame back and forth and record whether the library component ever needed republishing.", "desktop": true },
+        { "text": "FALLBACK check: create a second blank library file with one mode and the same variable names; publish; enable beside the first; record whether two libraries with the same variable names can be used in one consumer and how the variables are told apart.", "desktop": true }
+      ],
+      "measurements": ["frameModeChangesInstanceFill", "frameModeChangesInstanceTextColour", "frameModeChangesInstanceRadius", "frameModeChangesInstanceFontFamily", "fontAvailabilityNotes", "overrideSurvivesModeSwitch", "modeLimitObserved", "aliasFollowsMode", "libraryRepublishNeededForSwitch", "twoLibrariesSameNamesUsable", "libraryCollectionDependenciesNotes", "projectIsolationNotes"],
+      "acceptance": "Each measurement holds an observed value. Architecture decision: theme-as-mode is viable only if the first four are 'yes' with no republish; otherwise the per-project theme library fallback is selected.",
+      "ifItFails": "Per-project theme library (the fallback in DS04B-LIBRARY-ARCHITECTURE).", "blocks": ["library architecture choice", "library release"] }
+  ]
+}

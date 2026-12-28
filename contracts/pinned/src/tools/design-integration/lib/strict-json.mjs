@@ -11,6 +11,19 @@
 export const LIMITS = Object.freeze({ maxBytes: 4 * 1024 * 1024, maxDepth: 32 });
 export const MAX_SAFE = 9007199254740991;
 
+/** UTF-8 byte length of a JS string without Buffer or TextEncoder. Equal to Buffer.byteLength(text, 'utf8'), including lone surrogates (3 bytes, as U+FFFD). */
+export function utf8Length(text) {
+  let n = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    if (c < 0x80) n += 1;
+    else if (c < 0x800) n += 2;
+    else if (c >= 0xd800 && c <= 0xdbff && i + 1 < text.length && (text.charCodeAt(i + 1) & 0xfc00) === 0xdc00) { n += 4; i++; }
+    else n += 3;
+  }
+  return n;
+}
+
 const NUMBER = /^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/;
 const WS = new Set([0x20, 0x09, 0x0a, 0x0d]);
 
@@ -22,7 +35,7 @@ export function parseStrict(text, limits = {}) {
   const maxBytes = limits.maxBytes ?? LIMITS.maxBytes;
   const maxDepth = limits.maxDepth ?? LIMITS.maxDepth;
   if (typeof text !== 'string') return { ok: false, code: 'json.syntax', message: 'input is not text', offset: 0 };
-  if (Buffer.byteLength(text, 'utf8') > maxBytes) return { ok: false, code: 'json.too-large', message: `input exceeds ${maxBytes} bytes`, offset: 0 };
+  if (utf8Length(text) > maxBytes) return { ok: false, code: 'json.too-large', message: `input exceeds ${maxBytes} bytes`, offset: 0 };
   let i = 0;
   const fail = (code, message, at = i) => { throw new Fail(code, message, at); };
   const ws = () => { while (i < text.length && WS.has(text.charCodeAt(i))) i++; };

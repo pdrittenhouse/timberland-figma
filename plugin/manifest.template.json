@@ -1,0 +1,13 @@
+{
+  "name": "Timberland Design System (dev)",
+  "id": "__PLUGIN_ID__",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "reasoning": "Standalone offline tool: project exports are read from files the user chooses; no connection is made."
+  }
+}

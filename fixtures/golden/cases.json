@@ -1,0 +1,1655 @@
+{
+ "format": "timberland-portable-golden-corpus/1",
+ "synthetic": true,
+ "note": "Synthetic: framework-only configuration, synthetic runtime evidence and synthetic button token values. No customer content.",
+ "cases": [
+  {
+   "id": "valid-with-token-package",
+   "family": "baseline",
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": true,
+     "findings": [],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "valid-without-token-package",
+   "family": "baseline",
+   "tokens": "none",
+   "expectCodes": [
+    "token.document-required"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-required-child-not-ready",
+   "family": "R01",
+   "ops": [
+    {
+     "doc": "components",
+     "op": "set",
+     "path": [
+      "components",
+      {
+       "by": "id",
+       "is": "timberland/block/button-text"
+      },
+      "readiness"
+     ],
+     "value": "needs-mapping"
+    }
+   ],
+   "expectCodes": [
+    "structure.required-child-not-ready"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.counts-differ diagnostics.json",
+      "error package.counts-differ diagnostics.json",
+      "error package.diagnostics-digest-differs diagnostics.json",
+      "error package.mapping-set-differs-from-ready-set mappings.json",
+      "error structure.required-child-not-ready map/block/button",
+      "warning mapping.component-not-ready mappings.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r01-required-child-unmapped",
+   "family": "R01",
+   "ops": [
+    {
+     "doc": "mappings",
+     "op": "delete",
+     "path": [
+      "mappings",
+      {
+       "by": "component",
+       "is": "timberland/block/button-text"
+      }
+     ]
+    }
+   ],
+   "expectCodes": [
+    "structure.required-child-unmapped"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.counts-differ diagnostics.json",
+      "error package.diagnostics-digest-differs diagnostics.json",
+      "error package.mapping-set-differs-from-ready-set mappings.json",
+      "error structure.required-child-unmapped map/block/button"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r02-empty-sources",
+   "family": "R02",
+   "ops": [
+    {
+     "doc": "sources",
+     "op": "set",
+     "path": [],
+     "value": {}
+    }
+   ],
+   "expectCodes": [
+    "package.schema-source-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.schema-source-missing timberland/block/accordion",
+      "error package.schema-source-missing timberland/block/accordion-item",
+      "error package.schema-source-missing timberland/block/alert",
+      "error package.schema-source-missing timberland/block/branding",
+      "error package.schema-source-missing timberland/block/breadcrumb",
+      "error package.schema-source-missing timberland/block/button",
+      "error package.schema-source-missing timberland/block/button-group",
+      "error package.schema-source-missing timberland/block/button-text",
+      "error package.schema-source-missing timberland/block/card",
+      "error package.schema-source-missing timberland/block/card-grid",
+      "error package.schema-source-missing timberland/block/column",
+      "error package.schema-source-missing timberland/block/copyright",
+      "error package.schema-source-missing timberland/block/group",
+      "error package.schema-source-missing timberland/block/hero-unit",
+      "error package.schema-source-missing timberland/block/icons",
+      "error package.schema-source-missing timberland/block/image",
+      "error package.schema-source-missing timberland/block/jumbotron",
+      "error package.schema-source-missing timberland/block/link-group",
+      "error package.schema-source-missing timberland/block/menu",
+      "error package.schema-source-missing timberland/block/modal",
+      "error package.schema-source-missing timberland/block/offcanvas",
+      "error package.schema-source-missing timberland/block/pattern",
+      "error package.schema-source-missing timberland/block/post-meta",
+      "error package.schema-source-missing timberland/block/posts-loop",
+      "error package.schema-source-missing timberland/block/quote",
+      "error package.schema-source-missing timberland/block/row",
+      "error package.schema-source-missing timberland/block/search-bar",
+      "error package.schema-source-missing timberland/block/section",
+      "error package.schema-source-missing timberland/block/sidebar",
+      "error package.schema-source-missing timberland/block/slide",
+      "error package.schema-source-missing timberland/block/slider",
+      "error package.schema-source-missing timberland/block/social-share",
+      "error package.schema-source-missing timberland/block/tab",
+      "error package.schema-source-missing timberland/block/table",
+      "error package.schema-source-missing timberland/block/table-body",
+      "error package.schema-source-missing timberland/block/table-cell",
+      "error package.schema-source-missing timberland/block/table-foot",
+      "error package.schema-source-missing timberland/block/table-head",
+      "error package.schema-source-missing timberland/block/table-row",
+      "error package.schema-source-missing timberland/block/tabs",
+      "error package.schema-source-missing timberland/block/video"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r02-one-missing-source",
+   "family": "R02",
+   "ops": [
+    {
+     "macro": "delete-source",
+     "slug": "button"
+    }
+   ],
+   "expectCodes": [
+    "package.schema-source-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.schema-source-missing timberland/block/button"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r02-source-for-another-block",
+   "family": "R02",
+   "ops": [
+    {
+     "macro": "copy-source",
+     "from": "accordion",
+     "to": "button"
+    }
+   ],
+   "expectCodes": [
+    "package.schema-source-mismatch"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.schema-digest-mismatch timberland/block/button",
+      "error package.schema-source-mismatch timberland/block/button",
+      "error package.schema-source-mismatch timberland/block/button",
+      "error package.schema-source-mismatch timberland/block/button",
+      "error registry.stale-schema-digest components.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r02-swapped-refs",
+   "family": "R02",
+   "ops": [
+    {
+     "macro": "swap-schema-refs",
+     "a": "button",
+     "b": "accordion"
+    }
+   ],
+   "expectCodes": [
+    "package.schema-source-mismatch"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.schema-digest-mismatch timberland/block/accordion",
+      "error package.schema-digest-mismatch timberland/block/button",
+      "error package.schema-source-mismatch timberland/block/accordion",
+      "error package.schema-source-mismatch timberland/block/accordion",
+      "error package.schema-source-mismatch timberland/block/button",
+      "error package.schema-source-mismatch timberland/block/button",
+      "error registry.stale-schema-digest components.json",
+      "error registry.stale-schema-digest components.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r02-malformed-source",
+   "family": "R02",
+   "ops": [
+    {
+     "macro": "set-source",
+     "slug": "button",
+     "value": {
+      "block": 1
+     }
+    }
+   ],
+   "expectCodes": [
+    "package.schema-source-malformed"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.schema-source-malformed timberland/block/button",
+      "error registry.stale-schema-digest components.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r02-stale-digest",
+   "family": "R02",
+   "ops": [
+    {
+     "doc": "components",
+     "op": "set",
+     "path": [
+      "components",
+      {
+       "by": "id",
+       "is": "timberland/block/button"
+      },
+      "schemaDigest"
+     ],
+     "value": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   ],
+   "expectCodes": [
+    "package.schema-digest-mismatch"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error mapping.stale-schema-digest mappings.json",
+      "error package.diagnostics-digest-differs diagnostics.json",
+      "error package.schema-digest-mismatch timberland/block/button",
+      "error registry.stale-schema-digest components.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r02-source-altered",
+   "family": "R02",
+   "ops": [
+    {
+     "macro": "alter-source",
+     "slug": "button"
+    }
+   ],
+   "expectCodes": [
+    "package.schema-digest-mismatch"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.schema-digest-mismatch timberland/block/button",
+      "error package.schema-source-mismatch timberland/block/button",
+      "error registry.stale-schema-digest components.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r02-unreferenced-source",
+   "family": "R02",
+   "ops": [
+    {
+     "macro": "add-unreferenced-source"
+    }
+   ],
+   "expectCodes": [
+    "package.unreferenced-schema-source"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.unreferenced-schema-source timberland://schema/orphan"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r02-ready-set-differs-from-mappings",
+   "family": "R02",
+   "ops": [
+    {
+     "doc": "mappings",
+     "op": "delete",
+     "path": [
+      "mappings",
+      {
+       "by": "component",
+       "is": "timberland/block/accordion"
+      }
+     ]
+    }
+   ],
+   "expectCodes": [
+    "package.mapping-set-differs-from-ready-set"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.counts-differ diagnostics.json",
+      "error package.diagnostics-digest-differs diagnostics.json",
+      "error package.mapping-set-differs-from-ready-set mappings.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r02-counts-differ",
+   "family": "R02",
+   "ops": [
+    {
+     "doc": "diagnostics",
+     "op": "set",
+     "path": [
+      "counts",
+      "ready"
+     ],
+     "value": 99
+    }
+   ],
+   "expectCodes": [
+    "package.counts-differ"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.counts-differ diagnostics.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r02-inventory-set-differs",
+   "family": "R02",
+   "ops": [
+    {
+     "doc": "inventory",
+     "op": "pop",
+     "path": [
+      "blocks"
+     ]
+    }
+   ],
+   "expectCodes": [
+    "package.inventory-component-set-differs"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.inventory-component-set-differs inventory.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r03-referenced-token-value-changed",
+   "family": "R03",
+   "tokenOps": [
+    {
+     "doc": "tokens",
+     "op": "set",
+     "path": [
+      "tokens",
+      "button.bg",
+      "$value"
+     ],
+     "value": "#123456"
+    }
+   ],
+   "expectCodes": [
+    "token.dependency-stale"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.dependency-stale timberland/block/button",
+      "error token.dependency-stale timberland/block/button",
+      "warning token.document-identity-differs manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r03-second-referenced-token-changed",
+   "family": "R03",
+   "tokenOps": [
+    {
+     "doc": "tokens",
+     "op": "set",
+     "path": [
+      "tokens",
+      "button.bg-hover",
+      "$value"
+     ],
+     "value": "#123456"
+    }
+   ],
+   "expectCodes": [
+    "token.dependency-stale"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.dependency-stale timberland/block/button",
+      "error token.dependency-stale timberland/block/button",
+      "warning token.document-identity-differs manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r03-referenced-token-removed",
+   "family": "R03",
+   "tokenOps": [
+    {
+     "doc": "tokens",
+     "op": "delete",
+     "path": [
+      "tokens",
+      "button.bg"
+     ]
+    }
+   ],
+   "expectCodes": [
+    "token.dependency-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error ref.missing components.json",
+      "error token.dependency-missing timberland/block/button",
+      "warning token.document-identity-differs manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r03-unrelated-token-changed-is-a-warning",
+   "family": "R03",
+   "tokenOps": [
+    {
+     "doc": "tokens",
+     "op": "set",
+     "path": [
+      "tokens",
+      "bootstrap.body-bg",
+      "$value"
+     ],
+     "value": "#fefefe"
+    }
+   ],
+   "expectCodes": [
+    "token.document-identity-differs"
+   ],
+   "expectAccepted": true,
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": true,
+     "findings": [
+      "warning token.document-identity-differs manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r05-missing-dependency-diagnostics",
+   "family": "R05",
+   "ops": [
+    {
+     "doc": "diagnostics",
+     "op": "delete",
+     "path": [
+      "components",
+      "timberland/block/button",
+      "tokenDependencies"
+     ]
+    }
+   ],
+   "expectCodes": [
+    "token.dependency-evidence-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.dependency-evidence-missing timberland/block/button"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r05-empty-dependency-diagnostics",
+   "family": "R05",
+   "ops": [
+    {
+     "doc": "diagnostics",
+     "op": "set",
+     "path": [
+      "components",
+      "timberland/block/button",
+      "tokenDependencies"
+     ],
+     "value": []
+    }
+   ],
+   "expectCodes": [
+    "token.dependency-disagreement"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.dependency-disagreement timberland/block/button"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r05-missing-diagnostics-record",
+   "family": "R05",
+   "ops": [
+    {
+     "doc": "diagnostics",
+     "op": "delete",
+     "path": [
+      "components",
+      "timberland/block/button"
+     ]
+    }
+   ],
+   "expectCodes": [
+    "token.diagnostics-record-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.diagnostics-component-set-differs diagnostics.json",
+      "error token.dependency-digest-missing timberland/block/button",
+      "error token.dependency-digest-missing timberland/block/button",
+      "error token.diagnostics-record-missing timberland/block/button"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r05-missing-dependency-digest",
+   "family": "R05",
+   "ops": [
+    {
+     "doc": "diagnostics",
+     "op": "delete",
+     "path": [
+      "components",
+      "timberland/block/button",
+      "tokenDependencyDigest"
+     ]
+    }
+   ],
+   "expectCodes": [
+    "token.dependency-digest-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.dependency-digest-missing timberland/block/button"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r05-missing-closure-digest",
+   "family": "R05",
+   "ops": [
+    {
+     "doc": "diagnostics",
+     "op": "delete",
+     "path": [
+      "components",
+      "timberland/block/button",
+      "tokenClosureDigest"
+     ]
+    }
+   ],
+   "expectCodes": [
+    "token.dependency-digest-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.dependency-digest-missing timberland/block/button"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r05-dependency-removed-in-diagnostics-only",
+   "family": "R05",
+   "ops": [
+    {
+     "doc": "diagnostics",
+     "op": "slice",
+     "path": [
+      "components",
+      "timberland/block/button",
+      "tokenDependencies"
+     ],
+     "count": 1
+    }
+   ],
+   "expectCodes": [
+    "token.dependency-disagreement"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.dependency-disagreement timberland/block/button"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r05-dependency-removed-in-registry-only",
+   "family": "R05",
+   "ops": [
+    {
+     "doc": "components",
+     "op": "slice",
+     "path": [
+      "components",
+      {
+       "by": "id",
+       "is": "timberland/block/button"
+      },
+      "tokenDependencies"
+     ],
+     "count": 1
+    }
+   ],
+   "expectCodes": [
+    "token.dependency-disagreement"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.dependency-disagreement timberland/block/button",
+      "error token.dependency-stale timberland/block/button",
+      "error token.dependency-stale timberland/block/button"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r05-all-dependencies-removed-in-registry",
+   "family": "R05",
+   "ops": [
+    {
+     "doc": "components",
+     "op": "delete",
+     "path": [
+      "components",
+      {
+       "by": "id",
+       "is": "timberland/block/button"
+      },
+      "tokenDependencies"
+     ]
+    }
+   ],
+   "expectCodes": [
+    "token.dependency-disagreement"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.dependency-disagreement timberland/block/button"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r05-undeclared-extra-dependency",
+   "family": "R05",
+   "ops": [
+    {
+     "doc": "components",
+     "op": "append",
+     "path": [
+      "components",
+      {
+       "by": "id",
+       "is": "timberland/block/button"
+      },
+      "tokenDependencies"
+     ],
+     "value": "bootstrap.body-bg"
+    }
+   ],
+   "expectCodes": [
+    "token.dependency-disagreement"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.dependency-disagreement timberland/block/button",
+      "error token.dependency-stale timberland/block/button",
+      "error token.dependency-stale timberland/block/button"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r05-different-identifiers-between-artifacts",
+   "family": "R05",
+   "ops": [
+    {
+     "doc": "diagnostics",
+     "op": "set",
+     "path": [
+      "components",
+      "timberland/block/button",
+      "tokenDependencies",
+      0,
+      "token"
+     ],
+     "value": "bootstrap.body-bg"
+    }
+   ],
+   "expectCodes": [
+    "token.dependency-disagreement"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.dependency-disagreement timberland/block/button"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r05-dependency-diagnostics-removed-token-package-absent",
+   "family": "R05",
+   "tokens": "none",
+   "ops": [
+    {
+     "doc": "diagnostics",
+     "op": "delete",
+     "path": [
+      "components",
+      "timberland/block/button",
+      "tokenDependencies"
+     ]
+    }
+   ],
+   "expectCodes": [
+    "token.document-required"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.dependency-evidence-missing timberland/block/button",
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r05-diagnostics-removed-and-referenced-token-changed",
+   "family": "R05",
+   "ops": [
+    {
+     "doc": "diagnostics",
+     "op": "delete",
+     "path": [
+      "components",
+      "timberland/block/button",
+      "tokenDependencies"
+     ]
+    }
+   ],
+   "tokenOps": [
+    {
+     "doc": "tokens",
+     "op": "set",
+     "path": [
+      "tokens",
+      "button.bg",
+      "$value"
+     ],
+     "value": "#123456"
+    }
+   ],
+   "expectCodes": [
+    "token.dependency-stale"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.dependency-evidence-missing timberland/block/button",
+      "error token.dependency-stale timberland/block/button",
+      "error token.dependency-stale timberland/block/button",
+      "warning token.document-identity-differs manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r05-diagnostics-removed-hashes-not-recomputed",
+   "family": "R05",
+   "repack": false,
+   "ops": [
+    {
+     "doc": "diagnostics",
+     "op": "delete",
+     "path": [
+      "components",
+      "timberland/block/button",
+      "tokenDependencies"
+     ]
+    }
+   ],
+   "expectCodes": [
+    "package.member-modified"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.member-modified diagnostics.json",
+      "error token.dependency-evidence-missing timberland/block/button"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r04-invalid-registration-state",
+   "family": "R04",
+   "ops": [
+    {
+     "doc": "components",
+     "op": "set",
+     "path": [
+      "components",
+      {
+       "by": "id",
+       "is": "timberland/block/button"
+      },
+      "registration",
+      "state"
+     ],
+     "value": "unknown"
+    }
+   ],
+   "expectCodes": [
+    "schema.enum"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error context.invalid mappings.json",
+      "error schema.enum components.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "ds02-unsupported-components-contract-version",
+   "family": "DS-02",
+   "ops": [
+    {
+     "doc": "components",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": "9.0.0"
+    }
+   ],
+   "expectCodes": [
+    "contract.unsupported-version"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error context.invalid mappings.json",
+      "error contract.unsupported-version components.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "ds02-unsupported-tokens-contract-version",
+   "family": "DS-02",
+   "tokens": "none",
+   "tokenOps": [
+    {
+     "doc": "tokens",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": "9.0.0"
+    }
+   ],
+   "expectCodes": [
+    "contract.unsupported-version"
+   ],
+   "expectTokenRejected": true,
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error contract.unsupported-version tokens.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "ds02-tokens-wrong-kind",
+   "family": "DS-02",
+   "tokenOps": [
+    {
+     "doc": "tokens",
+     "op": "set",
+     "path": [
+      "contract",
+      "kind"
+     ],
+     "value": "components"
+    }
+   ],
+   "expectCodes": [],
+   "expectTokenRejected": true,
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error contract.kind-mismatch tokens.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "ds03-token-type-unknown",
+   "family": "DS-03",
+   "tokenOps": [
+    {
+     "doc": "tokens",
+     "op": "set",
+     "path": [
+      "tokens",
+      "button.bg",
+      "$type"
+     ],
+     "value": "gradient"
+    }
+   ],
+   "expectCodes": [],
+   "expectTokenRejected": true,
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error schema.enum tokens.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "adm-component-member-missing",
+   "family": "admission",
+   "memberOps": [
+    {
+     "package": "components",
+     "op": "drop",
+     "name": "inventory.json"
+    }
+   ],
+   "expectCodes": [
+    "package.member-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.member-missing inventory.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "adm-token-member-missing",
+   "family": "admission",
+   "memberOps": [
+    {
+     "package": "tokens",
+     "op": "drop",
+     "name": "diagnostics.json"
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectCodes": [],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.member-missing diagnostics.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "adm-duplicate-member",
+   "family": "admission",
+   "duplicates": [
+    {
+     "package": "components",
+     "name": "components.json"
+    }
+   ],
+   "expectCodes": [
+    "package.duplicate-member"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.duplicate-member components.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "adm-unexpected-member",
+   "family": "admission",
+   "memberOps": [
+    {
+     "package": "components",
+     "op": "add",
+     "name": "extra.json",
+     "text": "{}"
+    }
+   ],
+   "expectCodes": [
+    "package.unexpected-member"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.unexpected-member extra.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "adm-traversal-member-name",
+   "family": "admission",
+   "memberOps": [
+    {
+     "package": "components",
+     "op": "rename",
+     "name": "mappings.json",
+     "to": "../mappings.json"
+    }
+   ],
+   "expectCodes": [
+    "package.member-name-invalid"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.member-missing mappings.json",
+      "error package.member-name-invalid ../mappings.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "adm-hidden-member-name",
+   "family": "admission",
+   "memberOps": [
+    {
+     "package": "components",
+     "op": "add",
+     "name": ".hidden.json",
+     "text": "{}"
+    }
+   ],
+   "expectCodes": [
+    "package.member-name-invalid"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.member-name-invalid .hidden.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "adm-malformed-json",
+   "family": "admission",
+   "memberOps": [
+    {
+     "package": "components",
+     "op": "replace-text",
+     "name": "mappings.json",
+     "text": "{\"mappings\": ["
+    }
+   ],
+   "expectCodes": [
+    "package.member-malformed"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.member-malformed mappings.json",
+      "error package.member-modified mappings.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "adm-duplicate-json-key",
+   "family": "admission",
+   "memberOps": [
+    {
+     "package": "components",
+     "op": "replace-text",
+     "name": "mappings.json",
+     "text": "{\"a\":1,\"a\":2}"
+    }
+   ],
+   "expectCodes": [
+    "package.member-malformed"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.member-malformed mappings.json",
+      "error package.member-modified mappings.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "adm-invalid-utf8",
+   "family": "admission",
+   "memberOps": [
+    {
+     "package": "components",
+     "op": "replace-bytes",
+     "name": "mappings.json",
+     "bytes": [
+      123,
+      34,
+      97,
+      34,
+      58,
+      34,
+      255,
+      254,
+      34,
+      125
+     ]
+    }
+   ],
+   "expectCodes": [
+    "package.member-malformed"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.member-malformed mappings.json",
+      "error package.member-modified mappings.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "adm-oversized-member",
+   "family": "admission",
+   "memberOps": [
+    {
+     "package": "components",
+     "op": "oversize",
+     "name": "inventory.json",
+     "pad": 4194304
+    }
+   ],
+   "expectCodes": [
+    "package.member-too-large"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.member-too-large inventory.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "adm-member-not-an-object",
+   "family": "admission",
+   "memberOps": [
+    {
+     "package": "components",
+     "op": "replace-text",
+     "name": "mappings.json",
+     "text": "[]"
+    }
+   ],
+   "expectCodes": [
+    "package.member-malformed"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.member-malformed mappings.json",
+      "error package.member-modified mappings.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "int-member-modified",
+   "family": "integrity",
+   "memberOps": [
+    {
+     "package": "components",
+     "op": "edit-text",
+     "name": "inventory.json",
+     "find": "\"blocks\"",
+     "replace": "\"blocks\" "
+    }
+   ],
+   "expectCodes": [
+    "package.member-modified"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.member-modified inventory.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "int-manifest-foreign-exporter",
+   "family": "integrity",
+   "memberOps": [
+    {
+     "package": "components",
+     "op": "edit-text",
+     "name": "manifest.json",
+     "find": "timberland-component-registry\"",
+     "replace": "someone-else\""
+    }
+   ],
+   "expectCodes": [
+    "package.not-ours"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.not-ours manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "int-token-document-modified-after-export",
+   "family": "integrity",
+   "repack": false,
+   "tokenOps": [
+    {
+     "doc": "tokens",
+     "op": "set",
+     "path": [
+      "tokens",
+      "bootstrap.body-bg",
+      "$value"
+     ],
+     "value": "#fefefe"
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectCodes": [],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.content-digest-mismatch tokens.json",
+      "error package.document-digest-mismatch tokens.json",
+      "error package.member-modified tokens.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  }
+ ]
+}

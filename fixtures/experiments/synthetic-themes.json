@@ -1,0 +1,16 @@
+{
+  "format": "timberland-synthetic-themes/1",
+  "synthetic": true,
+  "note": "Two entirely invented themes for the G-THEME experiment. The values are deliberately unlike any Timberland project: they are not derived from any customer, brand or token export, and must never be replaced with real brand values in a shared library. Fonts are ones Figma provides by default.",
+  "collection": "Semantic",
+  "modes": ["Synthetic Alder", "Synthetic Birch"],
+  "variables": [
+    { "name": "semantic.surface", "type": "COLOR", "values": { "Synthetic Alder": "#E8F1EC", "Synthetic Birch": "#F4ECE0" } },
+    { "name": "semantic.on-surface", "type": "COLOR", "values": { "Synthetic Alder": "#10261B", "Synthetic Birch": "#2C1D0B" } },
+    { "name": "semantic.accent", "type": "COLOR", "values": { "Synthetic Alder": "#1F6F8B", "Synthetic Birch": "#B5651D" } },
+    { "name": "semantic.radius", "type": "FLOAT", "values": { "Synthetic Alder": 2, "Synthetic Birch": 14 } },
+    { "name": "semantic.padding", "type": "FLOAT", "values": { "Synthetic Alder": 12, "Synthetic Birch": 24 } },
+    { "name": "semantic.font-body", "type": "STRING", "values": { "Synthetic Alder": "Inter", "Synthetic Birch": "Roboto Mono" } }
+  ],
+  "primitives": { "collection": "Primitives", "variables": [ { "name": "primitive.alder-green", "type": "COLOR", "value": "#2E7D55" }, { "name": "primitive.birch-bark", "type": "COLOR", "value": "#D8C7A8" } ], "aliasTest": { "variable": "semantic.accent", "mode": "Synthetic Alder", "aliasOf": "primitive.alder-green" } }
+}

@@ -81,9 +81,33 @@
       "digest": "sha256:0e8874e40fb17cff5b854d4a4c3ef41ae0999f7075b6e726055ed970b79a0b59",
       "bytes": 915
     },
+    "src/tools/design-integration/components/package-validate.mjs": {
+      "digest": "sha256:aaf91bec5f1cfc889ff1a4b706a54755380748110a31b86d8855d10230d90907",
+      "bytes": 11025
+    },
+    "src/tools/design-integration/components/readiness.mjs": {
+      "digest": "sha256:17ce0e84d622e010791ff870f11a858433a6836b3c918cd34f713e203e2460e1",
+      "bytes": 2930
+    },
+    "src/tools/design-integration/components/schema-source.mjs": {
+      "digest": "sha256:87003912f46ddeb5e3c21697d1087010ca8243fb74f113ab3d5cc2b2f06748b5",
+      "bytes": 4437
+    },
+    "src/tools/design-integration/components/structure.mjs": {
+      "digest": "sha256:8d32f4c217207ae5ec5b79189e75adcc336084747e2d17e6dfaea07e8d508b4e",
+      "bytes": 4956
+    },
+    "src/tools/design-integration/components/tokens-check.mjs": {
+      "digest": "sha256:108b81b6844429aa3601dea241cf95afaf799324199f0bd3f0dd7f40410560b1",
+      "bytes": 3058
+    },
     "src/tools/design-integration/lib/canonical.mjs": {
-      "digest": "sha256:4df8561839e0bce4c882881057587a64efd97542e56cf46557e547b6dad15d21",
-      "bytes": 3108
+      "digest": "sha256:815cf90ec88c0de29810ae722bcb3501f3bd9c84ad10f35fcf8ef7811a5e094b",
+      "bytes": 3088
+    },
+    "src/tools/design-integration/lib/core.mjs": {
+      "digest": "sha256:ca37034b6dbc486a680589f7b089798f9afd1b9ba35fbb6ea3ecb92f6e4475f1",
+      "bytes": 7939
     },
     "src/tools/design-integration/lib/digests.mjs": {
       "digest": "sha256:0d4442dc1098db6cbce575e28be71956aceb6bbdf83f11160f387cdb3a9a8e23",
@@ -98,8 +122,8 @@
       "bytes": 9002
     },
     "src/tools/design-integration/lib/index.mjs": {
-      "digest": "sha256:16dc134d68d5963623b6f5f5cf60ac7ca9e4d84f60902396c5a31c7e9c95752f",
-      "bytes": 8306
+      "digest": "sha256:29bb65efddc48db95474f87cc50ae3d76cab497351aa2259bbd4fd40bb2e7d06",
+      "bytes": 1296
     },
     "src/tools/design-integration/lib/patch.mjs": {
       "digest": "sha256:c70610f2f95632a7390bf83cd8c92acac7b668b4dc3dc0b895b26a38e5f19504",
@@ -117,13 +141,21 @@
       "digest": "sha256:101ce80fd6294bc1499d802161aa4ead27aaf4649f33ab8a908dc871657d16ae",
       "bytes": 6051
     },
+    "src/tools/design-integration/lib/sha256.mjs": {
+      "digest": "sha256:61ed8ad5c671b3c9c9e2ce6a4ba1d1a9ad269b281aee0ea3fb7c4c980c3f842b",
+      "bytes": 750
+    },
     "src/tools/design-integration/lib/strict-json.mjs": {
-      "digest": "sha256:785c3f32392464bfde180f5e8e25f184dd4fc6a126bd40513a80bfa5c75e562f",
-      "bytes": 5990
+      "digest": "sha256:7427fb75e6def591e9e93afc659614b8f33bf9be688b7ee01a897f139106ed85",
+      "bytes": 6483
     },
     "src/tools/design-integration/lib/variables.mjs": {
       "digest": "sha256:7fc3651cdf2c805196951a245568b13451b99bcb22db8a2f2743d4bdc77d98ac",
       "bytes": 2002
+    },
+    "src/tools/design-integration/portable/inspect.mjs": {
+      "digest": "sha256:822277d28f4ab7659a90b862a48601633c306b61411bf4a3183eb09675ae2057",
+      "bytes": 11553
     },
     "src/tools/design-integration/validate.mjs": {
       "digest": "sha256:5ebbd9165713ea547b91e110c39cc5822e4e0b97088e6c5f8c44f2a99ab50582",
@@ -234,5 +266,5 @@
       "bytes": 3164
     }
   },
-  "packageDigest": "sha256:5012f9c8124791859dc0cd6ca6debd838a436361b182b91ca8084b4b91d58ade"
+  "packageDigest": "sha256:c3623c6c9ea404857239e46413fdb91037bb4651571545c5fbfc8fc57a785008"
 }

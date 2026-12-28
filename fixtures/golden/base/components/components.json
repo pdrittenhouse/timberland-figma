@@ -1,0 +1,1379 @@
+{
+  "components": [
+    {
+      "children": [
+        "timberland/block/accordion-item"
+      ],
+      "classification": "block",
+      "effectiveFieldCount": 24,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/accordion",
+      "mappingRevision": 1,
+      "name": "Accordion",
+      "owner": "framework",
+      "properties": [
+        {
+          "default": false,
+          "field": "flush",
+          "id": "flush",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "field": "always_open",
+          "id": "alwaysOpen",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "field": "schema_faq",
+          "id": "faqSchema",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "readiness": "ready",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:01a11c0fb891d5b98762dd8347b7290b067814f59ff3b50a3a78d58900620e7b",
+      "schemaFields": [
+        {
+          "key": "field_6339eda3f5ff1",
+          "name": "always_open",
+          "type": "true_false"
+        },
+        {
+          "key": "field_6339ed3ff5ff0",
+          "name": "flush",
+          "type": "true_false"
+        },
+        {
+          "key": "field_accordion_schema_faq",
+          "name": "schema_faq",
+          "type": "true_false"
+        }
+      ],
+      "schemaRef": "timberland/block/accordion",
+      "slots": [
+        {
+          "allowedChildren": [
+            "timberland/block/accordion-item"
+          ],
+          "id": "items",
+          "max": null,
+          "min": 1
+        }
+      ],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/accordion"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 122,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/accordion-item",
+      "mappingRevision": 1,
+      "name": "Accordion Item",
+      "owner": "framework",
+      "parents": [
+        "timberland/block/accordion"
+      ],
+      "properties": [
+        {
+          "field": "header",
+          "id": "header",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": false,
+          "field": "active",
+          "id": "open",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "default": "div",
+          "field": "header_element",
+          "id": "headingLevel",
+          "required": false,
+          "type": "enum",
+          "values": [
+            "h2",
+            "h3",
+            "h4",
+            "div"
+          ]
+        }
+      ],
+      "readiness": "ready",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:2b8f4b3868184a606b9be21ec9ee01f05e512c52e55a5afcd5e3d6e01436e11a",
+      "schemaFields": [
+        {
+          "key": "field_633a629c4f555",
+          "name": "active",
+          "type": "true_false"
+        },
+        {
+          "key": "field_633a629c4f558",
+          "name": "header",
+          "type": "textarea"
+        },
+        {
+          "key": "field_633a629c4f554",
+          "name": "header_element",
+          "type": "select"
+        }
+      ],
+      "schemaRef": "timberland/block/accordion-item",
+      "slots": [
+        {
+          "id": "body",
+          "max": null,
+          "min": 0
+        }
+      ],
+      "states": [
+        {
+          "id": "open",
+          "supported": true
+        },
+        {
+          "id": "closed",
+          "supported": true
+        }
+      ],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/accordion-item"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 13,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/alert",
+      "mappingRevision": 1,
+      "name": "Alert",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:5d9a9b83f8b9f1638a98e6fdb8a2e0d07b98e4dabc716148b5a0ff7c3a8c7b6e",
+      "schemaRef": "timberland/block/alert",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/alert"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 51,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/branding",
+      "mappingRevision": 1,
+      "name": "Branding",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:0100b33da837c0212fa8802744497ddc1fadb6fb29eacc283bb9807302e6056d",
+      "schemaRef": "timberland/block/branding",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/branding"
+      }
+    },
+    {
+      "classification": "block",
+      "dynamic": true,
+      "effectiveFieldCount": 8,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/breadcrumb",
+      "mappingRevision": 1,
+      "name": "Breadcrumb",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:deb179c2e8e10cec035ba2bbcfb3b3d931fa79a344f23e2e1c5d7052a8858fcf",
+      "schemaRef": "timberland/block/breadcrumb",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/breadcrumb"
+      }
+    },
+    {
+      "children": [
+        "timberland/block/button-text"
+      ],
+      "classification": "block",
+      "effectiveFieldCount": 150,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/button",
+      "lock": {
+        "templateLock": "all"
+      },
+      "mappingRevision": 1,
+      "name": "Button",
+      "owner": "framework",
+      "properties": [
+        {
+          "id": "label",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "field": "link",
+          "id": "destination",
+          "required": true,
+          "type": "url"
+        },
+        {
+          "default": false,
+          "field": "link",
+          "id": "newTab",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "default": "default",
+          "field": "style",
+          "id": "style",
+          "required": false,
+          "type": "enum",
+          "values": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "quaternary",
+            "link"
+          ]
+        },
+        {
+          "field": "size",
+          "id": "size",
+          "required": false,
+          "type": "enum",
+          "values": [
+            "sm",
+            "lg"
+          ]
+        },
+        {
+          "default": false,
+          "field": "disabled",
+          "id": "disabled",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "id": "state",
+          "previewOnly": true,
+          "required": false,
+          "type": "enum",
+          "values": [
+            "default",
+            "hover",
+            "focus"
+          ]
+        },
+        {
+          "default": false,
+          "field": "dropdown",
+          "id": "dropdown",
+          "required": false,
+          "type": "boolean",
+          "unsupported": true
+        }
+      ],
+      "readiness": "ready",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:4c234d8a705a4af9aed9d4a46039f73763c06334a1c3f5fa65df401c73e67535",
+      "schemaFields": [
+        {
+          "key": "field_634b9262e0f7e",
+          "name": "disabled",
+          "type": "true_false"
+        },
+        {
+          "key": "field_635f404a98821",
+          "name": "dropdown",
+          "type": "true_false"
+        },
+        {
+          "key": "field_634b9262e0f68",
+          "name": "element",
+          "type": "radio"
+        },
+        {
+          "key": "field_634b9262e0f69",
+          "name": "link",
+          "subkeys": [
+            "target",
+            "title",
+            "url"
+          ],
+          "type": "link"
+        },
+        {
+          "key": "field_634b9262e0f72",
+          "name": "size",
+          "type": "radio"
+        },
+        {
+          "key": "field_634b9262e0f6d",
+          "name": "style",
+          "type": "select"
+        }
+      ],
+      "schemaRef": "timberland/block/button",
+      "slots": [
+        {
+          "allowedChildren": [
+            "timberland/block/button-text"
+          ],
+          "id": "label",
+          "max": 1,
+          "min": 1
+        }
+      ],
+      "states": [
+        {
+          "id": "default",
+          "supported": true
+        },
+        {
+          "id": "hover",
+          "supported": true
+        },
+        {
+          "id": "focus",
+          "supported": true
+        },
+        {
+          "id": "disabled",
+          "supported": true
+        }
+      ],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/button"
+      },
+      "tokenDependencies": [
+        "button.bg",
+        "button.bg-hover"
+      ],
+      "variants": [
+        {
+          "default": "default",
+          "id": "style",
+          "values": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "quaternary",
+            "link"
+          ]
+        },
+        {
+          "id": "size",
+          "values": [
+            "sm",
+            "lg"
+          ]
+        }
+      ]
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 37,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/button-group",
+      "mappingRevision": 1,
+      "name": "Button Group",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:4534b696cd4839ad2f4ec9c3900a3d77bdfacd2085af16c5821d7dcaa8984eeb",
+      "schemaRef": "timberland/block/button-group",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/button-group"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 1,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/button-text",
+      "mappingRevision": 1,
+      "name": "Button Text",
+      "owner": "framework",
+      "parents": [
+        "timberland/block/button"
+      ],
+      "properties": [
+        {
+          "field": "button_text",
+          "id": "text",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "readiness": "ready",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:e0c54a2eeda806ad078c673dec7cca207fea06009adb5d42b10bbe5c5fb16f1d",
+      "schemaFields": [
+        {
+          "key": "field_63532b6ff684e",
+          "name": "button_text",
+          "type": "text"
+        }
+      ],
+      "schemaRef": "timberland/block/button-text",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/button-text"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 343,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/card",
+      "mappingRevision": 1,
+      "name": "Card",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:aa7de4fa7c346100816b0eec8836b1035abb59d773623f949c3a7a7180e91a57",
+      "schemaRef": "timberland/block/card",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/card"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 44,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/card-grid",
+      "mappingRevision": 1,
+      "name": "Card Grid",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:04debaea6a8f580cc547be98cfe4beb6db1abb794c79c5046450fdf0ad541ecc",
+      "schemaRef": "timberland/block/card-grid",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/card-grid"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 68,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/column",
+      "mappingRevision": 1,
+      "name": "Column",
+      "owner": "framework",
+      "parents": [
+        "timberland/block/row"
+      ],
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:309d557d4f873f390a3b35ce8ff63c95183d0c132ad148530d5b67837fc35f3c",
+      "schemaRef": "timberland/block/column",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/column"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 19,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/copyright",
+      "mappingRevision": 1,
+      "name": "Copyright",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:ea75dc32085894dc9b7c62555df62f795a6b3aed2756d982ef34ddfa334f16ef",
+      "schemaRef": "timberland/block/copyright",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/copyright"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 13,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/group",
+      "mappingRevision": 1,
+      "name": "Group",
+      "owner": "framework",
+      "parents": [
+        "timberland/block/button-group"
+      ],
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:a446804eb4a63bf156ff83d2dc3978a6af7f9501a13eea6593afe733b2734287",
+      "schemaRef": "timberland/block/group",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/group"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 299,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/hero-unit",
+      "mappingRevision": 1,
+      "name": "Hero Unit",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:fb6d389a24f394d7e31061b2ed8ea80be2e39912a5548bccdfbd1062d03262a9",
+      "schemaRef": "timberland/block/hero-unit",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/hero-unit"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 43,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/icons",
+      "mappingRevision": 1,
+      "name": "Icons",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:97f366a1be7aea252ba45fda37160241e2f5c41d76606b7b14f16f0d17013a82",
+      "schemaRef": "timberland/block/icons",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/icons"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 103,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/image",
+      "mappingRevision": 1,
+      "name": "Image",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:6c6d972891258312cfec188f57326231c4d7ab17b53f1334e31b36e3846d249c",
+      "schemaRef": "timberland/block/image",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/image"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 282,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/jumbotron",
+      "mappingRevision": 1,
+      "name": "Jumbotron",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:febb077ab294d0e2928945ac9dfc4556f26cf20161bf60268541a1071b3dccce",
+      "schemaRef": "timberland/block/jumbotron",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/jumbotron"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 226,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/link-group",
+      "mappingRevision": 1,
+      "name": "Link Group",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:fcec45167183f71a9b00fd7fd5642e4d34e556b46ff13eafdf0afc5414029945",
+      "schemaRef": "timberland/block/link-group",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/link-group"
+      }
+    },
+    {
+      "classification": "block",
+      "dynamic": true,
+      "effectiveFieldCount": 234,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/menu",
+      "mappingRevision": 1,
+      "name": "Menu",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:f78522ce1323cb7ed2876e471abaa85742a8fd83defd46d0b6e31bdae0bc759e",
+      "schemaRef": "timberland/block/menu",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/menu"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 451,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/modal",
+      "mappingRevision": 1,
+      "name": "Modal",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:abfe78de9bfba4e367191e760c9c6d8826cc0b66dd2489e4249b1b00ec9d9b0f",
+      "schemaRef": "timberland/block/modal",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/modal"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 163,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/offcanvas",
+      "mappingRevision": 1,
+      "name": "Offcanvas",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:26e2892120698a17e934e46d6de1bf7088abd2e8a18ad128be588a2deb57ee78",
+      "schemaRef": "timberland/block/offcanvas",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/offcanvas"
+      }
+    },
+    {
+      "classification": "block",
+      "dynamic": true,
+      "effectiveFieldCount": 8,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/pattern",
+      "mappingRevision": 1,
+      "name": "Pattern",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:2a6c71310ad81c94319db22b06e76ea80bf521d38f6e412ebc920d7a06d97237",
+      "schemaRef": "timberland/block/pattern",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/pattern"
+      }
+    },
+    {
+      "classification": "block",
+      "dynamic": true,
+      "effectiveFieldCount": 29,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/post-meta",
+      "mappingRevision": 1,
+      "name": "Post Meta",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:c727e96b9a655e78cd6f83cdb2047e77cf59f3b413e5924fc42c1622b4e2f18f",
+      "schemaRef": "timberland/block/post-meta",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/post-meta"
+      }
+    },
+    {
+      "classification": "block",
+      "dynamic": true,
+      "effectiveFieldCount": 1726,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/posts-loop",
+      "mappingRevision": 1,
+      "name": "Posts Loop",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:ef29ec7d1b1649545cf49cccd4b78f23cdbb2a2dc5e0ffd4ce4b8707c9bc4f7f",
+      "schemaRef": "timberland/block/posts-loop",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/posts-loop"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 11,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/quote",
+      "mappingRevision": 1,
+      "name": "Quote",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:1d1abd0d70f638017e8990f13064ec61c4e3ca2e257973bfdd675a775d3a9f63",
+      "schemaRef": "timberland/block/quote",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/quote"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 22,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/row",
+      "mappingRevision": 1,
+      "name": "Row",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:c818050d721980929a97a728b35e89065fbcb491930552f7863302aceef36fd8",
+      "schemaRef": "timberland/block/row",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/row"
+      }
+    },
+    {
+      "classification": "block",
+      "dynamic": true,
+      "effectiveFieldCount": 264,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/search-bar",
+      "mappingRevision": 1,
+      "name": "Search Bar",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:b4366c23f487c7106d4c73826f46be45e5c0f3a72b964ec025f29fec2f24fddc",
+      "schemaRef": "timberland/block/search-bar",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/search-bar"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 120,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/section",
+      "mappingRevision": 1,
+      "name": "Section",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:2d2620c7de5c1ec5bc7ac2e7968a07e4e26541fc82078b55d3c1091dca1fd6e2",
+      "schemaRef": "timberland/block/section",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/section"
+      }
+    },
+    {
+      "classification": "block",
+      "dynamic": true,
+      "effectiveFieldCount": 1,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/sidebar",
+      "mappingRevision": 1,
+      "name": "Sidebar",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:e34d010b9f116c2aa795290d6ce90ddaf2990bc38f8c9d7599961ecc1df8046a",
+      "schemaRef": "timberland/block/sidebar",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/sidebar"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 71,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/slide",
+      "mappingRevision": 1,
+      "name": "Slide",
+      "owner": "framework",
+      "parents": [
+        "timberland/block/slider"
+      ],
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:200a8f211873c4e64ee5d30587d2380c6557eab7f9279d8ffe2958b60fc3f111",
+      "schemaRef": "timberland/block/slide",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/slide"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 88,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/slider",
+      "mappingRevision": 1,
+      "name": "Slider",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:658313e70c1fa38c9a5825edf1bacc08a0547d22fe0ee4ed4dbca1b6e47336bc",
+      "schemaRef": "timberland/block/slider",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/slider"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 26,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/social-share",
+      "mappingRevision": 1,
+      "name": "Social Share",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:dd7010dd02ef599ac2ff1d6546f5542c3f53b963253285c35c3b6dda99c27b0b",
+      "schemaRef": "timberland/block/social-share",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/social-share"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 7,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/tab",
+      "mappingRevision": 1,
+      "name": "Tab",
+      "owner": "framework",
+      "parents": [
+        "timberland/block/tabs"
+      ],
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:3470ae6131f548b32e2b0a92224303ef4198be83b547bdedd64f2f01ade41250",
+      "schemaRef": "timberland/block/tab",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/tab"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 50,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/table",
+      "lock": {
+        "templateLock": "all"
+      },
+      "mappingRevision": 1,
+      "name": "Table",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:e3a2bece45a9033494650a8802a8af1073b54602eb834ff7f6675f571fb4eeb8",
+      "schemaRef": "timberland/block/table",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/table"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 4,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/table-body",
+      "mappingRevision": 1,
+      "name": "Table Body",
+      "owner": "framework",
+      "parents": [
+        "timberland/block/table"
+      ],
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:be4647e559166565b8221d0dde75d0fe913d22176707188747e09490805652f5",
+      "schemaRef": "timberland/block/table-body",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/table-body"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 25,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/table-cell",
+      "mappingRevision": 1,
+      "name": "Table Cell",
+      "owner": "framework",
+      "parents": [
+        "timberland/block/table-row"
+      ],
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:dc1888d1f4e52e1459485248d21f5812fb46bd22e24fb04899bfa0d7b09b3a49",
+      "schemaRef": "timberland/block/table-cell",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/table-cell"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 4,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/table-foot",
+      "mappingRevision": 1,
+      "name": "Table Foot",
+      "owner": "framework",
+      "parents": [
+        "timberland/block/table"
+      ],
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:cc4ca37fd66cabd21e03a411ebcd7adddbd0376f93dfd1fc99adbd9266395a66",
+      "schemaRef": "timberland/block/table-foot",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/table-foot"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 4,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/table-head",
+      "mappingRevision": 1,
+      "name": "Table Head",
+      "owner": "framework",
+      "parents": [
+        "timberland/block/table"
+      ],
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:5800ad2021998d2d4d2533b41b834e18737704f5fdf3a872d8bf582e0bcb0fd1",
+      "schemaRef": "timberland/block/table-head",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/table-head"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 5,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/table-row",
+      "mappingRevision": 1,
+      "name": "Table Row",
+      "owner": "framework",
+      "parents": [
+        "timberland/block/table-head",
+        "timberland/block/table-body",
+        "timberland/block/table-foot"
+      ],
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:4e2218650f336b3a3461ccb1e6341b91178c66b4d9713b9b546c3a090b3ced64",
+      "schemaRef": "timberland/block/table-row",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/table-row"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 26,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/tabs",
+      "mappingRevision": 1,
+      "name": "Tabs",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:5bb7806bbc841dc4b15d70204a20ff9747b27b81b4dd8bef12026713ddf90607",
+      "schemaRef": "timberland/block/tabs",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/tabs"
+      }
+    },
+    {
+      "classification": "block",
+      "effectiveFieldCount": 76,
+      "effectiveTier": "framework",
+      "evidence": [
+        "rt-9d3a3f741481"
+      ],
+      "id": "timberland/block/video",
+      "mappingRevision": 1,
+      "name": "Video",
+      "owner": "framework",
+      "properties": [],
+      "readiness": "needs-mapping",
+      "registration": {
+        "evidence": "rt-9d3a3f741481",
+        "state": "runtime-verified"
+      },
+      "schemaDigest": "sha256:6a4bc1d2bff1ea4c67eb07d3d4824a30c748d6b4afba0b0d41bd246d0e59f12a",
+      "schemaRef": "timberland/block/video",
+      "slots": [],
+      "target": {
+        "kind": "acf-block",
+        "name": "acf/video"
+      }
+    }
+  ],
+  "contract": {
+    "kind": "components",
+    "version": "1.0.0"
+  },
+  "provenance": {
+    "evidence": "mixed",
+    "generator": {
+      "name": "timberland-component-registry",
+      "version": "1.0.0"
+    },
+    "note": "Generated from the participating tiers' effective schemas and reviewed mappings. Not verified against any Figma file.",
+    "provisional": true,
+    "synthetic": false
+  },
+  "release": "unreleased"
+}

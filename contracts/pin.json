@@ -3,8 +3,8 @@
   "kind": "timberland-design-contract-pin",
   "status": "provisional",
   "synthetic": true,
-  "packageDigest": "sha256:5012f9c8124791859dc0cd6ca6debd838a436361b182b91ca8084b4b91d58ade",
-  "fileCount": 52,
+  "packageDigest": "sha256:c3623c6c9ea404857239e46413fdb91037bb4651571545c5fbfc8fc57a785008",
+  "fileCount": 60,
   "source": {
     "repository": "timberland (framework)",
     "contractVersions": {
@@ -20,6 +20,7 @@
       "validation-report": "1.0.0",
       "design-sync": "1.0.0"
     },
-    "note": "Vendored unchanged from `npm run design-system:export` in the framework. Update by re-exporting, replacing contracts/pinned, and editing this file in the same commit."
+    "note": "Vendored unchanged from `npm run design-system:export` in the framework. Update by re-exporting, replacing contracts/pinned, and editing this file in the same commit. DS-04b.1 re-pin: adds the environment-neutral portable inspector and the pure package validators.",
+    "frameworkCommit": "44c8bc5 (local DS-04b.1 commit on perf/remediation, unpublished at pin time)"
   }
 }
