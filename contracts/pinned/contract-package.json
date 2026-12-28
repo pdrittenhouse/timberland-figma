@@ -154,8 +154,8 @@
       "bytes": 2002
     },
     "src/tools/design-integration/portable/inspect.mjs": {
-      "digest": "sha256:822277d28f4ab7659a90b862a48601633c306b61411bf4a3183eb09675ae2057",
-      "bytes": 11553
+      "digest": "sha256:d64337c74161ea4be7f0c99b7e067e1ee4dd0ecc8ea371398a8032b837bbfd18",
+      "bytes": 14116
     },
     "src/tools/design-integration/validate.mjs": {
       "digest": "sha256:5ebbd9165713ea547b91e110c39cc5822e4e0b97088e6c5f8c44f2a99ab50582",
@@ -266,5 +266,5 @@
       "bytes": 3164
     }
   },
-  "packageDigest": "sha256:c3623c6c9ea404857239e46413fdb91037bb4651571545c5fbfc8fc57a785008"
+  "packageDigest": "sha256:81cd593be436a40a8121072e6735128d8a6551c99f690070aaf8a90379c0ce15"
 }

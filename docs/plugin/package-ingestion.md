@@ -27,6 +27,7 @@ Either package can be inspected alone. **Full compatibility is reported only whe
 ## What is checked (all by the framework's portable/inspect.mjs)
 
 - **Admission.** Plain file names only (no separators, traversal, leading dot, control characters, non-NFC); each name once; members outside the package definition refused; all members present; at most 4 MiB each; strict UTF-8 JSON (duplicate keys, depth and unsupported numbers refused); each member an object.
+- **Manifest contract identity.** `manifest.contract` must name the package's kind and a well-formed `MAJOR.MINOR.PATCH` version that the pinned contract declaration lists as supported (a newer minor or patch is refused until the pin lists it), and must agree with the primary document (`tokens.json` or `components.json`). A missing, null, non-text, blank, whitespace-only or malformed version, an unsupported version, or a disagreement is a rejection (`package.contract-missing`, `-malformed`, `-unsupported-version`, `-disagreement`). `exporter.version` is the version of the exporting tool, is required to be present, and is deliberately **never compared** with the contract version: an exporter can change without the contract changing, and the reverse. No second list of versions exists in the plugin.
 - **Integrity.** Exporter identity, manifest format, contract kind, integrity metadata, every member's bytes against the manifest, recorded token document and content digests, token count.
 - **Contracts.** DS-02 tokens, components and mapping, including supported versions.
 - **Package.** DS-04a R01 to R05: schema sources complete and reproducing their digests, identities and mapping revisions, cross-file consistency, required-child readiness, structure, token dependencies bound to the supplied token document (the registry statement is enforced even when diagnostics are removed), dependency and closure digests.
@@ -38,3 +39,7 @@ Digests shown in the UI are recomputed from the bytes selected; they are not rea
 No archive support (so no archive traversal exists); no network; no evaluation of any imported content; no inspection of a Figma document.
 
 The component package's schema-sources.json can approach the 4 MiB member limit as the block set grows (the Natural Rose package is 3.8 MB, about 9 percent below it). The limit is the framework's and is not raised here.
+
+## Rejected means untrusted
+
+A rejected selection yields no inventory for the rejected slot, no ready count, no "full" compatibility and **no change plan** (`planApplication` returns an empty plan with an explanation whenever any selected package is rejected).

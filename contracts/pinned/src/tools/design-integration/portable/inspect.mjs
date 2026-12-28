@@ -70,6 +70,40 @@ export function admitMembers(entries, spec, { strictMembers = true } = {}) {
   return { raw, docs, findings };
 }
 
+const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+
+/**
+ * Manifest contract identity. The manifest's `contract` says which DS-02 contract kind and CONTRACT version the package's primary document
+ * was written against; `exporter.version` is the version of the exporting tool and is a different thing (an exporter may change without
+ * the contract changing, and the reverse), so the two are never compared. Supported versions come from the loaded contract-versions
+ * declaration (`contracts.versions.kinds[kind].supported`), the same list DS-02 applies to the document: nothing is listed here.
+ */
+function contractChecks(spec, man, primary, contracts) {
+  const out = []; const E = (code, detail) => out.push({ code, severity: 'error', source: 'integrity', subject: 'manifest.json', path: '/contract', ...(detail ? { detail } : {}) });
+  const c = man?.contract;
+  if (!isObj(c)) { E('package.contract-missing', { field: 'contract' }); return out; }
+  for (const f of ['kind', 'version']) {
+    if (c[f] === undefined || c[f] === null) E('package.contract-missing', { field: f });
+    else if (typeof c[f] !== 'string' || c[f].trim() === '') E('package.contract-malformed', { field: f, reason: typeof c[f] !== 'string' ? 'not-a-string' : 'blank' });
+  }
+  const v = typeof c.version === 'string' && c.version.trim() !== '' ? c.version : null;
+  if (v !== null) {
+    if (!SEMVER.test(v)) E('package.contract-malformed', { field: 'version', reason: 'not-semver' });
+    else {
+      const supported = contracts?.versions?.kinds?.[spec.kind]?.supported;
+      if (!Array.isArray(supported)) E('package.contract-unsupported-version', { actual: v, supported: [], reason: 'no-declaration-for-kind' });
+      else if (!supported.includes(v)) E('package.contract-unsupported-version', { actual: v, supported: [...supported] });
+    }
+  }
+  if (primary && isObj(primary.contract)) {
+    if (typeof c.kind === 'string' && primary.contract.kind !== c.kind) E('package.contract-disagreement', { field: 'kind', manifest: c.kind, document: primary.contract.kind ?? null });
+    if (v !== null && primary.contract.version !== v) E('package.contract-disagreement', { field: 'version', manifest: v, document: primary.contract.version ?? null });
+  }
+  const ex = man?.exporter;
+  if (!isObj(ex) || typeof ex.version !== 'string' || ex.version.trim() === '') E('package.exporter-metadata-missing', { field: 'exporter.version' });
+  return out;
+}
+
 function manifestChecks(spec, man, raw) {
   const out = []; const E = (code, subject, detail) => out.push({ code, severity: 'error', source: 'integrity', subject, path: '', ...(detail ? { detail } : {}) });
   if (man?.exporter?.name !== spec.exporterName) E('package.not-ours', 'manifest.json');
@@ -91,7 +125,7 @@ export function inspectTokenPackage({ entries, contracts, strictMembers = true }
   const spec = TOKEN_PACKAGE; const adm = admitMembers(entries, spec, { strictMembers }); const findings = [...adm.findings];
   const { docs, raw } = adm; const man = docs['manifest.json']; const tokens = docs['tokens.json'];
   let contract = null; const digests = { document: null, content: null, files: {} };
-  if (man) findings.push(...manifestChecks(spec, man, raw));
+  if (man) findings.push(...manifestChecks(spec, man, raw), ...contractChecks(spec, man, tokens, contracts));
   for (const f of spec.integrity) if (raw.has(f)) digests.files[f] = digestOfBytes(raw.get(f));
   if (tokens) {
     contract = validateDocument('tokens', tokens, { contracts }, { artifact: 'tokens.json' });
@@ -121,7 +155,7 @@ export function inspectComponentPackage({ entries, contracts, tokens, strictMemb
   const { docs, raw } = adm; const man = docs['manifest.json'];
   const complete = spec.members.every(m => docs[m]);
   const out = { kind: 'components', documents: docs, components: null, mappings: null, package: [], integrity: [] };
-  if (man) { out.integrity = manifestChecks(spec, man, raw); findings.push(...out.integrity); }
+  if (man) { out.integrity = [...manifestChecks(spec, man, raw), ...contractChecks(spec, man, docs['components.json'], contracts)]; findings.push(...out.integrity); }
   if (complete) {
     const comps = docs['components.json'], maps = docs['mappings.json'], sources = docs['schema-sources.json'];
     out.components = validateDocument('components', comps, { contracts, tokens, schemaSources: sources }, { artifact: 'components.json' });

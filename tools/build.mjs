@@ -56,5 +56,8 @@ fs.rmSync(path.join(out, '_ui'), { recursive: true, force: true });
 await build({ ...common, entryPoints: [path.join(root, 'src/core/index.ts')], outfile: path.join(out, 'core.mjs'), format: 'esm', target: 'es2022', platform: 'neutral', mainFields: ['module', 'main'], sourcemap: false, minify: false });
 await build({ ...common, entryPoints: [path.join(root, 'src/plugin/test-entry.ts')], outfile: path.join(out, 'plugin-test.mjs'), format: 'esm', target: 'es2022', platform: 'neutral', sourcemap: false, minify: false });
 fs.copyFileSync(path.join(root, 'plugin/manifest.template.json'), path.join(out, 'manifest.template.json'));
+// The build never creates an identity, but it keeps a configured plugin usable: dist is recreated above, so the manifest is rewritten here.
+const { writeManifestIfConfigured } = await import('./make-manifest.mjs');
+const manifestState = writeManifestIfConfigured(root);
 const sizes = ['code.js', 'ui.html', 'core.mjs'].map(f => `${f} ${(fs.statSync(path.join(out, f)).size / 1024).toFixed(0)} KiB`);
-console.log(`built ${dev ? 'development' : 'production'}: ${sizes.join(', ')}`);
+console.log(`built ${dev ? 'development' : 'production'}: ${sizes.join(', ')}; manifest ${manifestState === 'written' ? 'written' : 'not written (no local plugin identity configured; see npm run manifest)'}`);

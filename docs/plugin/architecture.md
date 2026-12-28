@@ -41,7 +41,7 @@ SHA-256 is synchronous throughout the validators. The framework isolates it in `
 
 ## Pin requirements
 
-`contracts/pin.json` pins the framework contract package that includes the portable modules. The golden corpus under `fixtures/golden` comes from the same framework commit. Update both together: in the framework run `npm run design-system:export -- --out <dir>` and `npm run design-system:golden -- <dir>`, replace `contracts/pinned` and `fixtures/golden`, update `pin.json`, run `npm test`, commit once. The pin currently names a LOCAL, unpublished framework commit and must be re-pinned after that commit is published.
+`contracts/pin.json` pins the framework contract package that includes the portable modules. The golden corpus under `fixtures/golden` comes from the same framework commit. Update both together: in the framework run `npm run design-system:export -- --out <dir>` and `npm run design-system:golden -- <dir>`, replace `contracts/pinned` and `fixtures/golden`, update `pin.json`, run `npm test`, commit once. `npm run contracts:verify:fresh -- <framework checkout>` exports the checkout into a new temporary directory and compares the pin with that fresh export (the plain `contracts:verify` only proves the vendored copy is intact). The pin currently names LOCAL, unpublished framework commits and must be re-pinned after they are published. The Page Builder's `sourcePackageDigest` is historical provenance for fixtures it copied, not a live dependency, so a new distribution digest does not require a Page Builder change (see DS-04B1-PUBLICATION-READINESS).
 
 ## Build
 

@@ -13,7 +13,8 @@
     "test:contracts": "node --test tests/contracts/*.test.mjs && node fixtures/design-sync/button-pair/check.mjs",
     "test:core": "node --test tests/core/*.test.mjs",
     "test:ui": "node --test tests/ui/*.test.mjs",
-    "test": "npm run test:contracts && npm run build && npm run test:core && npm run inspect:bundle && npm run test:ui"
+    "test": "npm run test:contracts && npm run build && npm run test:core && npm run inspect:bundle && npm run test:ui",
+    "contracts:verify:fresh": "node tools/contracts-verify-fresh.mjs"
   },
   "devDependencies": {
     "@figma/plugin-typings": "1.143.0",

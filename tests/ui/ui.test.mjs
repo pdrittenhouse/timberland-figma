@@ -135,3 +135,63 @@ test('keyboard and layout: tabs are reachable by keyboard; narrow window keeps c
   await page.locator('tr[data-id]').first().focus(); await page.keyboard.press('Enter'); assert.ok((await page.locator('.detail').textContent()).length > 10);
   assert.ok(await page.evaluate(() => document.querySelector('.main').scrollHeight >= document.querySelector('.main').clientHeight)); assert.deepEqual(log.errors, []); await ctx.close();
 });
+
+// ------------------------------------------------------------------------------------ status panel and R01 (review remediation)
+const statusOf = async (page, id) => (await page.locator(`.status-row[data-status=${id}]`).textContent()).replace(/\s+/g, ' ');
+const filesOf = dir => fs.readdirSync(dir).sort().map(n => path.join(dir, n));
+const REAL = process.env.TIMBERLAND_REAL_DIR || '';
+const realSkip = { skip: !have ? 'Chrome not found' : REAL ? false : 'TIMBERLAND_REAL_DIR not set' };
+
+test('status panel: empty state shows all six concepts as not assessed, read-only, nothing in Figma', skip, async () => {
+  const { page, ctx, log } = await open();
+  assert.equal(await page.locator('.status-row').count(), 6);
+  assert.match(await statusOf(page, 'evidence'), /Not assessed/); assert.match(await statusOf(page, 'figma'), /Nothing from this project exists in Figma yet/); assert.match(await statusOf(page, 'write'), /Unavailable: read-only and offline/);
+  assert.deepEqual(log.errors, []); await ctx.close();
+});
+test('status panel: fully compatible synthetic packages; unsupported tokens do not read as an integrity problem', skip, async () => {
+  const { page, ctx } = await open(); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); await tab(page, 'overview');
+  assert.match(await statusOf(page, 'integrity'), /Tokens: accepted · Components: accepted/); assert.match(await statusOf(page, 'compatibility'), /Compatible: the registry was built from exactly this token document/);
+  assert.match(await statusOf(page, 'evidence'), /4 ready entries are supported by recorded framework runtime evidence/); assert.match(await statusOf(page, 'readiness'), /4 ready/);
+  assert.match(await statusOf(page, 'integrity'), /unsupported and are preserved verbatim; that is a property of the design data, not an integrity problem|Files match/);
+  assert.doesNotMatch(await page.locator('[data-testid=status-panel]').textContent(), /already (exist|present) in Figma|exist in Figma\.? ?(Ready)/); await ctx.close();
+});
+test('status panel: token-only inspection and components without token evidence', skip, async () => {
+  let { page, ctx } = await open(); await load(page, 'tokens', dirs.tokens); await tab(page, 'overview');
+  assert.match(await statusOf(page, 'integrity'), /Components: not loaded/); assert.match(await statusOf(page, 'compatibility'), /Only tokens loaded/); assert.match(await statusOf(page, 'evidence'), /Not assessed/); await ctx.close();
+  ({ page, ctx } = await open()); await load(page, 'components', dirs.components); await tab(page, 'overview');
+  assert.match(await statusOf(page, 'integrity'), /Tokens: not loaded · Components: REJECTED/); assert.match(await page.locator('.note').first().textContent(), /./);
+  await tab(page, 'preview'); assert.doesNotMatch(await page.locator('.view').textContent(), /Would create \d+/); await ctx.close();
+});
+test('R01 in the browser: a manifest declaring an unsupported contract version is rejected for both packages, with no trusted counts and no plan', skip, async () => {
+  for (const slot of ['tokens', 'components']) {
+    const d = path.join(tmp, 'r01-' + slot); const files = { ...g.base[slot] };
+    const man = JSON.parse(files['manifest.json']); man.contract.version = '99.0.0'; files['manifest.json'] = JSON.stringify(man, null, 2) + '\n';
+    const bad = write(d, files); const other = slot === 'tokens' ? 'components' : 'tokens';
+    const { page, ctx, log } = await open();
+    await load(page, slot, bad); await load(page, other, dirs[other]); await tab(page, 'overview');
+    assert.match(await page.locator('.hero-status').textContent(), /Rejected/); assert.doesNotMatch(await page.locator('.hero-status').textContent(), /Compatible/);
+    assert.match(await statusOf(page, 'integrity'), /REJECTED/); assert.match(await statusOf(page, 'readiness'), /Not assessed/);
+    assert.match(await page.locator('.stat', { hasText: 'Ready' }).textContent(), /—/);
+    await tab(page, 'diagnostics'); assert.match(await page.locator('[data-testid=findings]').textContent(), /Unsupported contract version/);
+    await tab(page, 'preview'); { const t = await page.locator('.view').textContent(); assert.match(t, /No plan: a selected package was rejected|Nothing to preview yet/); assert.doesNotMatch(t, /[1-9][0-9]*Would (create|update)/); }
+    assert.deepEqual(log.errors, []); assert.deepEqual(log.requests, []); await ctx.close();
+  }
+});
+test('R01 positive control in the browser: exporter version unlike the contract version is accepted', skip, async () => {
+  const d = path.join(tmp, 'r01-control'); const files = { ...g.base.tokens }; const man = JSON.parse(files['manifest.json']); man.exporter.version = '7.3.2'; files['manifest.json'] = JSON.stringify(man, null, 2) + '\n';
+  const { page, ctx } = await open(); await load(page, 'tokens', write(d, files)); await load(page, 'components', dirs.components); await tab(page, 'overview');
+  assert.match(await page.locator('.hero-status').textContent(), /Compatible/); await ctx.close();
+});
+test('status panel on the real Natural Rose packages: historical (4 ready) and stale revision (compatible, 0 ready, 4 reviewed mappings need refreshed verification)', realSkip, async () => {
+  const tok = filesOf(path.join(REAL, 'tokens'));
+  let { page, ctx, log } = await open(); await load(page, 'tokens', tok); await load(page, 'components', filesOf(path.join(REAL, 'components-historical'))); await tab(page, 'overview');
+  assert.match(await page.locator('.stat', { hasText: 'Tokens' }).first().textContent(), /221/); assert.match(await page.locator('.stat', { hasText: 'Components' }).first().textContent(), /51/);
+  assert.match(await statusOf(page, 'evidence'), /4 ready entries are supported by recorded framework runtime evidence/); assert.match(await statusOf(page, 'readiness'), /4 ready · 0 blocked · 44 need mapping · 3 design-only \(of 51\)/);
+  assert.deepEqual(log.requests, []); await ctx.close();
+  ({ page, ctx, log } = await open()); await load(page, 'tokens', tok); await load(page, 'components', filesOf(path.join(REAL, 'components-stale-revision'))); await tab(page, 'overview');
+  assert.match(await page.locator('.hero-status').textContent(), /Compatible/);
+  assert.match(await statusOf(page, 'evidence'), /4 reviewed mappings need refreshed runtime verification/); assert.match(await statusOf(page, 'evidence'), /says nothing about the token data, which is valid/);
+  assert.match(await statusOf(page, 'readiness'), /0 ready · 4 blocked · 44 need mapping/); assert.match(await statusOf(page, 'integrity'), /Tokens: accepted · Components: accepted/);
+  assert.match(await statusOf(page, 'figma'), /Nothing from this project exists in Figma yet/);
+  assert.deepEqual(log.errors, []); assert.deepEqual(log.requests, []); await ctx.close();
+});

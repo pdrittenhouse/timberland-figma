@@ -5,7 +5,15 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { root, core } from './helpers.mjs';
-import { checkTemplate, makeManifest, ALLOWED } from '../../tools/make-manifest.mjs';
+import { checkTemplate, makeManifest, ALLOWED, main, readIdentity } from '../../tools/make-manifest.mjs';
+/** A disposable copy of the repository (tools, plugin template, and, for real builds, sources). Never touches the real dist or .local. */
+function sandbox(full) {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tl-lifecycle-'));
+  const keep = full ? ['tools', 'plugin', 'src', 'contracts', 'package.json', 'tsconfig.json', 'tsconfig.core.json', 'tsconfig.ui.json'] : ['plugin'];
+  for (const k of keep) fs.cpSync(path.join(root, k), path.join(d, k), { recursive: true });
+  if (full) fs.symlinkSync(path.join(root, 'node_modules'), path.join(d, 'node_modules'));
+  return d;
+}
 import { inspectTexts } from '../../tools/inspect-bundle.mjs';
 
 const template = () => JSON.parse(fs.readFileSync(path.join(root, 'plugin/manifest.template.json'), 'utf8'));
@@ -26,10 +34,51 @@ test('makeManifest substitutes only the id and rejects malformed ids', () => {
   assert.equal(m.id, 'timberland-dev-abc123'); assert.deepEqual({ ...m, id: t.id }, t);
   for (const bad of ['', 'a b', 'x'.repeat(65), '../x', 'short']) assert.throws(() => makeManifest({ id: bad, template: t }));
 });
-test('manifest generation writes a local manifest with a private development id, and nothing about it is tracked', () => {
-  const r = spawnSync(process.execPath, [path.join(root, 'tools/make-manifest.mjs'), '--id', 'timberland-dev-test0001'], { cwd: root, encoding: 'utf8' });
-  assert.equal(r.status, 0, r.stderr); const m = JSON.parse(fs.readFileSync(path.join(root, 'dist/manifest.json'), 'utf8')); assert.equal(m.id, 'timberland-dev-test0001'); assert.equal(m.main, 'code.js');
-  const ig = fs.readFileSync(path.join(root, '.gitignore'), 'utf8'); for (const p of ['dist/', '.local/', 'node_modules/']) assert.ok(ig.includes(p), p);
+test('manifest generation: refuses to invent an identity, adopts a Figma-generated id, never prints it, writes a valid manifest', () => {
+  const sb = sandbox(false);
+  const o = []; const log = m => o.push(m);
+  assert.equal(main([], sb, {}, log), 2); assert.match(o.join('\n'), /Plugins > Development > New plugin/); assert.ok(!fs.existsSync(path.join(sb, 'dist/manifest.json')), 'nothing written without an identity');
+  assert.ok(!fs.existsSync(path.join(sb, '.local')), 'no identity was created silently');
+  const fig = path.join(sb, 'figma-generated.json'); fs.writeFileSync(fig, JSON.stringify({ name: 'x', id: '737805260747778092', api: '1.0.0' }));
+  const o2 = []; assert.equal(main(['--adopt', fig], sb, {}, m => o2.push(m)), 0);
+  const m = JSON.parse(fs.readFileSync(path.join(sb, 'dist/manifest.json'), 'utf8')); assert.equal(m.id, '737805260747778092'); assert.equal(m.main, 'code.js'); assert.equal(m.networkAccess.allowedDomains[0], 'none');
+  const st = []; assert.equal(main(['--status'], sb, {}, x => st.push(x)), 0); assert.ok(!st.join('').includes('737805260747778092'), 'status never prints the id'); assert.ok(!o2.join('').includes('737805260747778092'));
+  assert.equal(readIdentity(sb, {}).source, 'figma-assigned');
+  assert.throws(() => main(['--adopt', path.join(sb, 'plugin/manifest.template.json')], sb, {}, () => {}), /plugin id must be/, 'the placeholder id of the template is not a plugin id');
+});
+test('generated local identity is opt-in, labelled unverified, and never replaces an existing identity', () => {
+  const sb = sandbox(false); const o = [];
+  assert.equal(main(['--generate-local-id'], sb, {}, x => o.push(x)), 0);
+  const id1 = readIdentity(sb, {}); assert.equal(id1.source, 'unverified-local'); assert.match(id1.id, /^timberland-dev-[0-9a-f]{16}$/);
+  const st = []; main(['--status'], sb, {}, x => st.push(x)); assert.match(st.join(''), /NOT confirmed by Figma/);
+  main(['--generate-local-id'], sb, {}, () => {}); assert.equal(readIdentity(sb, {}).id, id1.id, 'stable across repeated invocations');
+  main([], sb, {}, () => {}); assert.equal(readIdentity(sb, {}).id, id1.id);
+});
+test('missing or damaged identity configuration is reported, not papered over', () => {
+  const sb = sandbox(false); fs.mkdirSync(path.join(sb, '.local')); fs.writeFileSync(path.join(sb, '.local/identity.json'), '{nope');
+  assert.throws(() => readIdentity(sb, {}), /not valid JSON/);
+  fs.writeFileSync(path.join(sb, '.local/identity.json'), JSON.stringify({ id: 'a b' })); assert.throws(() => readIdentity(sb, {}), /no valid plugin id/);
+  assert.equal(readIdentity(sandbox(false), {}), null);
+  assert.equal(readIdentity(sandbox(false), { TIMBERLAND_PLUGIN_ID: 'env-plugin-id-1' }).source, 'environment');
+  assert.throws(() => main(['--id', 'bad id'], sandbox(false), {}, () => {}), /plugin id must be/);
+});
+test('the template and every tracked file carry no plugin identifier (placeholder only; .local and dist are ignored)', () => {
+  const tracked = spawnSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).stdout.split('\n').filter(Boolean);
+  assert.ok(!tracked.some(f => f.startsWith('.local/') || f.startsWith('dist/') || f === 'manifest.json'));
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'plugin/manifest.template.json'), 'utf8')).id, '__PLUGIN_ID__');
+  for (const f of ['.local/', 'dist/']) assert.ok(fs.readFileSync(path.join(root, '.gitignore'), 'utf8').includes(f));
+  const IDLIKE = /"id"\s*:\s*"(?!__PLUGIN_ID__)[0-9]{12,}"/;
+  for (const f of tracked.filter(f => /\.(json|md|mjs|ts)$/.test(f) && !f.startsWith('contracts/pinned/') && !f.startsWith('fixtures/golden/') && fs.existsSync(path.join(root, f)))) assert.ok(!IDLIKE.test(fs.readFileSync(path.join(root, f), 'utf8')), f);
+});
+test('build lifecycle (real builds in a disposable copy): builds without identity; a configured identity survives repeated production and development builds with an unchanged manifest', { timeout: 300000 }, () => {
+  const sb = sandbox(true); const build = (...a) => spawnSync(process.execPath, [path.join(sb, 'tools/build.mjs'), ...a], { cwd: sb, encoding: 'utf8', env: { ...process.env, TIMBERLAND_PLUGIN_ID: '' } });
+  let r = build(); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /manifest not written/); assert.ok(fs.existsSync(path.join(sb, 'dist/code.js'))); assert.ok(fs.existsSync(path.join(sb, 'dist/ui.html'))); assert.ok(!fs.existsSync(path.join(sb, 'dist/manifest.json')));
+  assert.ok(!fs.existsSync(path.join(sb, '.local')), 'a build never creates an identity');
+  assert.equal(main(['--id', 'test-identity-0001'], sb, {}, () => {}), 0);
+  const mf = () => fs.readFileSync(path.join(sb, 'dist/manifest.json'), 'utf8'); const first = mf();
+  for (const args of [[], ['--dev'], [], ['--dev']]) { r = build(...args); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /manifest written/); assert.equal(mf(), first, 'identical manifest after a rebuild'); }
+  assert.equal(JSON.parse(first).id, 'test-identity-0001');
+  const ui = fs.readFileSync(path.join(sb, 'dist/ui.html'), 'utf8'); assert.ok(!ui.includes('test-identity-0001') && !fs.readFileSync(path.join(sb, 'dist/code.js'), 'utf8').includes('test-identity-0001'), 'the id is not embedded in the shipped bundles');
 });
 test('shipped bundles are clean: no Node runtime, no network, no dynamic code, no HTML sinks, no document-writing API, CSP forbids connections', () => {
   const r = inspectTexts(code, ui, template()); assert.deepEqual(r.problems, []); assert.equal(r.clean, true); assert.equal(r.ui.cspForbidsConnections, true); assert.equal(r.ui.externalResourceTags, 0);
@@ -57,4 +106,8 @@ test('the production UI bundle is minified; the development build is readable an
 test('nothing the bundle can import comes from outside the repository: the framework code is the PINNED copy', () => {
   assert.equal(core.PINNED_PACKAGE_DIGEST, JSON.parse(fs.readFileSync(path.join(root, 'contracts/pin.json'), 'utf8')).packageDigest);
   const r = spawnSync(process.execPath, [path.join(root, 'tools/contracts-verify.mjs')], { cwd: root, encoding: 'utf8' }); assert.equal(r.status, 0, r.stdout);
+});
+test('pin verification against a FRESH canonical framework export (needs TIMBERLAND_FRAMEWORK=<checkout>)', { skip: process.env.TIMBERLAND_FRAMEWORK ? false : 'TIMBERLAND_FRAMEWORK not set' }, () => {
+  const r = spawnSync(process.execPath, [path.join(root, 'tools/contracts-verify-fresh.mjs'), process.env.TIMBERLAND_FRAMEWORK], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr); assert.match(r.stdout, /match pin\.json and the framework export/);
 });

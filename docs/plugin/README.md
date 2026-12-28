@@ -21,7 +21,7 @@ Status: DS-04b.1 foundation. Not published. Component generation, variable creat
 npm ci                    # deterministic install from package-lock.json
 npm run build             # production bundle  -> dist/code.js, dist/ui.html (minified)
 npm run build:dev         # development bundle (readable, inline source maps)
-npm run manifest          # dist/manifest.json for THIS machine (see below)
+npm run manifest          # (re)write dist/manifest.json from the stored local identity; --status, --adopt <file>, --id <id>, --generate-local-id
 npm run typecheck         # four TypeScript projects: contracts, core+controller, UI, Figma typings conformance
 npm run test:core         # portable core, parity with the framework, controller, tooling, experiments
 npm run inspect:bundle    # the built plugin contains no Node runtime, network, dynamic code, HTML sinks or document-write API
@@ -35,13 +35,17 @@ npm test                  # all of the above, plus the pinned contract tests
 
 Plugin development requires the Figma **desktop** app ([plugin quickstart](https://developers.figma.com/docs/plugins/plugin-quickstart-guide/)).
 
-1. `npm ci && npm run build && npm run manifest`. This writes `dist/manifest.json` with a private development id stored in `.local/plugin-id` (gitignored). Do not share or commit the id. To use your own, pass `--id <id>` or set `TIMBERLAND_PLUGIN_ID`.
-2. In Figma Desktop open any **blank scratch design file** (not a customer file; the plugin does not write, but use a scratch file anyway).
-3. Menu **Plugins > Development > Import plugin from manifest…** and choose `dist/manifest.json`. *(The quickstart documents Plugins > Development; the exact "import from manifest" menu wording was not confirmed in this environment. Confirm on first run and correct this line.)*
-4. Run **Plugins > Development > Timberland Design System (dev)**. The window title says *read-only*. Open **Packages** and choose the files of a token export and a component registry.
-5. Unverified until first run in Figma Desktop: that a file chooser and folder chooser work inside the plugin iframe, that drag and drop of files from the desktop works, that downloads work, and that the clipboard works (the UI falls back to `execCommand('copy')`). Each is exercised in headless Chrome; none has been observed in Figma.
+**The plugin id.** Figma's [manifest documentation](https://developers.figma.com/docs/plugins/manifest/) says the id "will be assigned to you by Figma" and is obtained with **Plugins > Development > New plugin**, which creates a manifest with a new id. The documentation does **not** state whether Figma Desktop accepts a manifest carrying an id it did not assign, and does not document an "import plugin from manifest" menu item. This repository therefore never invents an id silently, never commits one, and keeps the one you configure across every build.
 
-After every rebuild: run `npm run build`, then run the plugin again from the Plugins > Development menu.
+1. `npm ci && npm run build`. This works on a clean checkout with no identity; it reports that no manifest was written.
+2. **Owner step (the only one that needs you):** in Figma Desktop open any blank scratch design file and choose **Plugins > Development > New plugin**, create any throwaway plugin (the sample content is irrelevant), and note where Figma saved its `manifest.json`.
+3. `npm run manifest -- --adopt <path to that manifest.json>`. This copies **only the id** into `.local/identity.json` (gitignored) and writes `dist/manifest.json`. `npm run manifest -- --status` says whether an identity is configured without printing it.
+4. Run the plugin from the **Plugins > Development** menu using the manifest at `dist/manifest.json`. How Figma Desktop attaches a manifest to that menu is not documented in the pages reviewed: the usual route is the Development menu's import entry, **unconfirmed**. Record what you see. If Figma will not take `dist/manifest.json` directly, copy `dist/code.js`, `dist/ui.html` and `dist/manifest.json` into the folder Figma created in step 2 (replacing its manifest.json with ours **after** step 3 so the id is the same) and run that plugin.
+5. Alternative, **unverified**: `npm run manifest -- --generate-local-id` invents a random id (labelled `unverified-local`). Whether Figma accepts it is exactly what step 4 would measure.
+
+After every rebuild (`npm run build` or `npm run build:dev`) `dist/manifest.json` is rewritten from the stored identity; run the plugin again from the Development menu. Never share or commit `.local/` or `dist/manifest.json`.
+
+Unverified until first run in Figma Desktop: the import route above, that a file chooser and a folder chooser work inside the plugin iframe, that drag and drop of files from the desktop works, that downloads work, and that the clipboard works (the UI falls back to `execCommand('copy')`). Each is exercised in headless Chrome; none has been observed in Figma. The acceptance checklist is DS-04B1-DESKTOP-ACCEPTANCE.md in the verification folder.
 
 ## Safety properties (each enforced by a test)
 

@@ -1,4 +1,4 @@
-import { TOKEN_PACKAGE, COMPONENT_PACKAGE, shortDigest, planApplication, compareExports, reportText, evaluateSession, type ComponentRow, type DestinationInventory, type Finding, type Plan, type TokenRow } from '../core';
+import { statusRows, TOKEN_PACKAGE, COMPONENT_PACKAGE, shortDigest, planApplication, compareExports, reportText, evaluateSession, type ComponentRow, type DestinationInventory, type Finding, type Plan, type TokenRow } from '../core';
 import { h, clear, chip } from './dom';
 import { state, setSlot, clearSession, type Tab } from './state';
 import { readFiles } from './files';
@@ -24,6 +24,9 @@ export function overview(): HTMLElement {
     h('div', { class: 'hero-status' }, chip('READ-ONLY', 'good big'), chip(COMPAT_LABEL[r.compatibility], COMPAT_KIND[r.compatibility] + ' big'))));
   if (!r.tokens.present && !r.components.present) root.append(note('info', h('b', {}, 'Nothing loaded yet. '), 'Open the ', h('a', { href: '#', dataset: { goto: 'packages' } }, 'Packages'), ' tab and choose a token export and a component registry produced by the framework exporters.'));
   else root.append(note(COMPAT_KIND[r.compatibility], r.compatibilityNote));
+  root.append(h('div', { class: 'card status-panel', dataset: { testid: 'status-panel' } }, h('h2', {}, 'Status'),
+    h('p', { class: 'fine' }, 'Six separate questions. Stale evidence is not invalid token data, and "ready" is not "exists in Figma".'),
+    statusRows(r).map(x => h('div', { class: 'status-row', dataset: { status: x.id, kind: x.kind } }, h('div', { class: 'status-label' }, x.label), h('div', {}, chip(x.value, x.kind), h('div', { class: 'fine' }, x.detail))))));
   root.append(h('div', { class: 'grid stats' },
     stat('Errors', r.errors), stat('Warnings', r.warnings), stat('Tokens', r.tokenInventory?.total ?? '—'), stat('Components', r.componentInventory?.total ?? '—'),
     stat('Ready', r.componentInventory?.counts.ready ?? '—', 'registry statement'), stat('Unsupported tokens', r.tokenInventory?.unsupported ?? '—')));

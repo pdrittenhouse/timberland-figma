@@ -1130,7 +1130,8 @@
      "accepted": false,
      "findings": [
       "error context.invalid mappings.json",
-      "error contract.unsupported-version components.json"
+      "error contract.unsupported-version components.json",
+      "error package.contract-disagreement manifest.json"
      ],
      "tokenEvidence": "supplied"
     }
@@ -1159,7 +1160,8 @@
     "tokenPackage": {
      "accepted": false,
      "findings": [
-      "error contract.unsupported-version tokens.json"
+      "error contract.unsupported-version tokens.json",
+      "error package.contract-disagreement manifest.json"
      ]
     },
     "componentPackage": {
@@ -1191,7 +1193,8 @@
     "tokenPackage": {
      "accepted": false,
      "findings": [
-      "error contract.kind-mismatch tokens.json"
+      "error contract.kind-mismatch tokens.json",
+      "error package.contract-disagreement manifest.json"
      ]
     },
     "componentPackage": {
@@ -1233,6 +1236,930 @@
       "error token.document-required timberland/block/button"
      ],
      "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-token-manifest-version-unsupported-major",
+   "family": "R01-contract",
+   "tokenOps": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": "99.0.0"
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectManifestCodes": [
+    "package.contract-unsupported-version"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-disagreement manifest.json",
+      "error package.contract-unsupported-version manifest.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-component-manifest-version-unsupported-major",
+   "family": "R01-contract",
+   "ops": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": "99.0.0"
+    }
+   ],
+   "expectCodes": [
+    "package.contract-unsupported-version"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-disagreement manifest.json",
+      "error package.contract-unsupported-version manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r01-token-manifest-version-unsupported-minor",
+   "family": "R01-contract",
+   "tokenOps": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": "1.1.0"
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectManifestCodes": [
+    "package.contract-unsupported-version"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-disagreement manifest.json",
+      "error package.contract-unsupported-version manifest.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-component-manifest-version-unsupported-minor",
+   "family": "R01-contract",
+   "ops": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": "1.1.0"
+    }
+   ],
+   "expectCodes": [
+    "package.contract-unsupported-version"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-disagreement manifest.json",
+      "error package.contract-unsupported-version manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r01-token-manifest-version-unsupported-patch",
+   "family": "R01-contract",
+   "tokenOps": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": "1.0.1"
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectManifestCodes": [
+    "package.contract-unsupported-version"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-disagreement manifest.json",
+      "error package.contract-unsupported-version manifest.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-component-manifest-version-unsupported-patch",
+   "family": "R01-contract",
+   "ops": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": "1.0.1"
+    }
+   ],
+   "expectCodes": [
+    "package.contract-unsupported-version"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-disagreement manifest.json",
+      "error package.contract-unsupported-version manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r01-token-manifest-version-blank",
+   "family": "R01-contract",
+   "tokenOps": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": ""
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectManifestCodes": [
+    "package.contract-malformed"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-malformed manifest.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-component-manifest-version-blank",
+   "family": "R01-contract",
+   "ops": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": ""
+    }
+   ],
+   "expectCodes": [
+    "package.contract-malformed"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-malformed manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r01-token-manifest-version-whitespace",
+   "family": "R01-contract",
+   "tokenOps": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": "   "
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectManifestCodes": [
+    "package.contract-malformed"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-malformed manifest.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-component-manifest-version-whitespace",
+   "family": "R01-contract",
+   "ops": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": "   "
+    }
+   ],
+   "expectCodes": [
+    "package.contract-malformed"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-malformed manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r01-token-manifest-version-not-semver",
+   "family": "R01-contract",
+   "tokenOps": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": "one"
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectManifestCodes": [
+    "package.contract-malformed"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-disagreement manifest.json",
+      "error package.contract-malformed manifest.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-component-manifest-version-not-semver",
+   "family": "R01-contract",
+   "ops": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": "one"
+    }
+   ],
+   "expectCodes": [
+    "package.contract-malformed"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-disagreement manifest.json",
+      "error package.contract-malformed manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r01-token-manifest-version-prefixed",
+   "family": "R01-contract",
+   "tokenOps": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": "v1.0.0"
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectManifestCodes": [
+    "package.contract-malformed"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-disagreement manifest.json",
+      "error package.contract-malformed manifest.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-component-manifest-version-prefixed",
+   "family": "R01-contract",
+   "ops": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": "v1.0.0"
+    }
+   ],
+   "expectCodes": [
+    "package.contract-malformed"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-disagreement manifest.json",
+      "error package.contract-malformed manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r01-token-manifest-version-null",
+   "family": "R01-contract",
+   "tokenOps": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": null
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectManifestCodes": [
+    "package.contract-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-missing manifest.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-component-manifest-version-null",
+   "family": "R01-contract",
+   "ops": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": null
+    }
+   ],
+   "expectCodes": [
+    "package.contract-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-missing manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r01-token-manifest-version-number",
+   "family": "R01-contract",
+   "tokenOps": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": 1
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectManifestCodes": [
+    "package.contract-malformed"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-malformed manifest.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-component-manifest-version-number",
+   "family": "R01-contract",
+   "ops": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": 1
+    }
+   ],
+   "expectCodes": [
+    "package.contract-malformed"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-malformed manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r01-token-manifest-version-absent",
+   "family": "R01-contract",
+   "tokenOps": [
+    {
+     "doc": "manifest",
+     "op": "delete",
+     "path": [
+      "contract",
+      "version"
+     ]
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectManifestCodes": [
+    "package.contract-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-missing manifest.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-component-manifest-version-absent",
+   "family": "R01-contract",
+   "ops": [
+    {
+     "doc": "manifest",
+     "op": "delete",
+     "path": [
+      "contract",
+      "version"
+     ]
+    }
+   ],
+   "expectCodes": [
+    "package.contract-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-missing manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r01-token-manifest-contract-absent",
+   "family": "R01-contract",
+   "tokenOps": [
+    {
+     "doc": "manifest",
+     "op": "delete",
+     "path": [
+      "contract"
+     ]
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectManifestCodes": [
+    "package.contract-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-missing manifest.json",
+      "error package.kind-mismatch manifest.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-component-manifest-contract-absent",
+   "family": "R01-contract",
+   "ops": [
+    {
+     "doc": "manifest",
+     "op": "delete",
+     "path": [
+      "contract"
+     ]
+    }
+   ],
+   "expectCodes": [
+    "package.contract-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-missing manifest.json",
+      "error package.kind-mismatch manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r01-token-manifest-kind-wrong",
+   "family": "R01-contract",
+   "tokenOps": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "kind"
+     ],
+     "value": "components"
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectManifestCodes": [
+    "package.kind-mismatch"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-disagreement manifest.json",
+      "error package.kind-mismatch manifest.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-component-manifest-kind-wrong",
+   "family": "R01-contract",
+   "ops": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "contract",
+      "kind"
+     ],
+     "value": "tokens"
+    }
+   ],
+   "expectCodes": [
+    "package.kind-mismatch"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.contract-disagreement manifest.json",
+      "error package.kind-mismatch manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r01-token-document-version-differs-from-manifest",
+   "family": "R01-contract",
+   "tokenOps": [
+    {
+     "doc": "tokens",
+     "op": "set",
+     "path": [
+      "contract",
+      "version"
+     ],
+     "value": "99.0.0"
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectManifestCodes": [
+    "package.contract-disagreement"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error contract.unsupported-version tokens.json",
+      "error package.contract-disagreement manifest.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-token-exporter-version-missing",
+   "family": "R01-contract",
+   "tokenOps": [
+    {
+     "doc": "manifest",
+     "op": "delete",
+     "path": [
+      "exporter",
+      "version"
+     ]
+    }
+   ],
+   "expectTokenRejected": true,
+   "expectManifestCodes": [
+    "package.exporter-metadata-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.exporter-metadata-missing manifest.json"
+     ]
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error token.document-required timberland/block/button"
+     ],
+     "tokenEvidence": "absent"
+    }
+   }
+  },
+  {
+   "id": "r01-component-exporter-version-missing",
+   "family": "R01-contract",
+   "ops": [
+    {
+     "doc": "manifest",
+     "op": "delete",
+     "path": [
+      "exporter",
+      "version"
+     ]
+    }
+   ],
+   "expectCodes": [
+    "package.exporter-metadata-missing"
+   ],
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": false,
+     "findings": [
+      "error package.exporter-metadata-missing manifest.json"
+     ],
+     "tokenEvidence": "supplied"
+    }
+   }
+  },
+  {
+   "id": "r01-exporter-version-differs-from-contract-version-accepted",
+   "family": "R01-contract",
+   "tokenOps": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "exporter",
+      "version"
+     ],
+     "value": "7.3.2"
+    }
+   ],
+   "ops": [
+    {
+     "doc": "manifest",
+     "op": "set",
+     "path": [
+      "exporter",
+      "version"
+     ],
+     "value": "7.3.2"
+    }
+   ],
+   "expectAccepted": true,
+   "verdict": {
+    "tokenPackage": {
+     "accepted": true,
+     "findings": []
+    },
+    "componentPackage": {
+     "accepted": true,
+     "findings": [],
+     "tokenEvidence": "supplied"
     }
    }
   },

@@ -33,6 +33,8 @@ export function planApplication(session: SessionResult, destination?: Destinatio
   const banner = noDest ? 'No destination evidence was supplied. Nothing here describes a Figma document: every item is unverified until a destination is measured.'
     : `SIMULATED against the synthetic destination inventory "${destination!.label}". It is a test input, not a measured Figma document.`;
   const tokenAction = new Map<string, ActionClass>();
+  // A rejected selection (any slot rejected) is not a basis for any plan: nothing from it is trusted.
+  if (session.compatibility === 'rejected') return finish('no-destination-evidence', 'No plan: a selected package was rejected, so nothing in this selection is trusted. Fix the diagnostics first.', false, actions);
 
   for (const r of toks) {
     const bad = sourceTokenState(r);

@@ -7,6 +7,7 @@
 ```bash
 npm run contracts:verify                              # pinned copy is intact and matches pin.json
 node tools/contracts-verify.mjs --against <dir>       # ...and matches a fresh framework export in <dir>
+npm run contracts:verify:fresh -- <framework checkout>  # exports the checkout into a new temp dir and does the above
 ```
 
 To update the pin: in the framework run `npm run design-system:export -- --out <dir>`, replace `contracts/pinned/` with `<dir>`, set `packageDigest` and `fileCount` in `pin.json`, run `npm test`, and commit all three together. Never edit a file under `pinned/` by hand: `contracts:verify` reports changed, missing and unlisted files.

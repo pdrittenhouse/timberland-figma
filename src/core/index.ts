@@ -6,5 +6,6 @@ export * from './token-view';
 export * from './component-view';
 export * from './plan';
 export * from './report';
+export * from './status';
 export * from './messages';
 export * from './explain';
