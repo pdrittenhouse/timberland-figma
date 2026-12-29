@@ -10,7 +10,7 @@ Quick start: `npm ci && npm run build && npm run manifest`, then see [owner setu
 - [Architecture and runtime portability](docs/plugin/architecture.md)
 - [Package selection and ingestion](docs/plugin/package-ingestion.md)
 - [Button pilot evidence checklist](docs/button-pilot-evidence.md)
-- [Experiment owner cards for DS-04b.2](docs/experiments/owner-cards.md) (all gates NOT RUN)
+- [Owner cards for the real-Figma identity experiments (an owner-operated evidence track, not part of DS-04b.2 itself)](docs/experiments/owner-cards.md) (all gates NOT RUN)
 - [Design system specification](docs/timberland-design-system.md)
 - [Natural Rose implementation plan](docs/timberland-design-system-plan.md)
 - [Contract pin and vendored framework code](contracts/README.md)
