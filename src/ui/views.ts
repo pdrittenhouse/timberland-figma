@@ -27,8 +27,15 @@ function scrollBox(table: HTMLElement, label: string): HTMLElement {
   const box = h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': label }, table);
   const hint = h('div', { class: 'scroll-hint', hidden: true }, 'More columns to the right: scroll sideways or use the arrow keys.');
   const wrap = h('div', {}, hint, box);
-  const check = () => { hint.hidden = !(box.scrollWidth > box.clientWidth + 2); };
-  requestAnimationFrame(check); box.addEventListener('scroll', () => { if (box.scrollLeft > 0) hint.hidden = true; }, { passive: true });
+  // The hint is shown exactly while columns are hidden to the right AND the reader is at the left edge; it comes back on returning there.
+  const check = () => { hint.hidden = !(box.scrollWidth > box.clientWidth + 2 && box.scrollLeft <= 0); };
+  box.addEventListener('scroll', check, { passive: true });
+  // Re-measure when the box or table changes size (window resize, filtering, theme/font changes). One observer per box; it disconnects itself once the box has left the page, so re-rendering does not accumulate observers.
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => { if (!box.isConnected) { ro.disconnect(); return; } check(); });
+    ro.observe(box); ro.observe(table);
+  }
+  requestAnimationFrame(check);
   return wrap;
 }
 /** The single statement about a file selection: how many files and whether they were accepted. */
@@ -185,7 +192,13 @@ function capabilities(r: ComponentRow): HTMLElement {
     if (!items.length) return;
     const li = (x: string) => h('li', {}, x);
     root.append(h('div', { class: 'lbl' }, `${title} (${items.length})`), h('ul', { class: 'caps' }, items.slice(0, 3).map(li)));
-    if (items.length > 3) root.append(h('details', { class: 'caps-more' }, h('summary', {}, `Show ${items.length - 3} more`), h('ul', { class: 'caps' }, items.slice(3).map(li))));
+    if (items.length > 3) {
+      // Native disclosure; only the label follows the state: "Show N more" when collapsed, "Show less" when expanded.
+      const more = items.length - 3; const sum = h('summary', {}, `Show ${more} more`);
+      const det = h('details', { class: 'caps-more' }, sum, h('ul', { class: 'caps' }, items.slice(3).map(li)));
+      det.addEventListener('toggle', () => { sum.textContent = det.open ? 'Show less' : `Show ${more} more`; });
+      root.append(det);
+    }
   };
   group('Properties marked unsupported', r.unsupportedCapabilities.filter(x => propIds.has(x)));
   group('Declared limitations', r.unsupportedCapabilities.filter(x => !propIds.has(x)));

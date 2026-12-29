@@ -60,3 +60,9 @@ a{color:var(--link);text-underline-offset:2px}
 @container (min-width:800px){.grid.sg-7{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .sg .stat{min-width:0}.sg .stat-l,.sg .stat-s{overflow-wrap:anywhere}
 @container (max-width:640px){.grid.two{grid-template-columns:1fr}}
+
+/* Row state for tables with a sticky first column: the tint is layered over the opaque card colour, so the fixed cell matches the row without becoming see-through. */
+.tbl tbody tr{--rt:transparent;--ut:transparent}.tbl tr.unsup{--ut:rgba(224,166,58,.08)}
+.tbl tbody tr:hover,.tbl tbody tr.sel,.tbl tbody tr:focus-visible{--rt:rgba(47,93,63,.12);background:var(--rt)}
+.figma-dark .tbl tbody tr:hover,.figma-dark .tbl tbody tr.sel,.figma-dark .tbl tbody tr:focus-visible{--rt:rgba(127,191,149,.16)}
+.tbl.sticky-first tbody td:first-child{background-color:var(--card);background-image:linear-gradient(var(--rt),var(--rt)),linear-gradient(var(--ut),var(--ut))}
