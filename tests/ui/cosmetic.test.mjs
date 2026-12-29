@@ -131,7 +131,7 @@ for (const theme of ['light', 'dark']) {
     await ctx.close();
   });
 }
-test('C: the same holds for the Components and Change preview tables', skip, async () => {
+test('C: the same holds for the Components table (light and dark)', skip, async () => {
   for (const theme of ['light', 'dark']) {
     const { page, ctx } = await open(1100, 800, theme); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); await tab(page, 'components'); await page.waitForTimeout(150);
     const row = 'tr[data-id]:nth-child(2)'; await page.locator(row).hover(); await page.waitForTimeout(120); const s = seen(await cellColours(page, row));
@@ -139,6 +139,32 @@ test('C: the same holds for the Components and Change preview tables', skip, asy
     await ctx.close();
   }
 });
+
+// The Change preview table (synthetic drifted simulation on the real valid packages). Its rows are display-only: they have no tabindex and no selection, so hover is the one
+// highlight state that applies; the test asserts that (no new interaction was added) and that the fixed column follows it, stays opaque and stays put while scrolled.
+for (const theme of ['light', 'dark']) {
+  test(`C (${theme}): the Change preview table (drifted simulation) highlights the fixed first column with the row, stays opaque and fixed while scrolled sideways`, skip, async () => {
+    const { page, ctx } = await open(640, 800, theme); await load(page, 'tokens', dirs.tokens); await load(page, 'components', dirs.components); await tab(page, 'preview');
+    await page.locator('[data-testid=plan-mode]').selectOption('drifted'); await page.waitForSelector('[data-testid=plan-table]'); await page.waitForTimeout(150);
+    const table = '[data-testid=plan-table]'; const row = `${table} tbody tr:nth-child(3)`; const rows = await page.locator(`${table} tbody tr`).count(); assert.ok(rows >= 3, `the drifted plan lists rows (${rows})`);
+    assert.equal(await page.locator(row).evaluate(r => ({ tab: r.tabIndex, sel: r.classList.contains('sel') })).then(x => x.tab), -1, 'plan rows are not focusable: no keyboard interaction was added');
+    const base = seen(await cellColours(page, row)); assert.deepEqual(base.first, base.rest, 'at rest the fixed cell equals the row'); assert.equal(base.opaque, true);
+    await page.locator(row).hover(); await page.waitForTimeout(120);
+    let c = await cellColours(page, row); assert.equal(c.sticky, 'sticky'); let s = seen(c);
+    assert.notDeepEqual(s.rest, base.rest, 'hover tints the row'); assert.deepEqual(s.first, s.rest, 'hover: the fixed cell carries the same tint'); assert.equal(s.opaque, true, 'hover: the fixed cell stays opaque');
+    // Scroll sideways (the table is wider than the 640 px window) with the pointer still on the row: still tinted, still opaque, and the first column has not moved.
+    const geo = () => page.evaluate(sel => { const box = document.querySelector(sel).closest('.scroll'); const td = document.querySelector(sel).querySelector('tbody tr:nth-child(3) td'); return { overflow: box.scrollWidth - box.clientWidth, left: box.scrollLeft, boxLeft: box.getBoundingClientRect().left, tdLeft: td.getBoundingClientRect().left }; }, table);
+    const before = await geo(); assert.ok(before.overflow > 40, `the plan table overflows horizontally (${before.overflow}px)`);
+    await page.locator(table).evaluate(t => { t.closest('.scroll').scrollLeft = 200; }); await page.locator(row).hover(); await page.waitForTimeout(120);
+    const after = await geo(); assert.ok(after.left >= 100, 'scrolled sideways'); assert.ok(Math.abs(after.tdLeft - before.tdLeft) <= 1, 'the fixed column did not move');
+    c = await cellColours(page, row); s = seen(c); assert.deepEqual(s.first, s.rest, 'scrolled and hovered: same tint'); assert.equal(s.opaque, true, 'scrolled: the fixed cell stays opaque');
+    // Pointer away while scrolled: the row returns to rest and the fixed cell with it.
+    await page.mouse.move(2, 2); await page.waitForTimeout(120); s = seen(await cellColours(page, row)); assert.deepEqual(s.first, base.rest); assert.equal(s.opaque, true);
+    // A header cell in the fixed column is opaque too, so rows scrolling under it are hidden.
+    assert.equal(await page.locator(`${table} thead th:first-child`).evaluate(e => { const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g); return (m[3] ?? '1') === '1'; }), true);
+    await ctx.close();
+  });
+}
 
 // ---------------------------------------------------------------------------------------------------------------- long value (Codex review)
 test('long values: a genuinely truncated token value is proven truncated and its complete canonical value is reachable by keyboard', skip, async () => {
